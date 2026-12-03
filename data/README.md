@@ -202,7 +202,7 @@ All SOPs have sections 1–8 as above. The planned `§5.x` subsections are:
 | DEV-2025-023 | 2025-10-08 | functional_testing | critical | Material | C1 | Incomplete-dose complaint; retained samples 3/60 below 0.95 mL; stopper siliconisation lot |
 | DEV-2025-024 | 2025-10-14 | assembly | minor | Man | m1 | Assembly started 10 min before QA signed line clearance; clearance found acceptable |
 | DEV-2025-025 | 2025-10-21 | incoming_inspection | major | Environment | M5 | Cartons stored where humidity exceeded limit for 3 days; warped cartons reached packaging |
-| DEV-2025-026 | 2025-10-28 | documentation | major | Machine | M1 | Test-PC printer driver dropped the last results column; an OOS value (20.4 N) was missing from the printed report; found at QA review |
+| DEV-2025-026 | 2025-10-28 | documentation | major | Machine | M1 | Test-PC printer driver dropped the last results column; an OOS value (20.4 N) was missing from the printed report; found at QC review |
 
 **Pinned root causes.** Some eval labels depend on these deviations through the E1 repeat rule, so their causes are fixed now and must not drift when they are written:
 
