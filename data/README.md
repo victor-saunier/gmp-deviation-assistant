@@ -76,6 +76,7 @@ fictional: true
 - **Products**: `HX-Pen 1.0 mL`, `HX-Pen 2.25 mL`. These are fictional autoinjectors that hold a pre-filled glass syringe and are stored at 2–8 °C.
 - **Batch**: `HV<yy><month letter A–L>-<4 digits>`, e.g. `HV25G-0231` (2025, July).
 - **No batch involved**: when a deviation concerns no product batch (a component lot rejected at receipt, or an instrument withdrawn before use), `batch` is `n/a`. The component lot is named in the description. `product` is the product the component is for, or `n/a` when no product is involved. `n/a` always means "confirmed not applicable", never "unknown". A report where the batch is unknown or missing is incomplete (SOP-001 §5.1).
+- **Several batches**: up to 5 batches are listed, separated by commas. For more, `batch` is `multiple (see §3)` and the investigation section gives the count. `product` names both strengths when both are involved.
 - **Dates**: past deviations 2024-01 → 2025-10; eval cases 2025-11 → 2026-01 (they happen "after" the history).
 
 ## Severity decision table (draft of SOP-002 §5.1–5.2)
