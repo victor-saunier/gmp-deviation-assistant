@@ -1,0 +1,29 @@
+[project]
+name = "gmp-deviation-assistant"
+version = "0.0.1"
+description = "GenAI decision support that drafts deviation investigations for a fictional autoinjector site, with human review and a measured evaluation."
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []  # shortcut: deps-only install until the backend package exists (M1)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
