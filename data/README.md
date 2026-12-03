@@ -75,6 +75,7 @@ fictional: true
 - **root_cause_category (6M)**: `Man | Machine | Method | Material | Measurement | Environment`. "Environment" is the Ishikawa "Milieu" / "Mother Nature".
 - **Products**: `HX-Pen 1.0 mL`, `HX-Pen 2.25 mL`. These are fictional autoinjectors that hold a pre-filled glass syringe and are stored at 2–8 °C.
 - **Batch**: `HV<yy><month letter A–L>-<4 digits>`, e.g. `HV25G-0231` (2025, July).
+- **No batch involved**: when a deviation concerns no product batch (a component lot rejected at receipt, or an instrument withdrawn before use), `batch` is `n/a`. The component lot is named in the description. `product` is the product the component is for, or `n/a` when no product is involved. `n/a` always means "confirmed not applicable", never "unknown". A report where the batch is unknown or missing is incomplete (SOP-001 §5.1).
 - **Dates**: past deviations 2024-01 → 2025-10; eval cases 2025-11 → 2026-01 (they happen "after" the history).
 
 ## Severity decision table (draft of SOP-002 §5.1–5.2)
@@ -205,6 +206,7 @@ All SOPs have sections 1–8 as above. The planned `§5.x` subsections are:
 | Deviation | Pinned root cause | Eval case that depends on it |
 |---|---|---|
 | DEV-2025-021 | No staging space in the cold room, so packed shippers wait at ambient | EVAL-021: same cause within 12 months → E1 escalation applies |
+| DEV-2024-009 | Wire mix-up at the spring supplier: a coil of thicker wire was used for part of the lot. This is a one-off error, not a process change. | DEV-2025-007, 11 months later: same failure mode, but a different cause (process change), so not a repeat |
 | DEV-2025-007 | Supplier spring lot out of spec (supplier process change). Skip-lot was correctly applied: the supplier status was valid. | EVAL-016: there the cause is a supplier status not updated → different cause, not a repeat |
 | DEV-2025-022 | A gap in a fixed conveyor guard rail, left by the original installation | EVAL-019: a reject-chute flap stuck by a broken hinge spring → different cause, not a repeat |
 | DEV-2025-001 | An HVAC compressor fault; the TOR budget was respected | EVAL-010: chiller capacity insufficient in a heatwave; the TOR budget was exceeded |
