@@ -13,7 +13,7 @@ audit trail. The project's core is a measured evaluation on a held-out test set.
 > It is **not** a validated system and makes no compliance claim.
 
 ## Status
-Work in progress — see [PROGRESS.md](PROGRESS.md) and [SPEC.md](SPEC.md).
+Work in progress. Milestone M0 (fictional data set) is nearly complete.
 
 ## Repository layout
 | Path | Content | Milestone |
@@ -21,7 +21,6 @@ Work in progress — see [PROGRESS.md](PROGRESS.md) and [SPEC.md](SPEC.md).
 | `data/` | Fictional SOPs, regulation summaries, past deviations (indexed for retrieval) | M0 |
 | `eval/cases/` | 30 held-out evaluation cases — **never indexed** | M0 |
 | `scripts/check_data.py` | Data validation + review summary tables | M0 |
-| `docs/UNDERSTANDING.md` | Plain-English study guide | M0+ |
 | backend package | Retrieval, agent, API | M1–M2 |
 | `prompts/` | Versioned prompts | M2 |
 | `eval/run.py` | Evaluation runner | M3 |

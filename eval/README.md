@@ -8,7 +8,7 @@ Severity and root-cause labels follow the decision table and 6M rules in [data/R
 ```yaml
 id: EVAL-001
 fictional: true
-# --- intake fields (SPEC §4.1): this is all the system sees ---
+# --- intake fields: this is all the system sees ---
 date: 2025-11-04
 area: functional_testing
 product: HX-Pen 1.0 mL

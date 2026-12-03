@@ -7,7 +7,13 @@ dist/
 .chroma/
 *.sqlite
 *.db
-.claude/settings.local.json
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
+
+# Personal working files (not part of the project)
+.claude/
+CLAUDE.md
+PROGRESS.md
+SPEC.md
+docs/UNDERSTANDING.md
