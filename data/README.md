@@ -106,17 +106,17 @@ The **highest applicable rule wins**. Every severity label in the data must map 
 ## Root-cause categories (draft of SOP-003 §5.3)
 | 6M | Covers |
 |---|---|
-| Man | An individual's performance (attention, slips, deliberate acts) or training/qualification status (SOP-013), **including setting up or calibrating equipment wrongly** (zeroing, levelling, trigger settings, machine settings). The records show who did the set-up or calibration, so the error is traceable to a person. |
+| Man | An individual's performance (attention, slips, deliberate acts) or training/qualification status (SOP-013), **including setting up or calibrating equipment wrongly** (zeroing, levelling, trigger settings, machine settings) **and using equipment past its calibration due date** (the user must check the status label before use). The records show who did it, so the error is traceable to a person. |
 | Machine | Production, test and monitoring **equipment**: tooling, automation, sensors, software, data loggers |
 | Method | The **written** procedure, work instruction, checklist, template or process design |
 | Material | Components, consumables, culture media, supplier quality |
-| Measurement | The test instrument or reference standard **itself**: drift, wear, out of tolerance as found, inadequate accuracy ratio or uncertainty, used past its calibration due date |
+| Measurement | The test instrument or reference standard **itself**: drift, wear, out of tolerance as found, inadequate accuracy ratio or uncertainty |
 | Environment | Facility and utilities (HVAC, lighting, building, water leaks), room temperature, humidity and particles, weather |
 
 Tie-break rules, applied in order (the first one that fits decides):
 1. **Instruments and machines:**
-   - A person set up or calibrated an instrument or machine wrongly → **Man**.
-   - The instrument itself was inaccurate (drift, wear, out of tolerance as found, inadequate reference), or was used past its calibration due date → **Measurement**.
+   - A person set up or calibrated an instrument or machine wrongly, or used it past its calibration due date → **Man**.
+   - The instrument itself was inaccurate (drift, wear, out of tolerance as found, inadequate reference) → **Measurement**.
    - The instrument or machine *stopped working* or wore out (crash, dead battery, worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → Environment, even when the cause is a breakdown. Production and monitoring equipment, including its sensors and software → Machine.
 3. **Supplier:** a defect made by the supplier → Material.
@@ -144,7 +144,7 @@ All SOPs have sections 1–8 as above. The planned `§5.x` subsections are:
 ## Past deviations — planned matrix (50)
 **Targets** (met exactly):
 - Severity: 24 minor, 19 major, 7 critical.
-- 6M: Man 10, Method 9, Machine 8, Material 8, Measurement 7, Environment 8. Moving set-up errors to Man shifted the balance by one.
+- 6M: Man 11, Method 9, Machine 8, Material 8, Measurement 6, Environment 8. Man is larger because set-up errors and overdue-equipment use count as Man.
 - Areas: 6 each, except assembly and functional testing with 7 each.
 
 | ID | Date | Area | Sev | 6M | Rule | Gist |
@@ -154,7 +154,7 @@ All SOPs have sections 1–8 as above. The planned `§5.x` subsections are:
 | DEV-2024-003 | 2024-02-13 | assembly | minor | Machine | m5 | Repeated rear-housing feeder jams on Line 2; jammed units auto-ejected |
 | DEV-2024-004 | 2024-02-28 | functional_testing | minor | Man | m5 | Analyst did not zero the force-test fixture before a series; retest after zeroing within spec |
 | DEV-2024-005 | 2024-03-12 | environmental_monitoring | minor | Environment | m2 | Particle alert limit exceeded in ISO 8 assembly room; airlock door closer failed, pressure cascade lost |
-| DEV-2024-006 | 2024-03-26 | calibration | minor | Measurement | m3 | Lab thermometer used 3 days past due date; as-found in tolerance |
+| DEV-2024-006 | 2024-03-26 | calibration | minor | Measurement | m5 | Lab thermometer read +0.6 °C against the reference at its pre-use check (tolerance ±0.5 °C); withdrawn before use |
 | DEV-2024-007 | 2024-04-09 | line_clearance | minor | Method | m1 | Clearance done with superseded checklist (v3 instead of v4); changes were editorial |
 | DEV-2024-008 | 2024-04-23 | packaging | minor | Machine | m5 | Carton coder smeared lot/expiry on 40 cartons; all rejected by camera |
 | DEV-2024-009 | 2024-05-07 | functional_testing | major | Material | M1 | Activation force OOS (22.4 N, limit 8–20 N) at IPC; spring lot with high spring rate |
@@ -172,7 +172,7 @@ All SOPs have sections 1–8 as above. The planned `§5.x` subsections are:
 | DEV-2024-021 | 2024-10-24 | line_clearance | major | Method | M7 | Reject bin of new vision station not on checklist; 6 previous-batch units found during next batch |
 | DEV-2024-022 | 2024-11-07 | environmental_monitoring | minor | Method | m6 | One non-critical EM location skipped after a layout change; sampling plan not updated |
 | DEV-2024-023 | 2024-11-21 | documentation | critical | Man | C3 | Functional test results recorded without the tests being performed |
-| DEV-2024-024 | 2024-12-05 | incoming_inspection | minor | Measurement | m3 | Calliper used 5 days past due date at incoming; as-found in tolerance |
+| DEV-2024-024 | 2024-12-05 | incoming_inspection | minor | Man | m3 | Inspector used a calliper 5 days past its due date at incoming; as-found in tolerance |
 | DEV-2025-001 | 2025-01-09 | assembly | minor | Environment | m7 | Assembly room at 26 °C for 40 min (HVAC fault); TOR budget not exceeded |
 | DEV-2025-002 | 2025-01-23 | functional_testing | major | Machine | M6 | Injection-time tester software froze; 12 results lost, not enough reserve samples to retest |
 | DEV-2025-003 | 2025-02-06 | packaging | major | Man | M4 | Technician disabled label-presence camera after false rejects; 25 min uninspected |

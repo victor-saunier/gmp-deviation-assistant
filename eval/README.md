@@ -48,7 +48,7 @@ Each review batch has 8 answerable cases and 2 abstain cases.
 | EVAL-002 | 2025-11-06 | incoming_inspection | minor | Material | m4 | DEV-2024-001 | | Needle-shield remover lot with short-shot moulding on 3/200 samples; rejected at receipt |
 | EVAL-003 ⚠ | 2025-11-10 | packaging | major | Man | M1 | DEV-2024-013 | | Operator loaded 2.25 mL cartons on the 1.0 mL line; 140 packed, caught by QA in-process check **before release**. It is a strength mix-up, but contained, so major and not critical. |
 | EVAL-004 | 2025-11-12 | functional_testing | — | — | abstain | | | **Missing information**: "Pens failed a test on line 3." No test, no values, no batch, no unit count. |
-| EVAL-005 | 2025-11-17 | line_clearance | minor | Man | m5 | DEV-2024-012 | | Operator clearance missed one leaflet; QA verification found it before start |
+| EVAL-005 | 2025-11-17 | incoming_inspection | minor | Measurement | m5 | DEV-2024-024 | | Height gauge read +0.05 mm against the gauge block at its daily check (tolerance ±0.03 mm); withdrawn before any lot was measured |
 | EVAL-006 | 2025-11-19 | calibration | critical | Measurement | C1 | DEV-2025-004, DEV-2024-011 | | Needle-extension depth gauge −0.3 mm out of tolerance as found; its results released 3 batches |
 | EVAL-007 ⚠ | 2025-11-24 | environmental_monitoring | minor | Environment | m2 | DEV-2024-005 | | Particle alert limit exceeded during a pressure dip from building-wide ventilation rebalancing. The similar deviation is more than 12 months old and has a different cause, so there is **no E1 escalation**. |
 | EVAL-008 | 2025-11-26 | functional_testing | minor | Man | m5 | | | Analyst set the injection-time tester start trigger to the wrong threshold for one series; retest within spec |
@@ -69,7 +69,7 @@ Each review batch has 8 answerable cases and 2 abstain cases.
 | EVAL-023 | 2026-01-12 | functional_testing | — | — | abstain | | | **Missing test data**: "dose accuracy failed, see attached". There is no attachment and only an average is given, with no individual values. |
 | EVAL-024 | 2026-01-13 | assembly | minor | Machine | m5 | DEV-2024-003 | | Needle-shield feeder jams; affected units auto-ejected, no product impact |
 | EVAL-025 | 2026-01-15 | functional_testing | critical | Material | C1 | | REG-EUGMP-C8, REG-FDA-WL | Complaint: pen did not activate; retained samples 2/50 fail (force > 30 N); housing lot with tight latch tolerance |
-| EVAL-026 ⚠ | 2026-01-19 | calibration | minor | Measurement | m3 | DEV-2024-024 | | Reference timer used 4 days past due date; as-found in tolerance. A similar deviation exists but is more than 12 months old. |
+| EVAL-026 ⚠ | 2026-01-19 | calibration | minor | Man | m3 | DEV-2024-024 | | Analyst used a reference timer 4 days past its due date; as-found in tolerance. Man under the overdue-use rule. The similar deviation is more than 12 months old. |
 | EVAL-027 | 2026-01-21 | environmental_monitoring | minor | Method | m6 | | | Non-critical location sampled after cleaning instead of before (sequence unclear in plan) |
 | EVAL-028 | 2026-01-23 | environmental_monitoring | — | — | abstain | | | **Vague, no evidence**: "Operator says the assembly room felt unusual today." No monitoring data has been checked. |
 | EVAL-029 | 2026-01-26 | documentation | major | Machine | M6 | | | Audit trail of functional-test software found disabled after a vendor update (default setting) |
