@@ -33,3 +33,8 @@ python -m venv .venv
 .\.venv\Scripts\python -m pytest
 .\.venv\Scripts\python scripts\check_data.py
 ```
+
+## License
+MIT, see [LICENSE](LICENSE). This covers the code and the fictional data.
+The regulation summaries in `data/regulations/` are paraphrases written for this project. Each one
+links to its official source; the official texts belong to their publishers.
