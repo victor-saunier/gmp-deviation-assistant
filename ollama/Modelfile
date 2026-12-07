@@ -1,0 +1,5 @@
+# Local model for the evaluation: qwen3:8b with a 12k context window, so the agent's longest
+# requests (about 6.5k tokens) fit. The Ollama default is smaller and would cut them silently.
+#   ollama create qwen3-8b-12k -f ollama/Modelfile
+FROM qwen3:8b
+PARAMETER num_ctx 12288

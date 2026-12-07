@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / ".llm_cache"
 TIMEOUT_S = 120  # a stuck request fails instead of hanging (default is 10 min)
+OLLAMA_TIMEOUT_S = 900  # a local model on a laptop GPU can think for minutes in one step
 MAX_RETRIES = 5  # the SDK retries 429 and 5xx with exponential backoff (and honours Retry-After)
 
 # provider -> (base URL, env var holding the key, env var holding the model ID)
@@ -46,12 +47,17 @@ class LLM:
             api_key = "ollama"  # Ollama ignores the key, but the client needs a value
         else:
             api_key = os.getenv(key_var)
-            if not api_key:
+            if not api_key and client is None:  # a given client (tests, offline replay) needs none
                 raise RuntimeError(f"Set {key_var} in .env (free key, no credit card).")
         self.client = client or openai.OpenAI(base_url=base_url, api_key=api_key,
                                               max_retries=MAX_RETRIES,
-                                              timeout=TIMEOUT_S)
+                                              timeout=OLLAMA_TIMEOUT_S
+                                              if self.provider == "ollama" else TIMEOUT_S)
         self.cache_dir = Path(cache_dir)
+        # Ollama: "none" turns off a thinking model's long reasoning (qwen3 thinks for minutes
+        # per step on a laptop GPU). Empty = the model's default. Part of the cache key.
+        effort = os.getenv("OLLAMA_REASONING_EFFORT") if self.provider == "ollama" else None
+        self.extra = {"reasoning_effort": effort} if effort else {}
 
     def chat(self, messages, tools=None, prompt_version="", tool_choice=None):
         """Send one chat request at temperature 0. Returns (message, usage, cached):
@@ -62,6 +68,7 @@ class LLM:
             request["tools"] = tools
         if tool_choice:
             request["tool_choice"] = tool_choice
+        request.update(self.extra)
         fingerprint = json.dumps({"provider": self.provider, "prompt_version": prompt_version,
                                   **request}, sort_keys=True, ensure_ascii=False)
         path = self.cache_dir / f"{hashlib.sha256(fingerprint.encode()).hexdigest()}.json"
