@@ -68,6 +68,15 @@ and writes `eval/results/<provider>-<prompt version>/`: one raw file per case, t
 stops cleanly when the quota is used up; the same command the next day carries on where it
 stopped. `--cases EVAL-001 EVAL-004` runs a subset. Scoring rules are in `eval/README.md`.
 
+Citation support is checked by a second model, the judge (`JUDGE_MODEL` in `.env`):
+```powershell
+.\.venv\Scripts\python -m eval.judge evalesults\groq-investigation_v1
+.\.venv\Scripts\python -m eval.judge evalesults\groq-investigation_v1 --sample 20
+.\.venv\Scripts\python -m eval.judge evalesults\groq-investigation_v1 --agreement
+```
+The second command writes a blind spot-check sheet (`spot_check.csv`) to fill in by hand;
+the third compares it with the judge. `python -m eval.score <run folder>` rebuilds the tables.
+
 ## License
 MIT, see [LICENSE](LICENSE). This covers the code and the fictional data.
 The regulation summaries in `data/regulations/` are paraphrases written for this project. Each one

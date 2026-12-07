@@ -1,4 +1,7 @@
-"""Eval runner and scorer tests: fake agent, no network, no embedding model."""
+"""Eval runner, scorer and judge tests: fakes only, no network, no embedding model."""
+import csv
+import json
+
 import httpx
 import openai
 
@@ -85,3 +88,47 @@ def test_run_records_failures_stops_on_quota_and_resumes(tmp_path, monkeypatch):
     assert s["abstention_correct"] == {"hits": 1, "n": 2, "rate": 0.5}
     assert s["severity_accuracy"] == {"hits": 0, "n": 1, "rate": 0.0}
     assert "| EVAL-009 | abstain | failed |" in markdown(result)
+
+
+class JudgeLLM:
+    """Answers every judge request: pair 1 supported, pair 2 unsupported, others missing."""
+    provider, model = "fake", "judge"
+
+    def __init__(self):
+        self.requests = []
+
+    def chat(self, messages, tools=None, prompt_version=""):
+        self.requests.append(messages[1]["content"])
+        answer = {"verdicts": [{"n": 1, "verdict": "supported", "reason": "ok"},
+                               {"n": 2, "verdict": "unsupported", "reason": "no"}]}
+        return {"role": "assistant", "content": json.dumps(answer)}, {}, False
+
+
+def test_judge_rows_batches_and_blind_spot_check(tmp_path):
+    from eval.judge import agreement, judge_run, support_summary, write_sheet
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    for case, draft in (("EVAL-001", ANSWER), ("EVAL-004", ABSTAIN)):
+        (raw / f"{case}.json").write_text(json.dumps({"case": case, "draft": draft,
+                                                      "run": META}), encoding="utf-8")
+    llm = JudgeLLM()
+    pairs = judge_run(tmp_path, llm)["pairs"]
+    assert len(pairs) == 5  # 2 + 2 claim citations + 1 CAPA citation; abstain draft skipped
+    assert all("6.9 N" in r for r in llm.requests)  # every request carries the report
+    assert [p["verdict"] for p in pairs][:2] == ["supported", "unsupported"]
+    s = support_summary(pairs)
+    assert s["n"] + s["judge_failed"] == 5 and s["rate"] == round(s["supported"] / s["n"], 3)
+
+    sheet = write_sheet(tmp_path, 3)
+    text = sheet.read_text(encoding="utf-8-sig")
+    assert "unsupported" not in text and "your_verdict" in text  # blind: no judge verdicts
+    assert agreement(tmp_path) is None  # nothing filled in yet
+    rows = list(csv.reader(text.splitlines()))
+    for r in rows[1:]:
+        r[4] = "supported"
+    with sheet.open("w", newline="", encoding="utf-8-sig") as f:
+        csv.writer(f).writerows(rows)
+    a = agreement(tmp_path)
+    assert a["n"] == 3 and a["agree"] == sum(p["verdict"] == "supported" for p in pairs
+                                             if p["id"] in {r[0] for r in rows[1:]})
+    assert "Citation support rate" in markdown(score_run(tmp_path))
