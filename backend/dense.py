@@ -41,9 +41,9 @@ def windows(chunk, count_tokens):
 
 def _fingerprint(chunks):
     """Changes when the model or any chunk changes, so a stale index gets rebuilt."""
-    h = hashlib.sha256(REVISION.encode())
+    h = hashlib.sha256(f"{REVISION}|{MAX_TOKENS}".encode())
     for c in chunks:
-        h.update(chunk_text(c).encode())
+        h.update(f"{c['id']}|{chunk_text(c)}".encode())
     return h.hexdigest()[:16]
 
 
