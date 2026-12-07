@@ -6,7 +6,11 @@ requires-python = ">=3.11"
 dependencies = [
     "pyyaml>=6.0",
     "rank-bm25>=0.2.2",
+    "sentence-transformers>=5.0",
+    "chromadb>=1.0",
 ]
+# CPU-only torch is enough (526 chunks) and much smaller than the CUDA build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
 
 [project.optional-dependencies]
 dev = [
@@ -24,6 +28,7 @@ packages = ["backend"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+markers = ["model: needs the embedding model (about 130 MB download); skip with -m \"not model\""]
 
 [tool.ruff]
 line-length = 100
