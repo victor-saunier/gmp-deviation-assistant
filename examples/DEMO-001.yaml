@@ -1,0 +1,16 @@
+# Demo deviation for the CLI (fictional, written for M2). Not an eval case, never indexed.
+id: DEMO-001
+fictional: true
+date: 2026-02-10
+area: packaging
+product: HX-Pen 1.0 mL
+batch: HV26B-0371
+reporter: Packaging operator
+description: >
+  During the 14:00 line check on packaging Line P2, 3 of 20 cartons checked had a
+  smeared, unreadable expiry date. The inkjet printer head was last cleaned at 06:00;
+  the work instruction requires cleaning every 8 hours. Cartons printed before 13:00
+  were readable.
+immediate_actions: >
+  Line stopped at 14:05. About 2,400 cartons printed since 13:00 were put on hold.
+  The printer head was cleaned and a test print was checked and found readable.

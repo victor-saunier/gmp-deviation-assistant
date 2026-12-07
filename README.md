@@ -21,7 +21,7 @@ Work in progress. M0 (fictional data set) is done; M1 (retrieval with citations)
 | `data/` | Fictional SOPs, regulation summaries, past deviations (indexed for retrieval) | M0 |
 | `eval/cases/` | 30 held-out evaluation cases — **never indexed** | M0 |
 | `scripts/check_data.py` | Data validation + review summary tables | M0 |
-| `backend/` | Corpus loader, section chunks, hybrid search (BM25 + embeddings, RRF); later agent, API | M1–M2 |
+| `backend/` | Corpus loader, section chunks, hybrid search (BM25 + embeddings, RRF), LLM client, agent; later API | M1–M2 |
 | `prompts/` | Versioned prompts | M2 |
 | `eval/run.py` | Evaluation runner | M3 |
 | `frontend/` | React review UI | M4 |
@@ -43,6 +43,20 @@ Each result carries a citation ID such as `SOP-007 §5.3`. Options: `--kind sop|
 (repeatable) and `--mode hybrid|bm25|dense`. The first run downloads the embedding model
 (`BAAI/bge-small-en-v1.5`, about 130 MB) and builds the index in `.chroma/` (about 30 s).
 Tests that need the model are marked; `pytest -m "not model"` skips them.
+
+## Draft an investigation (M2)
+Copy `.env.example` to `.env` and fill in a free key and model ID (Gemini, Groq) or a local
+Ollama model. No paid API is needed.
+```powershell
+.\.venv\Scripts\python -m backend.draft examples\DEMO-001.yaml --provider groq
+```
+The agent searches the SOPs, past deviations and regulations, then returns a validated
+`InvestigationDraft` as JSON: severity, 6M root cause, similar past deviations and CAPA, each
+claim with its own citation IDs, plus run details (model, prompt version, retrieved passages,
+steps, tokens, time). Every citation must be a passage a tool returned in that run. When the
+report lacks facts, the draft abstains and lists what is missing (`examples\DEMO-003.yaml`).
+LLM answers are cached in `.llm_cache/`, so a re-run costs no quota. The draft is decision
+support only: a qualified person reviews and decides.
 
 ## License
 MIT, see [LICENSE](LICENSE). This covers the code and the fictional data.
