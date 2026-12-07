@@ -53,12 +53,15 @@ class LLM:
                                               timeout=TIMEOUT_S)
         self.cache_dir = Path(cache_dir)
 
-    def chat(self, messages, tools=None, prompt_version=""):
+    def chat(self, messages, tools=None, prompt_version="", tool_choice=None):
         """Send one chat request at temperature 0. Returns (message, usage, cached):
-        the assistant message as a dict, token counts, and whether it came from the cache."""
+        the assistant message as a dict, token counts, and whether it came from the cache.
+        tool_choice (e.g. one tool's name spec) forces that tool call."""
         request = {"model": self.model, "messages": messages, "temperature": 0}
         if tools:
             request["tools"] = tools
+        if tool_choice:
+            request["tool_choice"] = tool_choice
         fingerprint = json.dumps({"provider": self.provider, "prompt_version": prompt_version,
                                   **request}, sort_keys=True, ensure_ascii=False)
         path = self.cache_dir / f"{hashlib.sha256(fingerprint.encode()).hexdigest()}.json"
