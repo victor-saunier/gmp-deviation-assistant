@@ -1,0 +1,57 @@
+{
+  "case": "EVAL-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Measurement tool failure to meet tolerance limits risks accepting non-conforming components, impacting product quality and regulatory compliance",
+      "citations": [
+        "SOP-001 §5.3"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "Height gauge HG-03 exhibits inconsistent measurement accuracy due to potential mechanical drift or calibration drift beyond daily check resolution",
+      "citations": [
+        "SOP-003 §3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Send HG-03 to metrology lab for detailed verification",
+        "citations": [
+          "SOP-001 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review calibration intervals for critical measurement tools",
+        "citations": [
+          "SOP-001 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-002 §6",
+      "SOP-001 §5.1",
+      "SOP-001 §5.3",
+      "SOP-001 §5.4",
+      "SOP-003 §3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 7491,
+    "completion_tokens": 2030,
+    "cached": false,
+    "error": null,
+    "latency_s": 65.6
+  }
+}

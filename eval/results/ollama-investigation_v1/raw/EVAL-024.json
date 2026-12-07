@@ -1,0 +1,74 @@
+{
+  "case": "EVAL-024",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The defect was caught by in-process controls (automatic ejection and vision inspection) with no product impact, matching rule m5 in SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The air jet system's nozzle became blocked by plastic dust, causing misoriented parts to pile up at the outlet.",
+      "citations": [
+        "SOP-003 §5.3",
+        "SOP-002 §5.1"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-003",
+      "DEV-2024-017"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement a scheduled maintenance protocol for air-jet nozzles on all assembly lines",
+        "citations": [
+          "SOP-003 §5.3",
+          "REG-EUGMP-C1 §2.2"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Conduct root-cause analysis on dust accumulation in air-jet systems",
+        "citations": [
+          "SOP-003 §5.3",
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.1",
+      "SOP-002 §6",
+      "SOP-001 §5.8",
+      "SOP-002 §3",
+      "DEV-2024-003 §6",
+      "DEV-2024-003 §2",
+      "DEV-2024-017 §3",
+      "DEV-2024-017 §1",
+      "DEV-2024-003 §1",
+      "REG-EUGMP-C1 §1",
+      "REG-EUGMP-C1 §2.2",
+      "REG-EUGMP-C8 §2.2",
+      "REG-EUGMP-C8 §3.1",
+      "REG-EUGMP-C8 §4.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 12401,
+    "completion_tokens": 2454,
+    "cached": false,
+    "error": null,
+    "latency_s": 87.1
+  }
+}

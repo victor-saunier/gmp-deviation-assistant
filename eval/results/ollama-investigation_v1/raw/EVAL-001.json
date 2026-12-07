@@ -1,0 +1,75 @@
+{
+  "case": "EVAL-001",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Rule C1 applies: a defect that can harm a patient or cause dose failure (activation force below 8-20 N) has reached product",
+      "citations": [
+        "SOP-002 §5.1",
+        "REG-EUGMP-C1 §1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The new low-friction coating on trigger-sleeve lot TS-2510-022 reduced activation force below specification",
+      "citations": [
+        "SOP-003 §5.3",
+        "REG-EUGMP-C1 §1"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-009",
+      "DEV-2025-007"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Retest all pens from batch HV25K-0311 and isolate affected units",
+        "citations": [
+          "SOP-001 §5.8",
+          "REG-EUGMP-C8 §3.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Audit supplier TS-2510-022's coating process and enforce additional material testing",
+        "citations": [
+          "REG-EUGMP-C1 §1",
+          "REG-ISO13485 §3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §6",
+      "SOP-002 §2",
+      "SOP-002 §5.1",
+      "SOP-001 §5.8",
+      "DEV-2024-009 §2",
+      "DEV-2025-007 §3",
+      "DEV-2025-007 §6",
+      "DEV-2024-009 §5",
+      "DEV-2025-007 §2",
+      "REG-ISO13485 §3",
+      "REG-EUGMP-C1 §2.2",
+      "REG-ISO13485 §2",
+      "REG-EUGMP-C1 §1",
+      "REG-EUGMP-C8 §3.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 4,
+    "prompt_tokens": 18253,
+    "completion_tokens": 2308,
+    "cached": false,
+    "error": null,
+    "latency_s": 92.8
+  }
+}

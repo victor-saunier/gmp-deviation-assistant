@@ -1,0 +1,30 @@
+{
+  "case": "EVAL-004",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "product",
+      "batch",
+      "immediate_actions"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [],
+    "steps": 1,
+    "prompt_tokens": 1264,
+    "completion_tokens": 266,
+    "cached": false,
+    "error": null,
+    "latency_s": 8.7
+  }
+}

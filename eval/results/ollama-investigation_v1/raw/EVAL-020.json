@@ -1,0 +1,68 @@
+{
+  "case": "EVAL-020",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M5 (non-conforming material used in production) applies: the defective shipper-box lot was used in packaging operations before detection, constituting a major deviation per SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The glue formulation in SB-2512-009 failed to meet adhesion requirements, as evidenced by the broken seams and absence of prior issues in the same storage zone.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Isolate lot SB-2512-009 and initiate supplier audit for glue formulation",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional incoming inspection for glue adhesion testing on all packaging-material lots",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "DEV-2025-025 §6",
+      "DEV-2025-025 §3",
+      "DEV-2025-020 §4",
+      "DEV-2025-009 §6",
+      "DEV-2025-018 §3",
+      "REG-EUGMP-C1 §1",
+      "REG-EUGMP-C8 §3.2",
+      "REG-EUGMP-C8 §4.2",
+      "REG-EUGMP-C8 §1",
+      "REG-21CFR820 §4",
+      "SOP-002 §5.1",
+      "SOP-003 §4",
+      "SOP-003 §5.3",
+      "SOP-003 §1",
+      "SOP-003 §8",
+      "SOP-003 §5.4"
+    ],
+    "steps": 4,
+    "prompt_tokens": 17018,
+    "completion_tokens": 2466,
+    "cached": false,
+    "error": null,
+    "latency_s": 86.3
+  }
+}
