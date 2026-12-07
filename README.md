@@ -13,7 +13,7 @@ audit trail. The project's core is a measured evaluation on a held-out test set.
 > It is **not** a validated system and makes no compliance claim.
 
 ## Status
-Work in progress. M0 (fictional data set) is done; M1 (retrieval with citations) is in review.
+Work in progress. M0 (data), M1 (retrieval) and M2 (agent) are done; M3 (evaluation) is in progress.
 
 ## Repository layout
 | Path | Content | Milestone |
@@ -57,6 +57,16 @@ steps, tokens, time). Every citation must be a passage a tool returned in that r
 report lacks facts, the draft abstains and lists what is missing (`examples\DEMO-003.yaml`).
 LLM answers are cached in `.llm_cache/`, so a re-run costs no quota. The draft is decision
 support only: a qualified person reviews and decides.
+
+## Evaluate (M3)
+```powershell
+.\.venv\Scripts\python -m eval.run --provider groq
+```
+Runs the agent on the 30 held-out cases (it sees only the intake fields, never the labels)
+and writes `eval/results/<provider>-<prompt version>/`: one raw file per case, then
+`results.json` and `results.md`. Groq's free tier allows about 10 drafts a day, so the run
+stops cleanly when the quota is used up; the same command the next day carries on where it
+stopped. `--cases EVAL-001 EVAL-004` runs a subset. Scoring rules are in `eval/README.md`.
 
 ## License
 MIT, see [LICENSE](LICENSE). This covers the code and the fictional data.
