@@ -12,6 +12,7 @@ __pycache__/
 node_modules/
 dist/
 .chroma/
+.llm_cache/
 *.sqlite
 *.db
 .pytest_cache/

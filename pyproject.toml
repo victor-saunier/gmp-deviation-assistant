@@ -8,6 +8,8 @@ dependencies = [
     "rank-bm25>=0.2.2",
     "sentence-transformers>=5.0",
     "chromadb>=1.0",
+    "openai>=1.60",  # client library only: talks to Gemini/Groq/Ollama, never to OpenAI
+    "python-dotenv>=1.0",
 ]
 # CPU-only torch is enough (526 chunks) and much smaller than the CUDA build:
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
