@@ -70,12 +70,9 @@ stopped. `--cases EVAL-001 EVAL-004` runs a subset. Scoring rules are in `eval/R
 
 Citation support is checked by a second model, the judge (`JUDGE_MODEL` in `.env`):
 ```powershell
-.\.venv\Scripts\python -m eval.judge eval
-esults\groq-investigation_v1
-.\.venv\Scripts\python -m eval.judge eval
-esults\groq-investigation_v1 --sample 20
-.\.venv\Scripts\python -m eval.judge eval
-esults\groq-investigation_v1 --agreement
+.\.venv\Scripts\python -m eval.judge eval\results\groq-investigation_v1
+.\.venv\Scripts\python -m eval.judge eval\results\groq-investigation_v1 --sample 20
+.\.venv\Scripts\python -m eval.judge eval\results\groq-investigation_v1 --agreement
 ```
 The second command writes a blind spot-check sheet (`spot_check.csv`) to fill in by hand;
 the third compares it with the judge. `python -m eval.score <run folder>` rebuilds the tables.
