@@ -1,0 +1,42 @@
+id: EVAL-013
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2025-12-12
+area: assembly
+product: HX-Pen 2.25 mL
+batch: HV25L-0329
+reporter: Shift supervisor
+description: >
+  At the 13:00 hourly check on assembly Line 2, the defect rate was 2.9 %, above the
+  2 % action limit; at 12:00 it was 0.8 %. Nearly all rejects were rear caps not fully
+  pressed home, rejected by the vision system. The press force recorded by the
+  rear-cap station had been falling slowly all morning while the recipe values were
+  unchanged. Maintenance removed the press tool and found the contact face of the
+  insert worn through its hard coating, with a shallow step about 0.2 mm deep. The
+  tool was last checked for wear at preventive maintenance on 2025-11-20 and was then
+  within limits. The rear caps in use are from a lot accepted at full inspection.
+immediate_actions: >
+  The line was stopped at 13:05 and QA was informed. The 1,120 units assembled since
+  the 12:00 check were put on hold. Maintenance fitted a new press insert. After the
+  repair, the operator inspected 10 units like at line start, and a second person
+  confirmed the settings.
+  Rejected units are in the locked reject bin.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: major
+  root_cause_category: Machine
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-007]
+  expected_similar: [DEV-2024-017]
+  rationale: >
+    SOP-002 §5.1 rule M1: an in-process defect rate above the action limit (2.9 %
+    against 2 %, SOP-007 §5.4), found and contained before release. SOP-003 §5.3
+    tie-break rule 1: a worn part of production equipment, so Machine. The recipe
+    was unchanged (not a set-up error, Man), the caps came from an accepted lot (not
+    Material), and the tool had passed its wear check three weeks earlier under
+    SOP-007 §5.6 (not a missing check, Method). Similar to DEV-2024-017 (defect rate
+    above the action limit from a worn crimping-station bearing), but that is more
+    than 12 months old and concerns another station and part, so not a repeat under
+    SOP-002 §5.2 rule E1. DEV-2025-009 (within 12 months, Machine, assembly) was a
+    failed orientation sensor, a different failure mode and cause.

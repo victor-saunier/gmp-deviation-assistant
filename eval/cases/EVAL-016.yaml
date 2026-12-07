@@ -1,0 +1,49 @@
+id: EVAL-016
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2025-12-19
+area: incoming_inspection
+product: HX-Pen 1.0 mL
+batch: HV25L-0333
+reporter: QA specialist
+description: >
+  On assembly Line 1 on 2025-12-18, the vision system started rejecting units for
+  housing closure: the two housing halves did not stay snapped together, and the
+  hourly defect rate reached 1.4 %. Housing lot HS-2511-047, issued that morning,
+  was measured: the snap-fit hook height was below the drawing tolerance on 9 of 32
+  parts. Housings of the previous lot were all within tolerance. At receipt on 2025-12-02 the lot had been
+  accepted as a skip lot: CoA reviewed, identity confirmed and 20 parts checked
+  visually. The housing supplier was moved from reduced to full inspection in the
+  approved supplier list on 2025-09-24, after an audit found its gauges overdue for
+  calibration. In the ERP system the supplier's materials were still set to skip-lot.
+immediate_actions: >
+  The line was stopped and the 2,050 units of batch HV25L-0333 assembled with lot
+  HS-2511-047 were put on hold. The rest of the lot was blocked and labelled
+  REJECTED, and a supplier complaint was opened. The supplier's other lots in stock
+  were put back in quarantine for full inspection.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: major
+  root_cause_category: Method
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-006, REG-ISO13485]
+  expected_similar: [DEV-2025-007]
+  rationale: >
+    SOP-002 §5.1 rule M5: non-conforming material found after it was used in
+    production; the units were contained before release. Root cause: M5 is about why
+    non-conforming material reached production, and here the escape was ours. The
+    lot should have been fully inspected, which measures hook height (SOP-006 §5.2),
+    but SOP-006 §5.3 says how a supplier earns reduced inspection and not what must
+    happen when its status is lowered, so nobody had the task of ending skip-lot in
+    the ERP. Tie-break rule 3 (supplier defect, Material) does not decide, because
+    the supplier's defect is not the root cause: a correctly applied full inspection
+    would have rejected the lot. The written procedure allowed the error (SOP-003
+    §5.3 tie-break rule 4), so Method; the supplier's defect is a contributing
+    factor, handled by the supplier complaint. REG-ISO13485 §2
+    expects a change in supplier status to be reflected in how purchased product is
+    verified. DEV-2025-007 (within 12 months, a skip lot accepted on CoA that failed
+    in assembly) is not a repeat under SOP-002 §5.2 rule E1: a different supplier
+    and component, and a different cause (an unnotified process change at a supplier
+    with a valid reduced status, Material). That spring supplier went to full
+    inspection in April 2025 and back to reduced in October 2025, correctly.

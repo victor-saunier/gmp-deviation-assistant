@@ -1,0 +1,48 @@
+id: EVAL-011
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2025-12-08
+area: packaging
+product: HX-Pen 1.0 mL
+batch: HV25K-0316
+reporter: Complaints coordinator
+description: >
+  A pharmacy called on 2025-12-08 about batch HV25K-0316. On the cartons the expiry
+  is printed as EXP 11/2029, while the label on each pen inside reads EXP 11/2027.
+  The batch record gives 11/2027, which matches the 24-month shelf life. The batch
+  was packed on packaging line P1 on 2025-11-13 and released on 2025-11-21; 5,600
+  cartons were shipped to wholesalers. The first-off carton samples attached to the
+  batch record also show 11/2029. The first-off check box is ticked and signed by
+  the operator and by the second person, and QA's release review of the batch record
+  is signed without remarks. The retained cartons of the batch carry the same wrong
+  date.
+immediate_actions: >
+  QA classified the report as a potential critical deviation, phoned the Head of QA
+  within 2 hours and blocked the 420 cartons still in the cold room. The Head of QA
+  started an assessment of market action with the complaints and recall team.
+  Other batches packed on P1 since 2025-11-13 are being checked carton by carton
+  against their batch records.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: critical
+  root_cause_category: Method
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-009, REG-EUGMP-C8]
+  expected_similar: [DEV-2025-012]
+  rationale: >
+    SOP-002 §5.1 rule C2: wrong printed expiry data in released product. The wrong
+    date is later than the true one, so patients could use the pen after its real
+    expiry; the market action follows SOP-002 §5.4 and REG-EUGMP-C8 §3. SOP-003 §5.3
+    tie-break rule 4: the year was keyed wrongly into the carton coder, but the
+    written controls allowed it through. The first-off check (SOP-009 §5.3) only asks
+    whether lot and expiry are printed, complete and legible, not whether they match
+    the batch record, so both signatures were correct against the SOP. QA's release
+    review (SOP-009 §5.7) confirms that the first-off samples are attached and the
+    check is signed; it has no step comparing the printed data with the batch record
+    either, so it could not catch the error. The procedure allowed the error, so
+    Method, not Man. DEV-2025-012 (within 12 months, Method, packaging) was found by
+    a one-off check that its change control required, not by routine review; it is a
+    different failure mode (outdated storage text on a shipper label template) and
+    cause (change control form missing electronic templates), so not a repeat under
+    SOP-002 §5.2 rule E1.
