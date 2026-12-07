@@ -1,0 +1,57 @@
+{
+  "case": "EVAL-010",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Temperature exceeded allowable limit, doubling exposure time and risking product quality",
+      "citations": [
+        "SOP-003 §5.7"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Tray movement through single airlock with three lines caused prolonged exposure above 25°C",
+      "citations": [
+        "SOP-003 §5.7"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Restrict concurrent assembly lines to two during tray movement through the airlock",
+        "citations": [
+          "SOP-001 §7"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct chiller capacity audit for three-line operations",
+        "citations": [
+          "SOP-001 §7"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-013 §7",
+      "SOP-003 §5.7",
+      "SOP-004 §7",
+      "SOP-001 §7",
+      "SOP-013 §5.4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 7330,
+    "completion_tokens": 1707,
+    "cached": false,
+    "error": null,
+    "latency_s": 55.0
+  }
+}

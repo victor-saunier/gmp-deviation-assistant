@@ -1,0 +1,62 @@
+{
+  "case": "EVAL-022",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Mix-up between batches could result in incorrect product distribution, posing patient safety risks",
+      "citations": [
+        "REG-21CFR820 §4"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The rotary accumulation buffer was not included in the P2 line clearance checklist, leading to units remaining in the buffer during line stops and causing batch mix-up",
+      "citations": [
+        "SOP-010 §5.2"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Add the buffer to the P2 checklist and install a presence sensor",
+        "citations": [
+          "SOP-010 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update changeover checklists to include all new equipment and train staff on revised procedures",
+        "citations": [
+          "SOP-010 §5.6"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "REG-21CFR820 §4",
+      "REG-21CFR820 §7",
+      "REG-21CFR820 §2",
+      "REG-ISO13485 §5.1",
+      "REG-ISO13485 §2",
+      "SOP-010 §5.3",
+      "SOP-010 §5.6",
+      "SOP-010 §5.2",
+      "SOP-010 §4",
+      "SOP-010 §3"
+    ],
+    "steps": 8,
+    "prompt_tokens": 31349,
+    "completion_tokens": 4309,
+    "cached": false,
+    "error": null,
+    "latency_s": 149.2
+  }
+}

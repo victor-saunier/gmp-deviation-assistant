@@ -1,0 +1,64 @@
+{
+  "case": "EVAL-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Exceeded alert limit for non-viable particles (2,040,000 ≥0.5 µm/m³) per SOP-011 §5.4 (removed invalid citation)",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Ventilation rebalancing caused temporary pressure loss, allowing particle ingress",
+      "citations": [
+        "SOP-011 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-005"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Revalidate ventilation system calibration and flow rate compliance",
+        "citations": [
+          "SOP-011 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time pressure monitoring during facility maintenance",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.1",
+      "SOP-011 §4",
+      "SOP-011 §5.3",
+      "SOP-002 §1",
+      "DEV-2024-005 §4",
+      "DEV-2024-005 §1",
+      "DEV-2024-005 §2",
+      "DEV-2024-005 §3",
+      "DEV-2025-005 §3"
+    ],
+    "steps": 4,
+    "prompt_tokens": 13723,
+    "completion_tokens": 2459,
+    "cached": false,
+    "error": null,
+    "latency_s": 85.3
+  }
+}

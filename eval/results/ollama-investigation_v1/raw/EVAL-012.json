@@ -1,0 +1,80 @@
+{
+  "case": "EVAL-012",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The calibration accuracy ratio failed to meet the 4:1 requirement (SOP-012 §5.4), which directly impacts measurement reliability and could compromise product quality if undetected",
+      "citations": [
+        "REG-EUGMP-C8 §2.2"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "Use of a lower-grade reference load cell during calibration resulted in an accuracy ratio of 2.5:1, below the required 4:1 standard",
+      "citations": [
+        "SOP-012 §5.4",
+        "REG-EUGMP-C8 §2.2"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace and reroute FT-01's load-cell cable",
+        "citations": [
+          "SOP-012 §5.4",
+          "DEV-2025-004 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Verify reference load cell availability before calibration",
+        "citations": [
+          "SOP-012 §5.4",
+          "REG-EUGMP-C8 §4.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement weekly reference-force checks for all force testers",
+        "citations": [
+          "SOP-012 §5.4",
+          "DEV-2025-004 §5"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-012 §8",
+      "SOP-012 §5.4",
+      "SOP-012 §4",
+      "SOP-012 §5.2",
+      "SOP-003 §5.3",
+      "DEV-2025-004 §4",
+      "DEV-2025-004 §3",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §5",
+      "DEV-2025-004 §2",
+      "REG-EUGMP-C1 §1",
+      "REG-ISO13485 §1",
+      "REG-EUGMP-C8 §4.2",
+      "REG-EUGMP-C8 §2.2",
+      "REG-EUGMP-C8 §3.2"
+    ],
+    "steps": 4,
+    "prompt_tokens": 18265,
+    "completion_tokens": 2655,
+    "cached": false,
+    "error": null,
+    "latency_s": 96.5
+  }
+}

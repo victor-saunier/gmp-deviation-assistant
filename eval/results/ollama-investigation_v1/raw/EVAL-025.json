@@ -1,0 +1,57 @@
+{
+  "case": "EVAL-025",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Failure to meet force specification (8-20 N) with two units requiring 31.4 N/33.0 N, posing risk to patient safety and product efficacy",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "Mold cavity 7's die height was not maintained within tolerance, causing excessive latch height in housings",
+      "citations": [
+        "SOP-001 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Inspect and recalibrate mold cavity 7; replace affected housings",
+        "citations": [
+          "SOP-001 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time mold cavity monitoring and increase frequency of dimensional checks on critical features",
+        "citations": [
+          "SOP-001 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §1",
+      "SOP-002 §5.1",
+      "SOP-002 §5.4",
+      "SOP-002 §3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 7734,
+    "completion_tokens": 2160,
+    "cached": false,
+    "error": null,
+    "latency_s": 70.6
+  }
+}

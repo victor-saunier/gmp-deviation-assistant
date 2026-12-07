@@ -1,0 +1,70 @@
+{
+  "case": "EVAL-002",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The defect is classified as a major defect per the drawing, and no critical rules (C1) apply since it does not pose patient risk or dose failure.",
+      "citations": [
+        "SOP-002 §5.1",
+        "REG-EUGMP-C8 §1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "Incomplete moulding due to insufficient maintenance of the supplier's mould, leading to short shots in the grip ribs.",
+      "citations": [
+        "DEV-2024-001 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reject the lot and require supplier to replace defective parts",
+        "citations": [
+          "REG-EUGMP-C8 §4.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional mould maintenance checks and supplier audits",
+        "citations": [
+          "DEV-2024-001 §4"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.1",
+      "SOP-002 §1",
+      "SOP-002 §5.2",
+      "SOP-002 §5.3",
+      "DEV-2024-001 §4",
+      "DEV-2024-001 §5",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §2",
+      "DEV-2024-001 §6",
+      "REG-EUGMP-C1 §1",
+      "REG-EUGMP-C8 §2.2",
+      "REG-EUGMP-C8 §3.1",
+      "REG-EUGMP-C8 §4.2",
+      "REG-EUGMP-C8 §1"
+    ],
+    "steps": 5,
+    "prompt_tokens": 18037,
+    "completion_tokens": 3688,
+    "cached": false,
+    "error": null,
+    "latency_s": 127.7
+  }
+}

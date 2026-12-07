@@ -1,0 +1,78 @@
+{
+  "case": "EVAL-019",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Previous-batch material was found after the next batch had started (rule M7, SOP-002 §5.1).",
+      "citations": [
+        "SOP-002 §5.1",
+        "DEV-2024-021 §6"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The hinge spring failure caused the flap to remain half-open, allowing a previous-batch unit to become lodged in the chute.",
+      "citations": [
+        "SOP-003 §5.3",
+        "DEV-2024-021 §6"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-021",
+      "DEV-2025-006"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the hinge spring and inspect the reject chute mechanism for wear.",
+        "citations": [
+          "SOP-003 §5.7"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional maintenance checks on reject chute components and revise line clearance training to emphasize visual confirmation of chute closure.",
+        "citations": [
+          "SOP-003 §5.4",
+          "SOP-001 §5.8"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §6",
+      "SOP-002 §2",
+      "SOP-002 §5.1",
+      "SOP-001 §5.8",
+      "SOP-003 §4",
+      "SOP-003 §5.3",
+      "SOP-003 §8",
+      "SOP-003 §5.7",
+      "SOP-003 §5.4",
+      "DEV-2024-008 §1",
+      "DEV-2024-001 §2",
+      "DEV-2025-006 §6",
+      "DEV-2024-008 §2",
+      "DEV-2024-021 §6",
+      "REG-EUGMP-C1 §1",
+      "REG-EUGMP-C8 §4.2",
+      "REG-EUGMP-C8 §1",
+      "REG-EUGMP-C8 §3.2",
+      "REG-EUGMP-C1 §2.2"
+    ],
+    "steps": 2,
+    "prompt_tokens": 6123,
+    "completion_tokens": 1280,
+    "cached": false,
+    "error": null,
+    "latency_s": 44.0
+  }
+}

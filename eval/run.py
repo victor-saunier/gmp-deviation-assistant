@@ -12,12 +12,25 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import openai
 
 from backend.agent import PROMPT_VERSION, investigate
 from backend.llm import CACHE_DIR, LLM, PROVIDERS, QuotaError
 from eval.score import ROOT, load_cases, markdown, write_report
+
+
+class NoNetwork:
+    """--offline (CI): every LLM answer must come from the cache. A miss stops the run, so a
+    replay never calls an API and never passes on answers it does not have."""
+
+    def __init__(self):
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
+
+    def _create(self, **request):
+        raise RuntimeError("cache miss in --offline mode: the committed answers do not match "
+                           "this run (prompt, tools or retrieved passages changed)")
 
 
 def run(cases, llm, out):
@@ -50,10 +63,13 @@ def main(argv=None):
     p.add_argument("--out", type=Path,
                    help="run folder (default: eval/results/<provider>-<prompt version>)")
     p.add_argument("--cache-dir", type=Path, default=CACHE_DIR, help="LLM answer cache")
+    p.add_argument("--offline", action="store_true",
+                   help="replay from the cache only; a cache miss is an error (CI)")
     args = p.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
-    llm = LLM(args.provider, cache_dir=args.cache_dir)
+    llm = LLM(args.provider, cache_dir=args.cache_dir,
+              client=NoNetwork() if args.offline else None)
     out = args.out or ROOT / "eval" / "results" / f"{llm.provider}-{PROMPT_VERSION}"
     cases = load_cases(set(args.cases or []))
     if not run(cases, llm, out):

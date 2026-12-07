@@ -1,0 +1,16 @@
+{
+  "case": "EVAL-006",
+  "draft": null,
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [],
+    "steps": 8,
+    "prompt_tokens": 30608,
+    "completion_tokens": 5554,
+    "cached": false,
+    "error": "no valid draft after 8 steps",
+    "latency_s": 194.5
+  }
+}

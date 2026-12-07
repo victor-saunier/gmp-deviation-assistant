@@ -1,0 +1,30 @@
+{
+  "case": "EVAL-009",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "Expected activation-force values for the test",
+      "Reason for batch failure despite passing the test",
+      "Method used to detect the deviation beyond test results"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [],
+    "steps": 2,
+    "prompt_tokens": 3247,
+    "completion_tokens": 789,
+    "cached": false,
+    "error": null,
+    "latency_s": 24.8
+  }
+}

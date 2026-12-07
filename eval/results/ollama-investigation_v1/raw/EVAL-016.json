@@ -1,0 +1,77 @@
+{
+  "case": "EVAL-016",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Snap-fit failure could harm patient safety or cause dose failure (rule C1)",
+      "citations": [
+        "SOP-002 §5.1",
+        "REG-EUGMP-C1 §2.2"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's overdue calibration of gauges led to out-of-tolerance snap-fit hooks in housing lot HS-2511-047",
+      "citations": [
+        "SOP-003 §5.3",
+        "DEV-2024-024 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-024"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Recalibrate supplier's gauges and verify current lot HS-2511-047",
+        "citations": [
+          "SOP-003 §5.4",
+          "REG-ISO13485 §2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update ERP system to enforce full inspection for supplier materials",
+        "citations": [
+          "REG-EUGMP-C1 §2.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.1",
+      "SOP-002 §8",
+      "SOP-004 §5.2",
+      "SOP-001 §5.4",
+      "SOP-003 §4",
+      "SOP-003 §5.3",
+      "SOP-003 §1",
+      "SOP-003 §8",
+      "SOP-003 §5.4",
+      "DEV-2024-024 §6",
+      "DEV-2024-024 §4",
+      "DEV-2024-024 §2",
+      "DEV-2024-019 §4",
+      "DEV-2024-011 §3",
+      "REG-ISO13485 §2",
+      "REG-FDA-WL §7",
+      "REG-ISO13485 §3",
+      "REG-EUGMP-C1 §1",
+      "REG-EUGMP-C1 §2.2"
+    ],
+    "steps": 5,
+    "prompt_tokens": 29038,
+    "completion_tokens": 2932,
+    "cached": false,
+    "error": null,
+    "latency_s": 112.2
+  }
+}

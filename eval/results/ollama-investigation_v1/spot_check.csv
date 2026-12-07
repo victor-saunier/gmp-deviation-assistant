@@ -1,0 +1,240 @@
+﻿id,claim,citation,passage,your_verdict
+EVAL-001#6,corrective action: Retest all pens from batch HV25K-0311 and isolate affected units,REG-EUGMP-C8 §3.2,"When a quality defect may lead to a recall or to an abnormal restriction in supply, the manufacturer reports it in a timely manner to:
+- the marketing authorisation holder;
+- all concerned competent authorities.
+
+The Principle of the chapter refers to **confirmed** quality defects in this context.",
+EVAL-002#5,preventive action: Implement additional mould maintenance checks and supplier audits,DEV-2024-001 §4,"**Root cause (Material):** a worn parting line on cavity 3 of the supplier's mould, caused by mould maintenance postponed at the supplier. This is a defect made by the supplier (SOP-003 §5.3, tie-break rule 3). Our incoming inspection detected it as designed.",
+EVAL-003#5,corrective action: Isolate the batch and initiate full investigation,SOP-001 §5.3,"1. QA gives the deviation a provisional severity (minor, major or critical) within **2 working days** of reporting, using the decision table in SOP-002 §5.1 and the escalation rules in SOP-002 §5.2.
+2. The classification and the rule applied (for example ""rule M1"") are recorded in the deviation report.
+3. A change of classification follows SOP-002 §5.3.",
+EVAL-007#1,"Exceeded alert limit for non-viable particles (2,040,000 ≥0.5 µm/m³) per SOP-011 §5.4 (removed invalid citation)",SOP-002 §5.1,"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
+
+**Critical**
+
+| Rule | Applies when |
+|---|---|
+| C1 | A defect that can harm a patient or cause a dose failure (activation, delivered dose, needle extension, container integrity) has reached, or may have reached, released product. This includes released batches whose test results came from an instrument later found out of tolerance, when an impact cannot be excluded. |
+| C2 | A mix-up of strength, product or labelling (including printed lot or expiry data) in released product. |
+| C3 | Deliberate falsification of GMP data: recording a result for a test not performed, backdating, or pre-signing a step before it is done. |
+| C4 | Loss of batch traceability in released product, e.g. units of one batch packed in another batch's cases. |
+
+**Major**
+
+| Rule | Applies when |
+|---|---|
+| M1 | An OOS test result, or OOS product, component or labelling, or an in-process defect rate above the action limit — found and contained before release. |
+| M2 | A measuring instrument was out of tolerance as found, and its results were used for a GMP decision (batch acceptance, test result, EM result). No released product is affected. |
+| M3 | An EM action limit was exceeded, or EM data is invalid or missing for a critical location or for more than one sampling round. |
+| M4 | An unvalidated method, process or rework was used, or an automated inspection (vision system, camera, sensor check) was bypassed or disabled without QA approval. |
+| M5 | Non-conforming material was found after it had been used in production. |
+| M6 | A GMP record or data item cannot be attributed to a person, is lost, or cannot be reconstructed; or a TOR budget or storage temperature limit was exceeded or not monitored. |
+| M7 | Line clearance failure: material of a previous batch was found after the next batch had started, and was contained. |
+
+**Minor**
+
+| Rule | Applies when |
+|---|---|
+| m1 | A GDP or procedural error with no impact on product or data integrity. |
+| m2 | An EM alert limit was exceeded, but the action limit was not reached. |
+| m3 | Equipment was used past its calibration due date but was within tolerance as found; or a calibration paperwork gap with no impact on results. |
+| m4 | Non-conforming material was detected at incoming inspection and quarantined before use. |
+| m5 | A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact. |
+| m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
+| m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
+
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.",
+EVAL-010#2,Tray movement through single airlock with three lines caused prolonged exposure above 25°C,SOP-003 §5.7,"The report contains:
+- a summary of the deviation and its classification (with the rule ID from SOP-002 §5.1);
+- the timeline and the evidence reviewed;
+- the root cause, its 6M category and the reasoning;
+- contributing factors;
+- the impact on this and other batches (SOP-001 §5.5);
+- similar deviations from the previous 12 months, and whether this is a repeat (SOP-002 §5.2);
+- the proposed CAPA (SOP-004).",
+EVAL-010#3,corrective action: Restrict concurrent assembly lines to two during tray movement through the airlock,SOP-001 §7,"- SOP-002 Deviation Classification
+- SOP-003 Root Cause Investigation
+- SOP-004 CAPA Management
+- SOP-005 Good Documentation Practice and ALCOA+
+- REG-EUGMP-C1 EU GMP Chapter 1 (summary)
+- REG-EUGMP-C8 EU GMP Chapter 8 (summary)
+- REG-FDA-WL Recurring themes in FDA warning letters (summary)",
+EVAL-012#2,"Use of a lower-grade reference load cell during calibration resulted in an accuracy ratio of 2.5:1, below the required 4:1 standard",SOP-012 §5.4,"1. External calibrations are done by accredited laboratories.
+2. Every certificate must state:
+   - as-found **and** as-left values (numbers, not only ""pass"");
+   - the measurement uncertainty;
+   - the reference standards used.
+3. The **accuracy ratio** must be at least **4:1**.
+4. The metrology technician reviews each certificate when it arrives. A certificate that does not meet §5.4 is returned to the laboratory. A deviation is opened if the instrument has been used in the meantime (SOP-001).",
+EVAL-012#4,corrective action: Replace and reroute FT-01's load-cell cable,SOP-012 §5.4,"1. External calibrations are done by accredited laboratories.
+2. Every certificate must state:
+   - as-found **and** as-left values (numbers, not only ""pass"");
+   - the measurement uncertainty;
+   - the reference standards used.
+3. The **accuracy ratio** must be at least **4:1**.
+4. The metrology technician reviews each certificate when it arrives. A certificate that does not meet §5.4 is returned to the laboratory. A deviation is opened if the instrument has been used in the meantime (SOP-001).",
+EVAL-016#2,Snap-fit failure could harm patient safety or cause dose failure (rule C1),REG-EUGMP-C1 §2.2,"Point 1.4 lists 17 things the PQS must ensure. The ones most relevant to deviations are:
+- the right starting and packaging materials are used, and suppliers are selected and monitored (1.4 (vi));
+- monitoring results are used in batch release and in deviation investigations, and to prevent future deviations (1.4 (ix));
+- planned changes are evaluated and approved before implementation, and checked afterwards (1.4 (xii) and (xiii));
+- the root cause analysis expectations described in §3 below (1.4 (xiv));
+- no batch is sold or supplied before a **Qualified Person** has certified it (1.4 (xv)).
+
+The basic GMP requirements (point 1.8) also say:
+- significant deviations are fully recorded and investigated to find the root cause, and CAPA is implemented (1.8 (vii));
+- complaints are examined and the causes of quality defects investigated (1.8 (xi)).
+
+Quality Control deviations must likewise be fully recorded and investigated (1.9 (iv)).",
+EVAL-016#6,corrective action: Recalibrate supplier's gauges and verify current lot HS-2511-047,REG-ISO13485 §2,"- Suppliers are evaluated and selected on their ability to supply conforming product. The level of control is proportional to the risk of the purchased product.
+- Supplier performance is monitored and re-evaluated. A supplier that fails to meet requirements must be addressed, in proportion to the risk.
+- Purchased product is verified, for example by inspection or by reviewing supplier data, to the extent needed to ensure it meets requirements.
+- Any change in supplier status must be reflected in how purchased product is verified.",
+EVAL-019#1,"Previous-batch material was found after the next batch had started (rule M7, SOP-002 §5.1).",SOP-002 §5.1,"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
+
+**Critical**
+
+| Rule | Applies when |
+|---|---|
+| C1 | A defect that can harm a patient or cause a dose failure (activation, delivered dose, needle extension, container integrity) has reached, or may have reached, released product. This includes released batches whose test results came from an instrument later found out of tolerance, when an impact cannot be excluded. |
+| C2 | A mix-up of strength, product or labelling (including printed lot or expiry data) in released product. |
+| C3 | Deliberate falsification of GMP data: recording a result for a test not performed, backdating, or pre-signing a step before it is done. |
+| C4 | Loss of batch traceability in released product, e.g. units of one batch packed in another batch's cases. |
+
+**Major**
+
+| Rule | Applies when |
+|---|---|
+| M1 | An OOS test result, or OOS product, component or labelling, or an in-process defect rate above the action limit — found and contained before release. |
+| M2 | A measuring instrument was out of tolerance as found, and its results were used for a GMP decision (batch acceptance, test result, EM result). No released product is affected. |
+| M3 | An EM action limit was exceeded, or EM data is invalid or missing for a critical location or for more than one sampling round. |
+| M4 | An unvalidated method, process or rework was used, or an automated inspection (vision system, camera, sensor check) was bypassed or disabled without QA approval. |
+| M5 | Non-conforming material was found after it had been used in production. |
+| M6 | A GMP record or data item cannot be attributed to a person, is lost, or cannot be reconstructed; or a TOR budget or storage temperature limit was exceeded or not monitored. |
+| M7 | Line clearance failure: material of a previous batch was found after the next batch had started, and was contained. |
+
+**Minor**
+
+| Rule | Applies when |
+|---|---|
+| m1 | A GDP or procedural error with no impact on product or data integrity. |
+| m2 | An EM alert limit was exceeded, but the action limit was not reached. |
+| m3 | Equipment was used past its calibration due date but was within tolerance as found; or a calibration paperwork gap with no impact on results. |
+| m4 | Non-conforming material was detected at incoming inspection and quarantined before use. |
+| m5 | A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact. |
+| m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
+| m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
+
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.",
+EVAL-019#3,"The hinge spring failure caused the flap to remain half-open, allowing a previous-batch unit to become lodged in the chute.",SOP-003 §5.3,"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
+
+| Category | Covers |
+|---|---|
+| Man | An individual's performance (attention, slips, deliberate acts) or training/qualification status. This **includes setting up or calibrating equipment wrongly** (zeroing, levelling, trigger thresholds, machine settings) and **using equipment past its calibration due date**. Set-up and calibration records show who did the work, and the user must check the calibration status label before use. |
+| Machine | Production and monitoring equipment, including tooling, automation, sensors, software and data loggers, when it breaks, wears out or malfunctions. |
+| Method | The written procedure, work instruction, checklist, template or process design: missing, wrong, unclear or not updated. |
+| Material | Components, consumables, culture media and packaging materials, including defects made by a supplier. |
+| Measurement | The test instrument or reference standard **itself**: drift, wear, out of tolerance as found, inadequate accuracy ratio or uncertainty. |
+| Environment | Facility and utilities (HVAC, lighting, building, water leaks), room temperature, humidity and particles, and weather. (""Milieu"" in the classic Ishikawa diagram.) |
+
+**Tie-break rules**, applied in order (the first one that fits decides):
+1. **Instruments and machines:**
+   - A person set up or calibrated an instrument or machine wrongly, or used it past its calibration due date → **Man**.
+   - The instrument itself was inaccurate (drift, wear, out of tolerance as found, inadequate reference) → **Measurement**.
+   - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
+2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
+3. **Supplier:** a defect made by a supplier → **Material**.
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.",
+EVAL-020#4,preventive action: Implement additional incoming inspection for glue adhesion testing on all packaging-material lots,SOP-003 §5.3,"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
+
+| Category | Covers |
+|---|---|
+| Man | An individual's performance (attention, slips, deliberate acts) or training/qualification status. This **includes setting up or calibrating equipment wrongly** (zeroing, levelling, trigger thresholds, machine settings) and **using equipment past its calibration due date**. Set-up and calibration records show who did the work, and the user must check the calibration status label before use. |
+| Machine | Production and monitoring equipment, including tooling, automation, sensors, software and data loggers, when it breaks, wears out or malfunctions. |
+| Method | The written procedure, work instruction, checklist, template or process design: missing, wrong, unclear or not updated. |
+| Material | Components, consumables, culture media and packaging materials, including defects made by a supplier. |
+| Measurement | The test instrument or reference standard **itself**: drift, wear, out of tolerance as found, inadequate accuracy ratio or uncertainty. |
+| Environment | Facility and utilities (HVAC, lighting, building, water leaks), room temperature, humidity and particles, and weather. (""Milieu"" in the classic Ishikawa diagram.) |
+
+**Tie-break rules**, applied in order (the first one that fits decides):
+1. **Instruments and machines:**
+   - A person set up or calibrated an instrument or machine wrongly, or used it past its calibration due date → **Man**.
+   - The instrument itself was inaccurate (drift, wear, out of tolerance as found, inadequate reference) → **Measurement**.
+   - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
+2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
+3. **Supplier:** a defect made by a supplier → **Material**.
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.",
+EVAL-021#1,Exceeded 30-minute transfer time limit for cold room storage despite temperature within acceptable range,SOP-009 §5.6,"1. Filled shippers are closed, labelled and moved to the 2–8 °C cold room **within 30 minutes** of the first carton being packed in that shipper.
+2. The time outside 2–8 °C counts against the TOR budget defined in SOP-007 §5.3. The operator records start and end times on the shipper card.
+3. A transfer later than 30 minutes is a deviation. The TOR budget of the units is checked, and the units are put on hold if the budget is exceeded.",
+EVAL-021#3,Staging area space constraints and delayed dispatch caused prolonged exposure to non-cold room conditions,SOP-009 §5.6,"1. Filled shippers are closed, labelled and moved to the 2–8 °C cold room **within 30 minutes** of the first carton being packed in that shipper.
+2. The time outside 2–8 °C counts against the TOR budget defined in SOP-007 §5.3. The operator records start and end times on the shipper card.
+3. A transfer later than 30 minutes is a deviation. The TOR budget of the units is checked, and the units are put on hold if the budget is exceeded.",
+EVAL-021#4,preventive action: Implement real-time staging area space monitoring and dispatch scheduling adjustments to prevent blocking cold room access,SOP-009 §5.6,"1. Filled shippers are closed, labelled and moved to the 2–8 °C cold room **within 30 minutes** of the first carton being packed in that shipper.
+2. The time outside 2–8 °C counts against the TOR budget defined in SOP-007 §5.3. The operator records start and end times on the shipper card.
+3. A transfer later than 30 minutes is a deviation. The TOR budget of the units is checked, and the units are put on hold if the budget is exceeded.",
+EVAL-022#2,"The rotary accumulation buffer was not included in the P2 line clearance checklist, leading to units remaining in the buffer during line stops and causing batch mix-up",SOP-010 §5.2,"1. Each line has its own line checklist, listing every place where units or materials can remain. Examples:
+   - feeders and magazines;
+   - conveyors, and the spaces under and beside them;
+   - accumulation tables and buffers;
+   - reject bins and reject chutes;
+   - label unwinders, coder heads and waste bins;
+   - workbenches and document holders.
+2. A stock of blank line checklists is kept at each line.",
+EVAL-024#4,preventive action: Implement a scheduled maintenance protocol for air-jet nozzles on all assembly lines,SOP-003 §5.3,"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
+
+| Category | Covers |
+|---|---|
+| Man | An individual's performance (attention, slips, deliberate acts) or training/qualification status. This **includes setting up or calibrating equipment wrongly** (zeroing, levelling, trigger thresholds, machine settings) and **using equipment past its calibration due date**. Set-up and calibration records show who did the work, and the user must check the calibration status label before use. |
+| Machine | Production and monitoring equipment, including tooling, automation, sensors, software and data loggers, when it breaks, wears out or malfunctions. |
+| Method | The written procedure, work instruction, checklist, template or process design: missing, wrong, unclear or not updated. |
+| Material | Components, consumables, culture media and packaging materials, including defects made by a supplier. |
+| Measurement | The test instrument or reference standard **itself**: drift, wear, out of tolerance as found, inadequate accuracy ratio or uncertainty. |
+| Environment | Facility and utilities (HVAC, lighting, building, water leaks), room temperature, humidity and particles, and weather. (""Milieu"" in the classic Ishikawa diagram.) |
+
+**Tie-break rules**, applied in order (the first one that fits decides):
+1. **Instruments and machines:**
+   - A person set up or calibrated an instrument or machine wrongly, or used it past its calibration due date → **Man**.
+   - The instrument itself was inaccurate (drift, wear, out of tolerance as found, inadequate reference) → **Measurement**.
+   - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
+2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
+3. **Supplier:** a defect made by a supplier → **Material**.
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.",
+EVAL-024#7,corrective action: Conduct root-cause analysis on dust accumulation in air-jet systems,SOP-002 §5.1,"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
+
+**Critical**
+
+| Rule | Applies when |
+|---|---|
+| C1 | A defect that can harm a patient or cause a dose failure (activation, delivered dose, needle extension, container integrity) has reached, or may have reached, released product. This includes released batches whose test results came from an instrument later found out of tolerance, when an impact cannot be excluded. |
+| C2 | A mix-up of strength, product or labelling (including printed lot or expiry data) in released product. |
+| C3 | Deliberate falsification of GMP data: recording a result for a test not performed, backdating, or pre-signing a step before it is done. |
+| C4 | Loss of batch traceability in released product, e.g. units of one batch packed in another batch's cases. |
+
+**Major**
+
+| Rule | Applies when |
+|---|---|
+| M1 | An OOS test result, or OOS product, component or labelling, or an in-process defect rate above the action limit — found and contained before release. |
+| M2 | A measuring instrument was out of tolerance as found, and its results were used for a GMP decision (batch acceptance, test result, EM result). No released product is affected. |
+| M3 | An EM action limit was exceeded, or EM data is invalid or missing for a critical location or for more than one sampling round. |
+| M4 | An unvalidated method, process or rework was used, or an automated inspection (vision system, camera, sensor check) was bypassed or disabled without QA approval. |
+| M5 | Non-conforming material was found after it had been used in production. |
+| M6 | A GMP record or data item cannot be attributed to a person, is lost, or cannot be reconstructed; or a TOR budget or storage temperature limit was exceeded or not monitored. |
+| M7 | Line clearance failure: material of a previous batch was found after the next batch had started, and was contained. |
+
+**Minor**
+
+| Rule | Applies when |
+|---|---|
+| m1 | A GDP or procedural error with no impact on product or data integrity. |
+| m2 | An EM alert limit was exceeded, but the action limit was not reached. |
+| m3 | Equipment was used past its calibration due date but was within tolerance as found; or a calibration paperwork gap with no impact on results. |
+| m4 | Non-conforming material was detected at incoming inspection and quarantined before use. |
+| m5 | A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact. |
+| m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
+| m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
+
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.",
+EVAL-025#2,"Mold cavity 7's die height was not maintained within tolerance, causing excessive latch height in housings",SOP-001 §5.3,"1. QA gives the deviation a provisional severity (minor, major or critical) within **2 working days** of reporting, using the decision table in SOP-002 §5.1 and the escalation rules in SOP-002 §5.2.
+2. The classification and the rule applied (for example ""rule M1"") are recorded in the deviation report.
+3. A change of classification follows SOP-002 §5.3.",

@@ -1,0 +1,77 @@
+{
+  "case": "EVAL-026",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule E1 repeat (same failure mode and root cause as DEV-2024-024) raises minor (m3) to major (M2) per SOP-002 §5.2.",
+      "citations": [
+        "SOP-002 §5.2"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst used RT-02 without verifying its calibration status label, violating SOP-003 §5.3 tie-break rule 1 (Man for calibration due date oversight).",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-024"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Label RT-02 as DO NOT USE and restrict access until recalibration",
+        "citations": [
+          "SOP-001 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement daily calibration status audits and label visibility improvements",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Mandatory retraining on calibration label checks for all QA personnel",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v1",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.2",
+      "SOP-002 §8",
+      "SOP-002 §5.1",
+      "SOP-004 §5.2",
+      "DEV-2024-024 §2",
+      "DEV-2024-024 §4",
+      "DEV-2024-024 §6",
+      "DEV-2025-011 §6",
+      "DEV-2024-006 §3",
+      "REG-EUGMP-C1 §1",
+      "REG-EUGMP-C8 §4.2",
+      "REG-EUGMP-C8 §3.2",
+      "REG-EUGMP-C8 §1",
+      "REG-EUGMP-C1 §3.3",
+      "SOP-003 §5.3"
+    ],
+    "steps": 4,
+    "prompt_tokens": 18231,
+    "completion_tokens": 2654,
+    "cached": false,
+    "error": null,
+    "latency_s": 95.7
+  }
+}
