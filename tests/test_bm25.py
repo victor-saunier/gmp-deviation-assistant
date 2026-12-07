@@ -24,6 +24,6 @@ def test_no_match_returns_nothing():
 
 
 def test_cli_prints_citation_ids(capsys):
-    main(["time out of refrigeration budget 72 hours", "--k", "2"])
+    main(["time out of refrigeration budget 72 hours", "--k", "2", "--mode", "bm25"])
     out = capsys.readouterr().out
     assert "1. [SOP-007 §5.3]" in out
