@@ -1,0 +1,41 @@
+id: EVAL-024
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2026-01-13
+area: assembly
+product: HX-Pen 1.0 mL
+batch: HV26A-0358
+reporter: Shift supervisor
+description: >
+  On assembly Line 1, the needle-shield remover feeder jammed 7 times between 06:40
+  and 10:10 on 2026-01-13. Each jam stopped the line, and the units at the station
+  were ejected automatically, 24 in total. The hourly defect rate stayed between 0.4
+  and 0.7 %. Maintenance found that the air jet which turns misoriented parts back
+  into the bowl was partly blocked by plastic dust, so parts piled up at the outlet.
+  The feeder's outlet-track liner was checked and shows no wear, and the speed and
+  vibration settings match the line recipe. The remover lot in use runs without
+  jams on Line 2.
+immediate_actions: >
+  Maintenance cleaned the air-jet nozzle at 10:25, and no jam happened after it. After
+  the repair the first 10 units were inspected as at line start. The ejected units
+  are in the locked reject bin for reconciliation.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: minor
+  root_cause_category: Machine
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-007]
+  expected_similar: [DEV-2024-003]
+  rationale: >
+    SOP-002 §5.1 rule m5: the jammed units were ejected automatically (SOP-007 §5.2)
+    and every finished unit passes the vision system, so there is no product impact;
+    the defect rate stayed below the alert limit (SOP-007 §5.4). SOP-003 §5.3
+    tie-break rule 1: a blocked air-jet nozzle made the production equipment
+    malfunction, so Machine. Settings matched the recipe (not Man) and the lot runs
+    on another line (not Material). Similar to DEV-2024-003 (feeder jams with
+    automatic ejection, Machine), but that is more than 12 months old and its cause
+    was a worn liner, now checked every 6 months; here the liner is fine. DEV-2025-009
+    (within 12 months, Machine, assembly) was a failed orientation sensor that let
+    wrong parts through, a different failure mode. Not a repeat under SOP-002 §5.2
+    rule E1.
