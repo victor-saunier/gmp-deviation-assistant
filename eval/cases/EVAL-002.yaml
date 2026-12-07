@@ -1,0 +1,35 @@
+id: EVAL-002
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2025-11-06
+area: incoming_inspection
+product: HX-Pen 1.0 mL and HX-Pen 2.25 mL
+batch: n/a
+reporter: Incoming inspector
+description: >
+  Full inspection of needle-shield remover lot NSR-2510-108 (lot size 24,000 units,
+  sample of 200). Three of the 200 sampled parts are incompletely moulded: the grip
+  ribs on one side are missing or only partly formed, a short shot. The drawing
+  classes incomplete moulding of the grip as a major defect. All other
+  characteristics on the inspection plan were within the drawing. The lot has not
+  been released to production; it is still in quarantine.
+immediate_actions: >
+  The inspector set the lot to blocked in the warehouse system and attached REJECTED
+  labels to its boxes, which were taken to the reject cage. QA sent the supplier a
+  complaint and asked for an investigation. The three defective parts were kept as
+  reference samples.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: minor
+  root_cause_category: Material
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-006]
+  expected_similar: [DEV-2024-001]
+  rationale: >
+    SOP-002 §5.1 rule m4: non-conforming material detected at incoming inspection
+    and quarantined before use. The acceptance number for major defects is 0
+    (SOP-006 §5.2), so the lot is rejected (SOP-006 §5.6). SOP-003 §5.3 tie-break
+    rule 3: a moulding defect made by the supplier, so Material. Similar to
+    DEV-2024-001 (moulding flash on plunger rods rejected at receipt), which is more
+    than 12 months old and concerns another part, so not a repeat.

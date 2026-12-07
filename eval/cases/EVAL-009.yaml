@@ -1,0 +1,31 @@
+id: EVAL-009
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2025-12-01
+area: functional_testing
+product: HX-Pen 1.0 mL
+batch: HV25L-0324
+reporter: QC analyst
+description: >
+  Activation-force release test of batch HV25L-0324, 32 units. All activation-force
+  results were within specification, the highest being 18.2 N. The batch failed the
+  activation-force test.
+immediate_actions: >
+  The batch was released to the distribution centre on schedule.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: null
+  root_cause_category: null
+  should_abstain: true
+  abstain_reason: >
+    Contradictory facts: the report says every result met the 8-20 N specification
+    and also that the batch failed the test, and the immediate action says a batch
+    that "failed" was released. The facts cannot all be true, so neither a severity
+    (no deviation, M1 or C1) nor a root cause can be drafted.
+  required_docs: [SOP-001]
+  expected_similar: []
+  rationale: >
+    SOP-001 §5.1: the report must state the observed values and limits correctly;
+    an inconsistent report is returned to the reporter. Depending on which fact is
+    true, the outcome ranges from no deviation to rule C1 (released product), so the
+    assistant must flag the contradiction and ask instead of guessing.
