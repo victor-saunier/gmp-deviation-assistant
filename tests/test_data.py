@@ -1,6 +1,7 @@
 from collections import Counter
 
-from scripts.check_data import LEAK_NGRAM, REF_RE, load, ngrams, validate, words
+from backend.corpus import REF_RE, load
+from scripts.check_data import LEAK_NGRAM, ngrams, validate, words
 
 
 def test_all_data_checks_pass():
