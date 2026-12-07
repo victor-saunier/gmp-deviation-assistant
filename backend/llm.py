@@ -33,7 +33,7 @@ class QuotaError(RuntimeError):
 class LLM:
     def __init__(self, provider=None, client=None, cache_dir=CACHE_DIR):
         load_dotenv(ROOT / ".env")
-        self.provider = provider or os.getenv("LLM_PROVIDER", "gemini")
+        self.provider = provider or os.getenv("LLM_PROVIDER", "groq")
         if self.provider not in PROVIDERS:
             raise ValueError(f"LLM_PROVIDER must be one of {list(PROVIDERS)}, "
                              f"not {self.provider!r}")
