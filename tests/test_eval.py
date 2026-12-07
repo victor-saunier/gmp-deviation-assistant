@@ -123,11 +123,11 @@ def test_judge_rows_batches_and_blind_spot_check(tmp_path):
     text = sheet.read_text(encoding="utf-8-sig")
     assert "unsupported" not in text and "your_verdict" in text  # blind: no judge verdicts
     assert agreement(tmp_path) is None  # nothing filled in yet
-    rows = list(csv.reader(text.splitlines()))
+    rows = list(csv.reader(text.splitlines(), delimiter=";"))
     for r in rows[1:]:
         r[4] = "supported"
     with sheet.open("w", newline="", encoding="utf-8-sig") as f:
-        csv.writer(f).writerows(rows)
+        csv.writer(f, delimiter=";").writerows(rows)
     a = agreement(tmp_path)
     assert a["n"] == 3 and a["agree"] == sum(p["verdict"] == "supported" for p in pairs
                                              if p["id"] in {r[0] for r in rows[1:]})
