@@ -1,0 +1,43 @@
+id: EVAL-010
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2025-12-03
+area: assembly
+product: HX-Pen 1.0 mL and HX-Pen 2.25 mL
+batch: HV25L-0326, HV25L-0327, HV25L-0328
+reporter: Shift leader
+description: >
+  The assembly room temperature alarm triggered at 11:30, and the room stayed between
+  26.8 and 27.5 °C until 13:50. All three assembly lines were running full shifts,
+  which has been the normal plan since November because of higher volumes. The
+  room's chiller ran at 100 % output for the whole period without any fault or
+  alarm. Facility engineering says the chiller was sized for two lines running at
+  the same time. Trays on all three lines had left the cold room at 10:50. To stay
+  within the allowance, the shift leader stopped the lines at 12:50 and started
+  returning the trays, but moving the trays of three lines through the single
+  cold-room airlock took until 13:20. Each tray was out 2 h 30 min, of which 1 h 50
+  min above 25 °C. That time counts double, so each tray used 4 h 20 min against its
+  4-hour assembly allowance. No time was above 30 °C.
+immediate_actions: >
+  All trays were back in the cold room at 13:20, and the units of the three batches
+  on those trays were put on hold. Production restarted on two lines only, and the
+  room was back below 25 °C at 13:50. QA was informed.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: major
+  root_cause_category: Environment
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-007]
+  expected_similar: [DEV-2025-001]
+  rationale: >
+    SOP-002 §5.1 rule M6: the TOR allowance was exceeded (SOP-007 §5.3: 4 hours per
+    tray, time between 25 and 30 °C counts double). Rule m7 does not apply because the
+    product did not stay within its TOR budget. SOP-003 §5.3 tie-break rule 2: the
+    chiller, a facility utility, lacks capacity for three lines, so Environment.
+    Without that shortfall the room would have stayed within 18-25 °C. The time
+    needed to return the trays through one airlock is a contributing factor, not the
+    root cause (SOP-003 §4): the shift leader acted to stay within the allowance.
+    Similar to DEV-2025-001 (room above 25 °C after an HVAC compressor fault, m7), but
+    there the TOR budget was respected and the cause was a fault, not capacity, so
+    not a repeat under SOP-002 §5.2 rule E1.

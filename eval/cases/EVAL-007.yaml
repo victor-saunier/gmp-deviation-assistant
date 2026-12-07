@@ -1,0 +1,38 @@
+id: EVAL-007
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2025-11-24
+area: environmental_monitoring
+product: HX-Pen 2.25 mL
+batch: HV25K-0318
+reporter: EM technician
+description: >
+  Routine non-viable monitoring at AR-P02 in the assembly room counted 2,040,000
+  particles per m³ in the 0.5 µm channel. The alert limit is 1,760,000 per m³ and the
+  action limit 3,520,000 per m³. The 5 µm channel read 8,700 per m³, which is within
+  limits. At the same time, between 09:40 and 10:05, the facility contractor
+  was rebalancing the ventilation of the whole building, and the pressure
+  difference between the assembly room and its airlock dropped from +14 Pa to +6 Pa
+  (minimum +10 Pa); the room pressure alarm triggered at 09:42. The airlock doors were closed and working. The other particle
+  locations in the room were within limits. Batch HV25K-0318 was being assembled.
+immediate_actions: >
+  QC informed production and QA the same day. Facility engineering restored the
+  room's supply-air settings, and the pressure difference returned to +13 Pa at
+  10:10. AR-P02 was resampled at 10:40: 980,000 particles of 0.5 µm or larger per
+  m³, within limits.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: minor
+  root_cause_category: Environment
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-011]
+  expected_similar: [DEV-2024-005, DEV-2025-005]
+  rationale: >
+    SOP-002 §5.1 rule m2: a particle alert limit was exceeded but not the action
+    limit (SOP-011 §5.4). SOP-003 §5.3 tie-break rule 2: the cause is the building's
+    ventilation, a facility utility, so Environment. Not E1 (SOP-002 §5.2):
+    DEV-2024-005 (particle alert after a failed airlock door closer) is more than 12
+    months old and has a different cause; DEV-2025-005 (settle-plate action limit
+    after a damper failure) is within 12 months but has a different failure mode and
+    cause.

@@ -1,0 +1,39 @@
+id: EVAL-008
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2025-11-26
+area: functional_testing
+product: HX-Pen 2.25 mL
+batch: HV25K-0320
+reporter: QC reviewer
+description: >
+  While reviewing the injection-time release test of batch HV25K-0320 (32 units),
+  the QC reviewer saw that the instrument preparation record of tester IT-01 shows a
+  start-trigger threshold of 5.0 N instead of the required 0.5 N. With the higher
+  threshold, the timer starts late and the recorded injection times are too short:
+  the 32 results were 8.1-10.9 s, against the usual 10.5-13.5 s for this product
+  (specification 15.0 s or less). The analyst confirmed typing 5.0 instead of 0.5 when
+  setting up the series and signing the record without re-reading it. The analyst
+  is trained and qualified on the test. The tester's calibration is valid.
+immediate_actions: >
+  The QC supervisor reviewed the preparation record and documented the laboratory
+  error. The 32 results were invalidated, and the test was repeated once on 32 test
+  reserve units with the threshold set and checked at 0.5 N. All repeat results were
+  within specification (10.7-13.2 s). The batch stayed on hold until the repeat test
+  was reviewed.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: minor
+  root_cause_category: Man
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-008]
+  expected_similar: [DEV-2025-010]
+  rationale: >
+    SOP-002 §5.1 rule m5: the error was caught by QC review and corrected by a retest
+    allowed under SOP-008 §5.8 (proven laboratory error), with no product impact.
+    SOP-003 §5.3 tie-break rule 1: an instrument set up wrongly is Man; SOP-008 §5.2
+    gives the correct threshold and the analyst was trained. Similar to DEV-2025-010
+    (balance not levelled before a dose-accuracy series, Man, m5), 6 months earlier,
+    but a different instrument and preparation step, so a different failure mode and
+    not a repeat under SOP-002 §5.2 rule E1.
