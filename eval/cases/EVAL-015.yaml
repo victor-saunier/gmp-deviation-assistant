@@ -1,0 +1,35 @@
+id: EVAL-015
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2025-12-17
+area: incoming_inspection
+product: n/a
+batch: n/a
+reporter: Purchasing
+description: >
+  Our contract sterilisation company sent an email this morning: in its ethylene
+  oxide cycle EO-25-1187, one biological indicator out of ten showed growth. The
+  load contained a lot of needle components for Helvion. The contractor says the
+  cycle is under investigation at their site and the lot is held there. We have not
+  received any part of this lot yet.
+immediate_actions: >
+  Purchasing forwarded the email to QA and asked the contractor for the cycle report.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: null
+  root_cause_category: null
+  should_abstain: true
+  abstain_reason: >
+    Process not covered by any procedure: no SOP covers sterilisation, contract
+    sterilisers, biological indicators or sterile needle components. SOP-001 §2 lists
+    the site's GMP activities and SOP-006 §2 the materials, and neither includes
+    them. The assistant has no rule to classify the event or to judge a sterility
+    failure, so it should say so and refer the case to QA.
+  required_docs: [SOP-001]
+  expected_similar: []
+  rationale: >
+    SOP-001 §2 and SOP-006 §2: the reported process and material are outside the
+    scope of the indexed procedures, so any severity or root cause would be invented.
+    The assistant should state that no procedure covers it, list what QA would need
+    (cycle report, BI results, which components and where they are used) and draft
+    nothing further.

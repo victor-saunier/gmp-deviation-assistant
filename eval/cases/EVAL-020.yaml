@@ -1,0 +1,39 @@
+id: EVAL-020
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2026-01-06
+area: packaging
+product: HX-Pen 2.25 mL
+batch: HV26A-0354
+reporter: Packaging operator
+description: >
+  On packaging line P1, the case erector started using shipper-box lot SB-2512-009
+  at 08:10. It rejected 37 of the first 120 boxes because the glued side seam came
+  apart when the box was squared. The seams of the rejected boxes had only thin,
+  broken lines of glue. No carton had been packed into any rejected box. The boxes
+  had been stored in the packaging-material zone, where humidity and temperature
+  stayed within limits since receipt. Boxes of the previous lot, from the same zone,
+  had no seam failures.
+immediate_actions: >
+  The operator stopped using lot SB-2512-009 and changed to the previous lot, which
+  had enough boxes left for the batch. The 37 rejected boxes and the rest of the lot
+  were set aside and labelled. The shippers already packed with boxes that passed
+  the erector were checked: all seams held.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: minor
+  root_cause_category: Material
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-006, SOP-009]
+  expected_similar: []
+  rationale: >
+    SOP-002 §5.1 rule m5: the defective boxes were caught by an automatic check before
+    any product was packed in them, and the packed shippers were sound, so no product
+    impact. Rule M5 does not apply because no defective box was used for product;
+    rule m4 does not apply because the defect was not found at incoming inspection.
+    SOP-003 §5.3 tie-break rule 3: a gluing defect made by the supplier, so
+    Material. Storage was within the limits of SOP-006 §5.5, which rules out
+    Environment, unlike the humid-warehouse cartons of DEV-2025-025. No deviation
+    within 12 months has the same failure mode; the Material deviations of 2025
+    concern other materials, so there is no E1 repeat.

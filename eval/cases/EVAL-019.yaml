@@ -1,0 +1,42 @@
+id: EVAL-019
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2026-01-05
+area: line_clearance
+product: HX-Pen 1.0 mL
+batch: HV26A-0353
+reporter: Maintenance technician
+description: >
+  At 10:15 the vision station on assembly Line 2 raised a reject-chute alarm. I
+  opened the chute and found its diverter flap stuck half-open: the hinge spring
+  had broken. Wedged between the flap and the chute wall was an assembled HX-Pen
+  2.25 mL from batch HV26A-0352, the batch run before the current HX-Pen 1.0 mL batch
+  HV26A-0353, which started at 06:30. With the flap half-open, the wedged pen cannot
+  be seen from the chute opening or from the reject bin. The line clearance checklist
+  lists the reject chute; the operator and the QA verifier both signed it this
+  morning. The line logbook records the same alarm, cleared by a reset, 20 minutes
+  before the end of HV26A-0352.
+immediate_actions: >
+  The line was stopped at 10:17. The pen was removed and added to the reconciliation
+  of HV26A-0352. The units of HV26A-0353 assembled so far and the reject bin were put
+  on hold and checked; no other unit of HV26A-0352 was found. The hinge spring was
+  replaced and the flap was checked through its full movement.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: major
+  root_cause_category: Machine
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-010]
+  expected_similar: [DEV-2025-022]
+  rationale: >
+    SOP-002 §5.1 rule M7: a unit of the previous batch found after the next batch had
+    started, and contained. SOP-003 §5.3 tie-break rule 1: a broken machine part (the
+    flap's hinge spring) left the flap in a position that hid the unit, so Machine.
+    The checklist names reject chutes (SOP-010 §5.2) and both people checked it, so
+    neither Method nor Man. Similar to DEV-2025-022 (within 12 months, a previous-batch
+    pen hidden in equipment, M7, Machine), same failure mode, but a different cause:
+    there a gap left by the conveyor's original installation, here a spring that broke
+    in use. Its CAPA (conveyors walked down for gaps) did not cover chute flaps. So not
+    a repeat under SOP-002 §5.2 rule E1. The alarm cleared by a reset at the end of the
+    previous batch is a contributing factor.
