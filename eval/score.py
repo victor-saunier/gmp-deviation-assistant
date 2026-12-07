@@ -19,6 +19,8 @@ from pathlib import Path
 
 import yaml
 
+from eval.judge import agreement, support_summary
+
 ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = ROOT / "eval" / "cases"
 
@@ -103,13 +105,30 @@ def score_run(run_dir):
                      **{k: run.get(k) for k in ("steps", "latency_s", "prompt_tokens",
                                                 "completion_tokens", "cached", "error")}})
     first = next(iter(raws.values()))["run"]
+    summary = summarise(rows)
+    if (run_dir / "judge.json").exists():
+        judged = json.loads((run_dir / "judge.json").read_text(encoding="utf-8"))
+        summary["judge"] = judged["judge"]
+        summary["citation_support"] = support_summary(judged["pairs"])
+        summary["spot_check"] = agreement(run_dir)
     return {"run": {k: first.get(k) for k in ("provider", "model", "prompt_version")},
-            "scored_on": str(datetime.date.today()),
-            "summary": summarise(rows), "cases": rows}
+            "scored_on": str(datetime.date.today()), "summary": summary, "cases": rows}
 
 
 def _pct(share):
     return f"{share['hits']}/{share['n']} ({share['rate']:.0%})" if share["n"] else "n/a"
+
+
+def _support_lines(s):
+    if "citation_support" not in s:
+        return ["| Citation support rate | not judged yet (`python -m eval.judge`) |"]
+    c, j, spot = s["citation_support"], s["judge"], s["spot_check"]
+    rate = f"{c['supported']}/{c['n']} ({c['rate']:.0%})" if c["n"] else "n/a"
+    lines = [f"| Citation support rate (judge: `{j['model']}`, `{j['prompt_version']}`) | "
+             + f"{rate}; partial {c['partial']}, unsupported {c['unsupported']} |"]
+    if spot:
+        lines.append(f"| Judge vs manual spot-check | {spot['agree']}/{spot['n']} agree |")
+    return lines
 
 
 def markdown(result):
@@ -126,6 +145,7 @@ def markdown(result):
              f"| Median latency, live runs (s) | {s['latency_s_median']} |",
              f"| Mean tokens per draft (prompt / completion) | {s['prompt_tokens_mean']} / "
              + f"{s['completion_tokens_mean']} |",
+             *_support_lines(s),
              "", f"{s['cases']} cases. One case is about 3 points: small gaps are noise.", "",
              "| Case | Expected | Draft | Sev | 6M | Docs | Steps | Error |",
              "|---|---|---|---|---|---|---|---|"]
