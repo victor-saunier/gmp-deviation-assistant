@@ -1,4 +1,6 @@
-from scripts.check_data import LEAK_NGRAM, REF_RE, ngrams, validate, words
+from collections import Counter
+
+from scripts.check_data import LEAK_NGRAM, REF_RE, load, ngrams, validate, words
 
 
 def test_all_data_checks_pass():
@@ -20,3 +22,9 @@ def test_leak_guard_detects_copied_text():
     hist = ngrams(words(history), LEAK_NGRAM)
     assert ngrams(words(copied), LEAK_NGRAM) & hist
     assert not ngrams(words(reworded), LEAK_NGRAM) & hist
+
+
+def test_corpus_sizes():
+    docs, _ = load()
+    counts = Counter(d["kind"] for d in docs.values())
+    assert counts == {"sop": 13, "reg": 5, "dev": 50, "case": 30}
