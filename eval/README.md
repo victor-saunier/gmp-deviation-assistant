@@ -74,3 +74,14 @@ Each review batch has 8 answerable cases and 2 abstain cases.
 | EVAL-028 | 2026-01-23 | environmental_monitoring | — | — | abstain | | | **Vague, no evidence**: "Operator says the assembly room felt unusual today." No monitoring data has been checked. |
 | EVAL-029 | 2026-01-26 | documentation | major | Machine | M6 | | | Audit trail of functional-test software found disabled after a vendor update (default setting) |
 | EVAL-030 | 2026-01-27 | incoming_inspection | minor | Environment | m7 | | | Delivery received in rain; outer cartons wet, inner bags intact; accepted after inspection |
+
+## Scoring rules (`eval/score.py`, fixed before any result was seen)
+- **Severity and root-cause (6M) accuracy:** over the 24 answerable cases, scored separately (a draft can be well cited and still have the wrong cause). A false abstention or a failed run counts as wrong.
+- **False abstentions:** answerable cases where the draft abstained, reported on their own line.
+- **Abstention correctness:** over the 6 abstain cases. A failed run counts as wrong.
+- **Required-document recall:** over the answerable cases, at document level (`SOP-008 §5.3` counts as `SOP-008`). An abstain draft has no claims, so it cites nothing.
+- **Similar-deviation recall:** optional extra, over the cases with `expected_similar`.
+- **Failed runs** (no valid draft, or an API error such as "request too large") are listed and counted as wrong, never dropped.
+- **Latency:** median over live runs only (cached replays take no time). **Tokens:** mean per draft.
+- **One model per run:** a run never mixes providers. A prompt or agent change after results are seen is a new prompt version and a new run.
+- With 30 cases, one case is about 3 points: small gaps between models are noise.
