@@ -19,7 +19,10 @@ DB_PATH = ROOT / ".chroma"
 @cache
 def get_model():
     from sentence_transformers import SentenceTransformer  # slow import: only when needed
-    return SentenceTransformer(MODEL, revision=REVISION, device="cpu")
+    try:  # use the cached copy without contacting Hugging Face; download only the first time
+        return SentenceTransformer(MODEL, revision=REVISION, device="cpu", local_files_only=True)
+    except OSError:
+        return SentenceTransformer(MODEL, revision=REVISION, device="cpu")
 
 
 def windows(chunk, count_tokens):
