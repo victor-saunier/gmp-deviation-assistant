@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / ".llm_cache"
+TIMEOUT_S = 120  # a stuck request fails instead of hanging (default is 10 min)
 MAX_RETRIES = 5  # the SDK retries 429 and 5xx with exponential backoff (and honours Retry-After)
 
 # provider -> (base URL, env var holding the key, env var holding the model ID)
@@ -48,7 +49,8 @@ class LLM:
             if not api_key:
                 raise RuntimeError(f"Set {key_var} in .env (free key, no credit card).")
         self.client = client or openai.OpenAI(base_url=base_url, api_key=api_key,
-                                              max_retries=MAX_RETRIES)
+                                              max_retries=MAX_RETRIES,
+                                              timeout=TIMEOUT_S)
         self.cache_dir = Path(cache_dir)
 
     def chat(self, messages, tools=None, prompt_version=""):
