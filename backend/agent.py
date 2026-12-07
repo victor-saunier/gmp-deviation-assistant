@@ -66,6 +66,13 @@ def investigate(deviation, llm=None):
 
         calls = message.get("tool_calls") or []
         if not calls:
+            # Some models write the draft as plain JSON instead of calling submit_draft:
+            # accept it under the same checks rather than lose the whole run.
+            text = message.get("content") or ""
+            draft, result = check_draft(text[text.find("{"):text.rfind("}") + 1], seen)
+            if draft:
+                meta["latency_s"] = round(time.perf_counter() - start, 1)
+                return draft, meta
             messages.append({"role": "user", "content": "Answer only by calling a tool."})
         for call in calls:
             name, arguments = call["function"]["name"], call["function"]["arguments"]

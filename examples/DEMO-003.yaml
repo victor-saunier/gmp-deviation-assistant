@@ -1,0 +1,13 @@
+# Demo deviation for the CLI (fictional, written for M2). Not an eval case, never indexed.
+# Designed to make the agent abstain: no values, no batch, no time.
+id: DEMO-003
+fictional: true
+date: 2026-02-20
+area: functional_testing
+product: HX-Pen 1.0 mL
+reporter: Line operator
+description: >
+  Some pens from Line 3 seemed to fail the force test this morning. Not sure how
+  many, the tester showed red a few times.
+immediate_actions: >
+  Told the shift leader.

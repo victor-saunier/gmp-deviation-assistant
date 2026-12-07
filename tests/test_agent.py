@@ -76,3 +76,22 @@ def test_step_cap_forces_submit_and_then_gives_up():
     draft, meta = investigate(DEVIATION, llm)
     assert draft is None and meta["steps"] == MAX_STEPS and "no valid draft" in meta["error"]
     assert [t["function"]["name"] for t in llm.sent[-1][1]] == ["submit_draft"]
+
+
+def test_cli_prints_the_draft_and_its_run(monkeypatch, capsys):
+    from backend import draft as cli
+    abstain = {"insufficient_evidence": True, "confidence": "low",
+               "missing_information": ["batch number", "measured forces"]}
+    monkeypatch.setattr(cli, "LLM", lambda provider: ScriptedLLM(call("submit_draft", abstain)))
+    assert cli.main(["examples/DEMO-003.yaml"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["deviation"] == "DEMO-003" and out["draft"]["insufficient_evidence"]
+    assert out["run"]["model"] == "fake-model"
+
+
+def test_draft_written_as_plain_json_is_accepted_after_the_same_checks():
+    text = {"role": "assistant", "content": "```json\n" + json.dumps(DRAFT) + "\n```"}
+    draft, meta = investigate(DEVIATION, ScriptedLLM(READ, text))
+    assert draft.severity == "major" and meta["steps"] == 2
+    draft, meta = investigate(DEVIATION, ScriptedLLM(text))  # nothing retrieved yet
+    assert draft is None
