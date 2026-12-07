@@ -30,8 +30,9 @@ class ScriptedLLM:
     def __init__(self, *replies):
         self.replies, self.sent = list(replies), []
 
-    def chat(self, messages, tools=None, prompt_version=""):
+    def chat(self, messages, tools=None, prompt_version="", tool_choice=None):
         self.sent.append((json.dumps(messages, ensure_ascii=False), tools))
+        self.tool_choice = tool_choice
         reply = self.replies.pop(0) if self.replies else {"role": "assistant", "content": "?"}
         return reply, {"prompt_tokens": 10, "completion_tokens": 2}, False
 
@@ -76,6 +77,7 @@ def test_step_cap_forces_submit_and_then_gives_up():
     draft, meta = investigate(DEVIATION, llm)
     assert draft is None and meta["steps"] == MAX_STEPS and "no valid draft" in meta["error"]
     assert [t["function"]["name"] for t in llm.sent[-1][1]] == ["submit_draft"]
+    assert llm.tool_choice == {"type": "function", "function": {"name": "submit_draft"}}
 
 
 def test_cli_prints_the_draft_and_its_run(monkeypatch, capsys):

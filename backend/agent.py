@@ -57,7 +57,11 @@ def investigate(deviation, llm=None):
         if last:
             messages.append({"role": "user", "content": "Last step: call submit_draft now."})
         tools = [SUBMIT_DRAFT] if last else [*SPECS, SUBMIT_DRAFT]
-        message, usage, cached = llm.chat(messages, tools, prompt_version=PROMPT_VERSION)
+        # Last step: force submit_draft. Without it, a model that still calls a search tool
+        # gets a 400 from Groq ("tool not in request.tools") and the case is lost.
+        force = {"type": "function", "function": {"name": "submit_draft"}} if last else None
+        message, usage, cached = llm.chat(messages, tools, prompt_version=PROMPT_VERSION,
+                                          tool_choice=force)
         meta["steps"] = step
         meta["cached"] &= cached
         for k in ("prompt_tokens", "completion_tokens"):
