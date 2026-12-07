@@ -1,0 +1,45 @@
+id: EVAL-025
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2026-01-15
+area: functional_testing
+product: HX-Pen 1.0 mL
+batch: HV25K-0321
+reporter: QC supervisor
+description: >
+  A patient complaint received on 2026-01-14 says the pen of batch HV25K-0321 "would
+  not fire" even when pressed hard. QC tested 50 retained samples of the batch on
+  2026-01-15: 48 activated at 11.8-15.6 N, but two needed 31.4 N and 33.0 N; the
+  specification is 8-20 N. The force tester passed its zero check and its weekly
+  reference-force check, and the units were equilibrated. Both failing pens have
+  housings from cavity 7 of the mould, lot HS-2510-031. On the two failed housings
+  the latch that the trigger sleeve must push past is 0.15 mm higher than the
+  drawing allows. The batch was released on 2025-11-27 and its release test (32
+  units) passed, maximum 16.9 N. Housing lot HS-2510-031 was also used in batch
+  HV25K-0319, released on 2025-11-24.
+immediate_actions: >
+  QA classified the event as critical and informed the Head of QA the same day.
+  Stock of HV25K-0321 and HV25K-0319 on site and at the distribution centre was
+  blocked, and a market action assessment started. The rest of lot HS-2510-031 was
+  blocked, and the housing supplier was asked about cavity 7.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: critical
+  root_cause_category: Material
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-008, REG-EUGMP-C8, REG-FDA-WL]
+  expected_similar: [DEV-2025-007]
+  rationale: >
+    SOP-002 §5.1 rule C1: an activation failure (above 30 N against 8-20 N, SOP-008
+    §5.3) has reached released product. The laboratory check found no error, so the
+    OOS stands (SOP-008 §5.8). The release test of 32 units could miss a defect
+    limited to one mould cavity, which is why retained samples matter. SOP-003 §5.3
+    tie-break rule 3: an out-of-drawing latch made by the supplier, so Material.
+    Because the same housing lot went into HV25K-0319, the investigation must be
+    extended to it (REG-EUGMP-C8 §2.2, REG-FDA-WL §2.1). Similar to DEV-2025-007
+    (within 12 months, activation force above specification, Material), same failure
+    mode but a different component, supplier and cause (spring heat treatment, not
+    a housing latch), so not a repeat under SOP-002 §5.2 rule E1. DEV-2025-023
+    (within 12 months, complaint and retained samples, Material, C1) was an
+    incomplete dose from stopper silicone, a different failure mode.

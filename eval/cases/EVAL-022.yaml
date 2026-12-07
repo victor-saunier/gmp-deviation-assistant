@@ -1,0 +1,47 @@
+id: EVAL-022
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2026-01-09
+area: line_clearance
+product: HX-Pen 1.0 mL
+batch: HV25L-0346
+reporter: Complaints coordinator
+description: >
+  A hospital pharmacy reported on 2026-01-09 that a carton of HX-Pen 1.0 mL batch
+  HV25L-0346 contained a pen labelled HX-Pen 2.25 mL, batch HV25L-0345. Both
+  batches were packed on packaging line P2, HV25L-0345 first, and both were
+  released. In November 2025 a rotary accumulation buffer was installed on P2
+  between the labeller and the cartoner. Units can stay on its outer ring when the
+  line stops. The P2 line clearance checklist used for the changeover lists the
+  labeller, cartoner, conveyors and reject bins, but not the new buffer. The
+  operator and the QA verifier both signed every item on the checklist. The buffer
+  has no presence sensor.
+immediate_actions: >
+  QA classified the event as critical and informed the Head of QA the same day.
+  All remaining stock of HV25L-0345 and HV25L-0346, at the plant and in distribution,
+  was put on hold, and a market action assessment started. The buffer was added to the P2
+  checklist by hand, and P2 changeovers were stopped until a second QA check of
+  the buffer is in place.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: critical
+  root_cause_category: Method
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-010, REG-EUGMP-C8]
+  expected_similar: [DEV-2025-014, DEV-2024-021]
+  rationale: >
+    SOP-002 §5.1 rule C2: a strength mix-up in released product (a 2.25 mL pen in a
+    1.0 mL carton); traceability of that unit is also lost (C4), but both are
+    critical. Market action and notification follow SOP-002 §5.4 and REG-EUGMP-C8
+    §3. SOP-003 §5.3 tie-break rule 4: the checklist did not include the new buffer,
+    because SOP-010 §5.6 reviews checklists every 2 years and has no update when a
+    line is modified; the people checked everything that was listed, so Method, not
+    Man. DEV-2025-014 (within 12 months, previous-batch pens packed in a released
+    batch) has the same failure mode but a different cause: the place was on the
+    checklist and was not checked (Man), so not a repeat under SOP-002 §5.2 rule E1;
+    its sensor CAPA covered only the P1 table. DEV-2024-021 had the same cause
+    (checklist not updated for new equipment) but is more than 12 months old, so not
+    E1 either; together they show a trend that a systemic CAPA on SOP-010 §5.6 would
+    have prevented. DEV-2025-022 (within 12 months, P2, M7) was a conveyor gap
+    (Machine), a different cause.

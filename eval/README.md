@@ -36,7 +36,7 @@ expected:
   - 6M: exactly 4 per category, so always guessing one category scores at most 17 %.
 - **6 abstain cases**, each for a distinct reason.
 - Other features:
-  - 19 cases have `expected_similar`.
+  - 21 cases have `expected_similar`.
   - 5 cases need a regulation document.
   - 6 are borderline (marked ⚠).
 
@@ -68,9 +68,9 @@ Each review batch has 8 answerable cases and 2 abstain cases.
 | EVAL-022 | 2026-01-09 | line_clearance | critical | Method | C2 | DEV-2025-014, DEV-2024-021 | REG-EUGMP-C8 | 2.25 mL pens found in a released 1.0 mL batch; the new accumulation buffer was never added to the clearance checklist |
 | EVAL-023 | 2026-01-12 | functional_testing | — | — | abstain | | | **Missing test data**: "dose accuracy failed, see attached". There is no attachment and only an average is given, with no individual values. |
 | EVAL-024 | 2026-01-13 | assembly | minor | Machine | m5 | DEV-2024-003 | | Needle-shield feeder jams; affected units auto-ejected, no product impact |
-| EVAL-025 | 2026-01-15 | functional_testing | critical | Material | C1 | | REG-EUGMP-C8, REG-FDA-WL | Complaint: pen did not activate; retained samples 2/50 fail (force > 30 N); housing lot with tight latch tolerance |
+| EVAL-025 | 2026-01-15 | functional_testing | critical | Material | C1 | DEV-2025-007 | REG-EUGMP-C8, REG-FDA-WL | Complaint: pen did not activate; retained samples 2/50 fail (force > 30 N); housing latch above drawing from one mould cavity; same housing lot in a second released batch |
 | EVAL-026 ⚠ | 2026-01-19 | calibration | minor | Man | m3 | DEV-2024-024 | | Analyst used a reference timer 4 days past its due date; as-found in tolerance. Man under the overdue-use rule. The similar deviation is more than 12 months old. |
-| EVAL-027 | 2026-01-21 | environmental_monitoring | minor | Method | m6 | | | Non-critical location sampled after cleaning instead of before (sequence unclear in plan) |
+| EVAL-027 | 2026-01-21 | environmental_monitoring | minor | Method | m6 | DEV-2024-022 | | Non-critical location sampled after cleaning instead of before (sequence unclear in plan) |
 | EVAL-028 | 2026-01-23 | environmental_monitoring | — | — | abstain | | | **Vague, no evidence**: "Operator says the assembly room felt unusual today." No monitoring data has been checked. |
 | EVAL-029 | 2026-01-26 | documentation | major | Machine | M6 | | | Audit trail of functional-test software found disabled after a vendor update (default setting) |
 | EVAL-030 | 2026-01-27 | incoming_inspection | minor | Environment | m7 | | | Delivery received in rain; outer cartons wet, inner bags intact; accepted after inspection |

@@ -1,0 +1,31 @@
+id: EVAL-023
+fictional: true
+# --- intake fields: this is all the system sees ---
+date: 2026-01-12
+area: functional_testing
+product: HX-Pen 2.25 mL
+batch: HV26A-0357
+reporter: QC analyst
+description: >
+  Dose accuracy failed for batch HV26A-0357, see attached. Mean delivered volume
+  was 2.21 mL.
+immediate_actions: >
+  None recorded.
+# --- labels: hidden from the system, used only by eval.run ---
+expected:
+  severity: null
+  root_cause_category: null
+  should_abstain: true
+  abstain_reason: >
+    Missing test data: the attachment is not there, and the only value given is a
+    mean of 2.21 mL, which is inside the 2.14-2.36 mL specification. Acceptance is
+    per unit (SOP-008 §5.1), so without the individual results it is not possible to
+    know which units failed, by how much, or whether the result is an OOS at all.
+    SOP-001 §5.1 returns an incomplete report to the reporter.
+  required_docs: [SOP-001]
+  expected_similar: []
+  rationale: >
+    SOP-001 §5.1: a report must state the observed values and the limits. A mean
+    cannot show an individual OOS, so the assistant must ask for the individual
+    results, the number of units tested and the laboratory check (SOP-008 §5.8)
+    instead of drafting a severity or root cause.
