@@ -13,7 +13,7 @@ from eval.score import load_cases
 
 CI_CASES = ["EVAL-001", "EVAL-004", "EVAL-006", "EVAL-013", "EVAL-028"]  # fixed before results
 CI_CACHE = ROOT / "eval" / "ci_cache"
-BASELINE = ROOT / "eval" / "results" / "ollama-investigation_v2" / "raw"  # current local baseline
+BASELINE = ROOT / "eval" / "results" / "ollama-investigation_v3" / "raw"  # current local baseline
 
 
 @pytest.mark.model
