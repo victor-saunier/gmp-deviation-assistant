@@ -1,0 +1,67 @@
+{
+  "case": "PRACTICE-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation did not impact product quality or compliance, as the resample was within alert limits. Non-critical location sampling failures are classified as minor under SOP-002 §5.1 rule m6.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Technician's mistake in following the sampling plan",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-022",
+      "DEV-2025-006"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Retrain EM technicians on sampling plan review",
+        "citations": [
+          "SOP-001 §5.8"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Add a verification step for non-critical locations in the sampling plan",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.2",
+      "SOP-004 §5.2",
+      "SOP-001 §5.8",
+      "SOP-001 §5.4",
+      "DEV-2024-022 §2",
+      "DEV-2025-006 §6",
+      "DEV-2025-013 §3",
+      "DEV-2024-022 §6",
+      "DEV-2024-020 §3",
+      "SOP-002 §5.1",
+      "SOP-003 §5.3"
+    ],
+    "steps": 7,
+    "prompt_tokens": 27749,
+    "completion_tokens": 3370,
+    "cached": false,
+    "error": null,
+    "latency_s": 116.1
+  }
+}

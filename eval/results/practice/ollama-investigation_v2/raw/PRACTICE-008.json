@@ -1,0 +1,28 @@
+{
+  "case": "PRACTICE-008",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "batch number"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [],
+    "steps": 2,
+    "prompt_tokens": 3105,
+    "completion_tokens": 509,
+    "cached": false,
+    "error": null,
+    "latency_s": 15.5
+  }
+}

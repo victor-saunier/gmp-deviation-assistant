@@ -1,0 +1,66 @@
+{
+  "case": "PRACTICE-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The temperature excursion exceeded the 2–8 °C storage limit (SOP-002 §5.1, rule M6) and affected 14 pallets of product. While stability data is pending, the excursion duration (6 hours) and temperature (9.6 °C) exceed validated storage conditions.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-008 §5.7"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The compressor failure in CR-2 caused the temperature excursion, exceeding the 2–8 °C storage limit for HX-Pen 1.0 mL. This aligns with the root-cause category 'Environment' in DEV-2025-001 §4, but the current failure mode is a machine (compressor) issue.",
+      "citations": [
+        "DEV-2025-001 §4",
+        "SOP-002 §5.1"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Replace compressor and install redundant cooling system",
+        "citations": [
+          "SOP-001 §5.8"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Conduct root-cause analysis on compressor failure",
+        "citations": [
+          "SOP-001 §5.8"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-001 §5.3",
+      "SOP-011 §5.6",
+      "SOP-001 §5.8",
+      "SOP-008 §5.7",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §2",
+      "DEV-2025-001 §6",
+      "DEV-2025-001 §3",
+      "DEV-2025-001 §4"
+    ],
+    "steps": 5,
+    "prompt_tokens": 20834,
+    "completion_tokens": 3440,
+    "cached": false,
+    "error": null,
+    "latency_s": 120.8
+  }
+}

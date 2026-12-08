@@ -1,0 +1,27 @@
+{
+  "case": "PRACTICE-003",
+  "draft": null,
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §6",
+      "SOP-001 §5.8",
+      "SOP-002 §5.1",
+      "SOP-002 §1",
+      "DEV-2024-017 §4",
+      "DEV-2024-008 §4",
+      "DEV-2025-012 §3",
+      "DEV-2025-012 §4",
+      "DEV-2025-009 §4"
+    ],
+    "steps": 8,
+    "prompt_tokens": 33797,
+    "completion_tokens": 6065,
+    "cached": false,
+    "error": "no valid draft after 8 steps",
+    "latency_s": 213.8
+  }
+}
