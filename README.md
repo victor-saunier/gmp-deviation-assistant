@@ -106,6 +106,33 @@ support the claim they are attached to. That is why the tool only drafts and a q
 person decides. The cloud comparison
 (Groq `openai/gpt-oss-120b`) is running within the free quota and will be added here.
 
+## Review app API (M4, in progress)
+```powershell
+.\.venv\Scripts\python -m pip install -e ".[dev]"
+.\.venv\Scripts\python -m uvicorn backend.api:create_app --factory --port 8000
+```
+Open http://localhost:8000/docs to try every endpoint in the browser. Data goes to `app.db`
+(SQLite, git-ignored; `APP_DB` in `.env` changes the path).
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/deviations` | Record a new deviation (intake fields); the app gives it an ID |
+| `GET /api/deviations` | List deviations with the AI proposal and the reviewer's decision |
+| `POST /api/deviations/{id}/investigate` | Start the AI draft in the background (about 1 minute locally) |
+| `GET /api/deviations/{id}` | Deviation, AI draft with its run details, full text of every cited passage, decision, audit entries |
+| `POST /api/deviations/{id}/decision` | Reviewer's typed name and `approve`, `edit_approve` or `reject`; a reason is required to edit or reject |
+| `GET /api/audit`, `/api/audit/verify`, `/api/audit/export?format=csv` | Audit trail, chain check, export (CSV or JSON) |
+| `GET /api/eval/results` | Committed evaluation results, for the results page |
+
+The AI draft is never overwritten: the human decision is stored next to it, so the record
+always shows what the AI proposed and what the person decided. Every step (deviation created,
+draft started, AI draft with model, prompt version and retrieved passages, decision with reason)
+is one entry of an **append-only audit trail**: the database refuses edits and deletes, and
+each entry carries a SHA-256 hash of its content plus the previous entry's hash. `verify`
+recomputes the chain and names the first entry that was changed or removed, even if someone
+edited the database file directly (tested in `tests/test_api.py`). There is no login: the
+reviewer types their name, which a real system would replace with authenticated e-signatures.
+
 ## License
 MIT, see [LICENSE](LICENSE). This covers the code and the fictional data.
 The regulation summaries in `data/regulations/` are paraphrases written for this project. Each one
