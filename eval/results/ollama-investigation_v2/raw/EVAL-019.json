@@ -1,0 +1,68 @@
+{
+  "case": "EVAL-019",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M7 applies: line clearance failure where material from a previous batch was found after the next batch had started and was contained (SOP-002 §5.1). The wedged pen represents a foreign object risk to product integrity.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-001 §5.3"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The hinge spring failure caused the diverter flap to remain half-open, allowing a previous batch's product to become lodged in the reject chute.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-001 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-009"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the hinge spring and recalibrate the reject chute sensor system",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-001 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement daily visual inspections of the reject chute mechanism and add a redundant spring tension check in preventive maintenance",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-001 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-001 §5.3",
+      "SOP-002 §5.3",
+      "SOP-002 §4",
+      "SOP-011 §7",
+      "DEV-2024-009 §5",
+      "DEV-2024-008 §5",
+      "DEV-2025-009 §5",
+      "DEV-2024-009 §6",
+      "DEV-2025-007 §3"
+    ],
+    "steps": 5,
+    "prompt_tokens": 18950,
+    "completion_tokens": 2710,
+    "cached": false,
+    "error": null,
+    "latency_s": 95.0
+  }
+}

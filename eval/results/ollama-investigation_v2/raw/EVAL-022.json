@@ -1,0 +1,70 @@
+{
+  "case": "EVAL-022",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "The deviation involves a labeling error that could harm patients, meeting rule C1 in SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The checklist did not account for the new rotary buffer, leading to undetected units remaining on the line.",
+      "citations": [
+        "DEV-2024-013 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-013"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Update P2 checklist to include the rotary buffer and add presence sensor",
+        "citations": [
+          "SOP-001 §5.3",
+          "REG-21CFR820 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Audit all recent changeovers for checklist completeness and sensor compliance",
+        "citations": [
+          "REG-ISO13485 §3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.1",
+      "SOP-002 §6",
+      "SOP-002 §1",
+      "SOP-002 §5.3",
+      "DEV-2025-012 §4",
+      "DEV-2025-004 §4",
+      "DEV-2024-015 §4",
+      "DEV-2024-007 §1",
+      "DEV-2024-013 §4",
+      "REG-21CFR820 §4",
+      "REG-21CFR820 §2",
+      "REG-21CFR820 §7",
+      "REG-ISO13485 §3",
+      "REG-ISO13485 §2"
+    ],
+    "steps": 6,
+    "prompt_tokens": 24797,
+    "completion_tokens": 3312,
+    "cached": false,
+    "error": null,
+    "latency_s": 118.6
+  }
+}

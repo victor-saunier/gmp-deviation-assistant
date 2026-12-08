@@ -43,7 +43,7 @@ def test_search_then_grounded_draft():
     assert draft.severity == "major"
     assert meta["retrieved"] == ["SOP-002 §5.1"]
     assert (meta["steps"], meta["prompt_tokens"], meta["error"]) == (2, 20, None)
-    assert meta["prompt_version"] == "investigation_v1"
+    assert meta["prompt_version"] == "investigation_v2"
 
 
 def test_eval_labels_never_reach_the_llm():

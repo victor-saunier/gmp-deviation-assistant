@@ -1,0 +1,68 @@
+{
+  "case": "EVAL-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation falls under SOP-002 §5.1 rule M2: a measuring instrument was out of tolerance and its results could have been used for a GMP decision (incoming inspection). No released product is affected.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The height gauge HG-03 is out of tolerance due to calibration drift or mechanical wear, despite being within its calibration due date.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004",
+      "DEV-2024-011",
+      "DEV-2024-006"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate HG-03 in the metrology lab to determine if it is out of tolerance or has mechanical issues",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional daily checks for height gauges and ensure calibration records are reviewed before use",
+        "citations": [
+          "SOP-006 §5.4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-006 §5.4",
+      "SOP-012 §2",
+      "SOP-006 §8",
+      "SOP-010 §8",
+      "SOP-007 §5.4",
+      "DEV-2025-004 §4",
+      "DEV-2025-011 §4",
+      "DEV-2025-013 §4",
+      "DEV-2024-011 §4",
+      "DEV-2024-006 §4",
+      "SOP-002 §5.1",
+      "SOP-003 §5.3"
+    ],
+    "steps": 5,
+    "prompt_tokens": 22556,
+    "completion_tokens": 4092,
+    "cached": false,
+    "error": null,
+    "latency_s": 147.0
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "case": "EVAL-014",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation falls under rule M2: a measuring instrument (AS-01) was out of tolerance (-12% flow) and its results were used for GMP decisions (environmental monitoring), but no released product was affected.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The flow sensor drifted without regular calibration checks, leading to underreported air volume.",
+      "citations": [
+        "DEV-2025-013 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-013"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement daily flow checks for critical air samplers",
+        "citations": [
+          "SOP-002 §6"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Recalibrate AS-01 immediately and schedule quarterly flow verification",
+        "citations": [
+          "SOP-001 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §6",
+      "SOP-002 §2",
+      "SOP-002 §5.1",
+      "SOP-002 §3",
+      "DEV-2025-013 §3",
+      "DEV-2025-013 §1",
+      "DEV-2025-005 §3",
+      "DEV-2025-013 §4",
+      "DEV-2025-009 §4"
+    ],
+    "steps": 5,
+    "prompt_tokens": 20825,
+    "completion_tokens": 3372,
+    "cached": false,
+    "error": null,
+    "latency_s": 117.9
+  }
+}

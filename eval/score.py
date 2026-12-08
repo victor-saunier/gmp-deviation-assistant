@@ -1,6 +1,6 @@
 """Score an evaluation run: compare each raw draft with the case's hidden `expected` labels.
 
-    python -m eval.score eval/results/groq-investigation_v1
+    python -m eval.score eval/results/ollama-investigation_v2
 
 Rules (fixed before any result was seen, see eval/README.md):
 - severity and 6M accuracy: over the answerable cases; a false abstention or a failed run

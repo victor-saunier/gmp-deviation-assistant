@@ -1,0 +1,23 @@
+{
+  "case": "EVAL-025",
+  "draft": null,
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "DEV-2025-008 §6",
+      "DEV-2025-002 §6",
+      "DEV-2024-023 §6",
+      "DEV-2025-016 §6",
+      "DEV-2024-021 §6"
+    ],
+    "steps": 8,
+    "prompt_tokens": 32960,
+    "completion_tokens": 6177,
+    "cached": false,
+    "error": "no valid draft after 8 steps",
+    "latency_s": 221.4
+  }
+}

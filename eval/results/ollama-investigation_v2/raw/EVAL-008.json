@@ -1,0 +1,65 @@
+{
+  "case": "EVAL-008",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation falls under rule M2 (major) in SOP-002 §5.1: a measuring instrument (test setup) was out of tolerance, and its results were used for a GMP decision (batch hold), but no released product was affected.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst entered the incorrect start-trigger threshold value (5.0 N instead of 0.5 N) without re-reading the entry, leading to invalid test results.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-002"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement a double-check protocol for critical test parameters (e.g., start-trigger threshold) during setup",
+        "citations": [
+          "SOP-005 §5.7"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Retest the batch with additional validation steps to ensure data integrity",
+        "citations": [
+          "SOP-001 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-001 §5.3",
+      "SOP-005 §5.7",
+      "SOP-003 §5.5",
+      "SOP-005 §4",
+      "DEV-2024-004 §4",
+      "DEV-2025-002 §3",
+      "DEV-2024-002 §6",
+      "DEV-2024-005 §1",
+      "DEV-2024-002 §2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 5,
+    "prompt_tokens": 20100,
+    "completion_tokens": 2671,
+    "cached": false,
+    "error": null,
+    "latency_s": 93.6
+  }
+}

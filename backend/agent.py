@@ -13,7 +13,7 @@ from backend.llm import LLM, ROOT
 from backend.schema import SUBMIT_DRAFT, InvestigationDraft
 from backend.tools import SPECS, run_tool
 
-PROMPT_VERSION = "investigation_v1"
+PROMPT_VERSION = "investigation_v2"
 MAX_STEPS = 8  # LLM calls per deviation; protects the free quota from an endless loop
 INTAKE_FIELDS = ("id", "date", "area", "product", "batch", "reporter", "description",
                  "immediate_actions")  # SPEC §4.1; anything else (e.g. eval labels) is dropped
@@ -54,6 +54,10 @@ def investigate(deviation, llm=None):
 
     for step in range(1, MAX_STEPS + 1):
         last = step == MAX_STEPS
+        if step == MAX_STEPS - 1:  # v2: models can't count steps, so say it before the end
+            messages.append({"role": "user", "content": (
+                "2 steps left: call submit_draft now. The last step is only for fixing a "
+                "rejected draft.")})
         if last:
             messages.append({"role": "user", "content": "Last step: call submit_draft now."})
         tools = [SUBMIT_DRAFT] if last else [*SPECS, SUBMIT_DRAFT]

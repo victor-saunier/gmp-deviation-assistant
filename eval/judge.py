@@ -1,8 +1,8 @@
 """LLM-as-judge for the citation support rate (SPEC §5): does each cited passage back its claim?
 
-    python -m eval.judge eval/results/groq-investigation_v1               # judge every draft
-    python -m eval.judge eval/results/groq-investigation_v1 --sample 20   # spot-check sheet
-    python -m eval.judge eval/results/groq-investigation_v1 --agreement   # you vs the judge
+    python -m eval.judge eval/results/ollama-investigation_v2               # judge every draft
+    python -m eval.judge eval/results/ollama-investigation_v2 --sample 20   # spot-check sheet
+    python -m eval.judge eval/results/ollama-investigation_v2 --agreement   # you vs the judge
 
 The judge is a different model from the one that wrote the drafts (JUDGE_MODEL in .env), so
 a model never grades its own work. One request per draft (split if the passages are long),
@@ -110,7 +110,7 @@ def write_sheet(run_dir, n, seed=0):
     sample = sorted(random.Random(seed).sample(pairs, min(n, len(pairs))), key=lambda p: p["id"])
     path = Path(run_dir) / SHEET
     with path.open("w", newline="", encoding="utf-8-sig") as f:  # utf-8-sig: Excel shows '§'
-        w = csv.writer(f)
+        w = csv.writer(f, delimiter=";")  # ";": Excel with French/Swiss settings splits on it
         w.writerow(["id", "claim", "citation", "passage", "your_verdict"])
         for p in sample:
             w.writerow([p["id"], p["claim"], p["citation"], get_section(p["citation"])["text"], ""])
@@ -125,7 +125,8 @@ def agreement(run_dir):
     judge = {p["id"]: p["verdict"] for p in
              json.loads((run_dir / "judge.json").read_text(encoding="utf-8"))["pairs"]}
     with (run_dir / SHEET).open(encoding="utf-8-sig") as f:
-        human = {r["id"]: r["your_verdict"].strip().lower() for r in csv.DictReader(f)
+        human = {r["id"]: r["your_verdict"].strip().lower()
+                 for r in csv.DictReader(f, delimiter=";")
                  if r["your_verdict"].strip().lower() in VERDICTS}
     if not human:
         return None
