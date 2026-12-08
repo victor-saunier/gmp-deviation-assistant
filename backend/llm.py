@@ -15,7 +15,8 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / ".llm_cache"
 TIMEOUT_S = 120  # a stuck request fails instead of hanging (default is 10 min)
-OLLAMA_TIMEOUT_S = 900  # a local model on a laptop GPU can think for minutes in one step
+OLLAMA_TIMEOUT_S = 600  # a local model on a laptop GPU can think for minutes in one step
+OLLAMA_MAX_TOKENS = 4000  # caps one answer (qwen3 once looped for 10k thinking tokens); fits 12k ctx
 MAX_RETRIES = 5  # the SDK retries 429 and 5xx with exponential backoff (and honours Retry-After)
 
 # provider -> (base URL, env var holding the key, env var holding the model ID)
@@ -50,7 +51,9 @@ class LLM:
             if not api_key and client is None:  # a given client (tests, offline replay) needs none
                 raise RuntimeError(f"Set {key_var} in .env (free key, no credit card).")
         self.client = client or openai.OpenAI(base_url=base_url, api_key=api_key,
-                                              max_retries=MAX_RETRIES,
+                                              # local timeouts repeat at temperature 0
+                                              max_retries=0 if self.provider == "ollama"
+                                              else MAX_RETRIES,
                                               timeout=OLLAMA_TIMEOUT_S
                                               if self.provider == "ollama" else TIMEOUT_S)
         self.cache_dir = Path(cache_dir)
@@ -58,6 +61,8 @@ class LLM:
         # per step on a laptop GPU). Empty = the model's default. Part of the cache key.
         effort = os.getenv("OLLAMA_REASONING_EFFORT") if self.provider == "ollama" else None
         self.extra = {"reasoning_effort": effort} if effort else {}
+        if self.provider == "ollama":
+            self.extra["max_tokens"] = OLLAMA_MAX_TOKENS
 
     def chat(self, messages, tools=None, prompt_version="", tool_choice=None):
         """Send one chat request at temperature 0. Returns (message, usage, cached):
