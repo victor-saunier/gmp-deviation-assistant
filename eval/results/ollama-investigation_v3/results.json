@@ -46,7 +46,38 @@
       "judge_failed": 0,
       "rate": 0.224
     },
-    "spot_check": null
+    "spot_check": {
+      "agree": 15,
+      "n": 20,
+      "rate": 0.75,
+      "disagreements": [
+        {
+          "id": "EVAL-002#2",
+          "you": "unsupported",
+          "judge": "partial"
+        },
+        {
+          "id": "EVAL-005#1",
+          "you": "partial",
+          "judge": "supported"
+        },
+        {
+          "id": "EVAL-006#1",
+          "you": "partial",
+          "judge": "supported"
+        },
+        {
+          "id": "EVAL-017#1",
+          "you": "partial",
+          "judge": "supported"
+        },
+        {
+          "id": "EVAL-017#4",
+          "you": "unsupported",
+          "judge": "partial"
+        }
+      ]
+    }
   },
   "cases": [
     {

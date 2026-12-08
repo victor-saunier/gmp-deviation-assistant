@@ -17,7 +17,7 @@ EVAL-002#2;Supplier-provided moulded parts had incomplete grip ribs due to manuf
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-005#1;Rule M2 applies: a measuring instrument (HG-03) was found out of tolerance (25.05 mm vs 25.00 mm reference) and its results could have impacted GMP decisions, but no released product was affected.;SOP-002 §5.1;"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
 
 **Critical**
@@ -53,7 +53,7 @@ EVAL-005#1;Rule M2 applies: a measuring instrument (HG-03) was found out of tole
 | m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
 | m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
 
-If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";partial
 EVAL-006#1;C1: A defect (needle extension exceeding specification) may have reached released product (batches HV25J-0302, HV25J-0306, HV25K-0309);SOP-002 §5.1;"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
 
 **Critical**
@@ -89,7 +89,7 @@ EVAL-006#1;C1: A defect (needle extension exceeding specification) may have reac
 | m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
 | m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
 
-If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";partial
 EVAL-008#3;corrective action: Revalidate all injection-time test records for HV25K-0320 and retest impacted units;SOP-002 §5.1;"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
 
 **Critical**
@@ -125,7 +125,7 @@ EVAL-008#3;corrective action: Revalidate all injection-time test records for HV2
 | m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
 | m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
 
-If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";unsupported
 EVAL-011#1;Rule C2: Mix-up of labelling (expiry date) in released product.;SOP-002 §5.1;"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
 
 **Critical**
@@ -161,7 +161,7 @@ EVAL-011#1;Rule C2: Mix-up of labelling (expiry date) in released product.;SOP-0
 | m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
 | m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
 
-If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";supported
 EVAL-011#4;corrective action: Stop packaging line P1, recalibrate carton coder, and validate expiry date printing process.;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -180,7 +180,7 @@ EVAL-011#4;corrective action: Stop packaging line P1, recalibrate carton coder, 
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-011#6;preventive action: Implement additional in-process checks for expiry date verification on cartons.;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -199,7 +199,7 @@ EVAL-011#6;preventive action: Implement additional in-process checks for expiry 
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-012#5;corrective action: Re-calibrate FT-01 using the required reference load cell (accuracy ratio 6:1) per SOP-007 §5.3;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -218,7 +218,7 @@ EVAL-012#5;corrective action: Re-calibrate FT-01 using the required reference lo
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-013#2;The press tool insert's hard coating wore through, reducing contact force and causing incomplete rear-cap sealing.;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -237,7 +237,7 @@ EVAL-013#2;The press tool insert's hard coating wore through, reducing contact f
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-013#4;preventive action: Implement additional preventive maintenance checks for press tool inserts every 8 hours instead of 12.;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -256,7 +256,7 @@ EVAL-013#4;preventive action: Implement additional preventive maintenance checks
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-014#2;The internal flow sensor drifted beyond tolerance between service visits, leading to inaccurate air volume measurement;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -275,7 +275,7 @@ EVAL-014#2;The internal flow sensor drifted beyond tolerance between service vis
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-017#1;Rule M6 applies: GMP data (defect-rate values) were missing and could not be reconstructed, with no product release impact.;SOP-002 §5.1;"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
 
 **Critical**
@@ -311,7 +311,7 @@ EVAL-017#1;Rule M6 applies: GMP data (defect-rate values) were missing and could
 | m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
 | m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
 
-If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";partial
 EVAL-017#2;The second operator signed verification boxes prematurely due to time management issues, violating SOP-001 §5.1 signature protocols.;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -330,7 +330,7 @@ EVAL-017#2;The second operator signed verification boxes prematurely due to time
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-017#4;corrective action: Re-train the second operator on signature protocols and escalate to QA for procedure review;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -349,7 +349,7 @@ EVAL-017#4;corrective action: Re-train the second operator on signature protocol
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-017#5;preventive action: Implement real-time signature validation to ensure data entry completes before verification boxes are signed;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -368,7 +368,7 @@ EVAL-017#5;preventive action: Implement real-time signature validation to ensure
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-020#4;preventive action: Implement additional visual inspection for glue seams in incoming packaging material;SOP-002 §5.1;"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
 
 **Critical**
@@ -404,7 +404,7 @@ EVAL-020#4;preventive action: Implement additional visual inspection for glue se
 | m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
 | m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
 
-If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";unsupported
 EVAL-026#2;The analyst used RT-02 past its calibration due date because they did not check the legible status label before use;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -423,7 +423,7 @@ EVAL-026#2;The analyst used RT-02 past its calibration due date because they did
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";partial
 EVAL-026#3;corrective action: Label RT-02 as DO NOT USE - CALIBRATION OVERDUE and restrict use until recalibrated;SOP-002 §5.1;"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
 
 **Critical**
@@ -459,7 +459,7 @@ EVAL-026#3;corrective action: Label RT-02 as DO NOT USE - CALIBRATION OVERDUE an
 | m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
 | m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
 
-If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";unsupported
 EVAL-027#2;The sampling plan lacked explicit timing instructions for non-critical locations, leading to inconsistent sampling practices.;SOP-003 §5.3;"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.
 
 | Category | Covers |
@@ -478,7 +478,7 @@ EVAL-027#2;The sampling plan lacked explicit timing instructions for non-critica
    - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.
 2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.
 3. **Supplier:** a defect made by a supplier → **Material**.
-4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";
+4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.";unsupported
 EVAL-029#4;preventive action: Implement automated audit trail status checks after software updates;SOP-002 §5.1;"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.
 
 **Critical**
@@ -514,4 +514,4 @@ EVAL-029#4;preventive action: Implement automated audit trail status checks afte
 | m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |
 | m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |
 
-If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";
+If no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.";unsupported
