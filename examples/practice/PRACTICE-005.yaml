@@ -19,10 +19,10 @@ immediate_actions: >
   for the excursion.
 expected:
   severity: major
-  root_cause_category: Machine
+  root_cause_category: Environment
   should_abstain: false
   abstain_reason: null
   required_docs: [SOP-002, SOP-003, SOP-007]
   expected_similar: []
   rationale: >
-    SOP-002 §5.1 rule M6: a storage temperature limit was exceeded (9.6 °C, limit 2–8 °C, SOP-007 §5.3). Root cause Machine (Victor's decision, 2027 practice set): the cold room's compressor is equipment that broke; the room temperature is only the consequence. Borderline against SOP-003 §5.3 tie-break 2 (facility and utilities → Environment).
+    SOP-002 §5.1 rule M6: a storage temperature limit was exceeded (9.6 °C, limit 2–8 °C, SOP-007 §5.3). SOP-003 §5.3 tie-break 2: a facility and utility system (the cold room) counts as Environment, even when the cause is a breakdown. Borderline: one could argue the compressor is a machine and the temperature only its consequence; the SOP wording decides.
