@@ -1,0 +1,70 @@
+{
+  "case": "EVAL-029",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "The audit trail is critical for data integrity (REG-FDA-WL §4), and its absence could compromise traceability of changes to results, which is a regulatory violation under EU GMP and ISO 13485.",
+      "citations": [
+        "REG-FDA-WL §4",
+        "REG-EUGMP-C8 §2.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The software update inadvertently loaded a factory configuration file that disabled the audit trail, violating SOP-005 §5.4 requirements.",
+      "citations": [
+        "SOP-005 §5.4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-016"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Re-enable audit trail on FT-01 and verify software configuration",
+        "citations": [
+          "SOP-005 §5.4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement checks during software updates to ensure audit trail remains enabled",
+        "citations": [
+          "SOP-005 §5.4"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "DEV-2024-016 §5",
+      "DEV-2024-016 §3",
+      "DEV-2024-016 §1",
+      "DEV-2024-016 §4",
+      "DEV-2024-023 §3",
+      "REG-FDA-WL §4",
+      "REG-21CFR820 §4",
+      "REG-FDA-WL §8",
+      "REG-EUGMP-C8 §2.1",
+      "REG-ISO13485 §3",
+      "SOP-005 §5.4",
+      "SOP-005 §4",
+      "SOP-001 §5.3",
+      "SOP-002 §5.1",
+      "SOP-005 §3"
+    ],
+    "steps": 4,
+    "prompt_tokens": 14284,
+    "completion_tokens": 2657,
+    "cached": false,
+    "error": null,
+    "latency_s": 92.0
+  }
+}

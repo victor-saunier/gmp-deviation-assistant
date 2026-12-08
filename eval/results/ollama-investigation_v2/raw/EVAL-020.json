@@ -1,0 +1,62 @@
+{
+  "case": "EVAL-020",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation involves packaging integrity failure, which could compromise product stability if not contained, but no product was packed into affected boxes (SOP-002 §5.1)",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The shipper-box lot SB-2512-009 had insufficient adhesive bonding due to material defects (tie-break rule 3, SOP-003 §5.3)",
+      "citations": [
+        "DEV-2025-020 §4"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reject lot SB-2512-009 and initiate supplier audit for adhesive quality",
+        "citations": [
+          "DEV-2025-020 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional adhesive strength testing for all incoming shipper-box lots",
+        "citations": [
+          "SOP-004 §5.2"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.2",
+      "SOP-001 §5.8",
+      "SOP-002 §5.1",
+      "SOP-004 §5.2",
+      "DEV-2025-020 §4",
+      "DEV-2024-001 §4",
+      "DEV-2025-018 §4",
+      "DEV-2025-023 §4",
+      "DEV-2024-009 §4"
+    ],
+    "steps": 5,
+    "prompt_tokens": 19597,
+    "completion_tokens": 3866,
+    "cached": false,
+    "error": null,
+    "latency_s": 138.1
+  }
+}

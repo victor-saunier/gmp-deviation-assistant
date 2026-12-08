@@ -1,0 +1,64 @@
+{
+  "case": "EVAL-026",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation was detected before product release, and the as-found calibration was within tolerance (error 0.02 s against ±0.05 s). This matches the criteria for minor severity in SOP-002 §5.1 (rule m3)",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst did not check the status label before using RT-02, violating SOP-012 §5.5 which requires users to verify calibration status before each use",
+      "citations": [
+        "SOP-012 §5.5"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-024"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement additional checks for calibration status labels during daily equipment verification",
+        "citations": [
+          "SOP-012 §5.5"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Retrain all calibration users on SOP-012 §5.5 and the consequences of overdue calibration",
+        "citations": [
+          "SOP-012 §5.5"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-012 §5.5",
+      "SOP-001 §5.3",
+      "SOP-002 §5.1",
+      "SOP-012 §7",
+      "SOP-012 §5.2",
+      "DEV-2024-024 §2",
+      "DEV-2024-024 §4",
+      "DEV-2024-024 §6",
+      "DEV-2024-011 §3",
+      "DEV-2024-024 §3"
+    ],
+    "steps": 5,
+    "prompt_tokens": 19424,
+    "completion_tokens": 3273,
+    "cached": false,
+    "error": null,
+    "latency_s": 112.8
+  }
+}

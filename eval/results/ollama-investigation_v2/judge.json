@@ -1,0 +1,673 @@
+{
+  "judge": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "prompt_version": "judge_v1"
+  },
+  "pairs": [
+    {
+      "id": "EVAL-002#1",
+      "case": "EVAL-002",
+      "claim": "Major defect detected at incoming inspection and quarantined before use (SOP-002 §5.1, rule M4)",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "Passage lists rule M4 but does not mention quarantining or a major defect."
+    },
+    {
+      "id": "EVAL-002#2",
+      "case": "EVAL-002",
+      "claim": "Supplier's mould maintenance delays caused incomplete moulding",
+      "citation": "DEV-2024-001 §4",
+      "verdict": "supported",
+      "reason": "Passage states maintenance delay caused a worn parting line."
+    },
+    {
+      "id": "EVAL-002#3",
+      "case": "EVAL-002",
+      "claim": "corrective action: Investigate supplier mould maintenance practices",
+      "citation": "DEV-2024-001 §4",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention investigating maintenance practices."
+    },
+    {
+      "id": "EVAL-002#4",
+      "case": "EVAL-002",
+      "claim": "preventive action: Implement additional supplier audits for mould maintenance",
+      "citation": "DEV-2024-001 §5",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention audits."
+    },
+    {
+      "id": "EVAL-003#1",
+      "case": "EVAL-003",
+      "claim": "Incorrect packaging affects product integrity but does not pose immediate patient risk",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP lists classification rules but does not state that incorrect packaging affects product integrity without immediate patient risk."
+    },
+    {
+      "id": "EVAL-003#2",
+      "case": "EVAL-003",
+      "claim": "Operator failed to scan pallet and bypass second-person check, leading to incorrect carton loading",
+      "citation": "DEV-2025-025 §2",
+      "verdict": "unsupported",
+      "reason": "The cited DEV passage describes actions taken after the deviation, not the operator’s failure to scan or bypass checks."
+    },
+    {
+      "id": "EVAL-003#3",
+      "case": "EVAL-003",
+      "claim": "preventive action: Implement mandatory pallet scanning and second-person verification before loading carton magazines",
+      "citation": "REG-21CFR820 §4",
+      "verdict": "unsupported",
+      "reason": "The cited CFR passage concerns labeling accuracy, not pallet scanning or second‑person verification."
+    },
+    {
+      "id": "EVAL-003#4",
+      "case": "EVAL-003",
+      "claim": "preventive action: Implement mandatory pallet scanning and second-person verification before loading carton magazines",
+      "citation": "REG-EUGMP-C1 §2.2",
+      "verdict": "unsupported",
+      "reason": "The cited EU GMP passage lists general PQS responsibilities, not specific pallet scanning or second‑person verification."
+    },
+    {
+      "id": "EVAL-003#5",
+      "case": "EVAL-003",
+      "claim": "corrective action: Reconcile all carton lots and reinspect the affected batch before release",
+      "citation": "REG-EUGMP-C1 §2.2",
+      "verdict": "unsupported",
+      "reason": "The cited EU GMP passage does not mention reconciling carton lots or reinspecting the batch before release."
+    },
+    {
+      "id": "EVAL-005#1",
+      "case": "EVAL-005",
+      "claim": "The deviation falls under SOP-002 §5.1 rule M2: a measuring instrument was out of tolerance and its results could have been used for a GMP decision (incoming inspection). No released product is affected.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The cited passage defines rule M2 as applying to a measuring instrument that is out of tolerance and whose results could have been used for a GMP decision, matching the claim."
+    },
+    {
+      "id": "EVAL-005#2",
+      "case": "EVAL-005",
+      "claim": "The height gauge HG-03 is out of tolerance due to calibration drift or mechanical wear, despite being within its calibration due date.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "partial",
+      "reason": "The passage identifies out‑of‑tolerance instruments due to drift or wear as a Measurement root cause, supporting that aspect of the claim, but it does not address the instrument’s status relative to its calibration due date."
+    },
+    {
+      "id": "EVAL-005#3",
+      "case": "EVAL-005",
+      "claim": "corrective action: Investigate HG-03 in the metrology lab to determine if it is out of tolerance or has mechanical issues",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage defines root‑cause categories but does not state that the gauge should be investigated in the metrology lab to determine tolerance or mechanical issues."
+    },
+    {
+      "id": "EVAL-005#4",
+      "case": "EVAL-005",
+      "claim": "preventive action: Implement additional daily checks for height gauges and ensure calibration records are reviewed before use",
+      "citation": "SOP-006 §5.4",
+      "verdict": "partial",
+      "reason": "The passage confirms daily checks and calibration status checks, supporting part of the claim, but it does not mention adding additional checks beyond the existing daily routine."
+    },
+    {
+      "id": "EVAL-006#1",
+      "case": "EVAL-006",
+      "claim": "Rule M1: Out-of-tolerance instrument used for GMP decision, with potential impact on released batches after correction",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The passage defines M1 as an OOS test result, not an out‑of‑tolerance instrument."
+    },
+    {
+      "id": "EVAL-006#2",
+      "case": "EVAL-006",
+      "claim": "Wear in the measuring rack of DG-02 caused a systematic error growing with travel distance",
+      "citation": "SOP-003 §5.5",
+      "verdict": "unsupported",
+      "reason": "The passage discusses human error, not wear or systematic error."
+    },
+    {
+      "id": "EVAL-006#3",
+      "case": "EVAL-006",
+      "claim": "corrective action: Replace DG-02 and recalibrate all affected batches",
+      "citation": "SOP-012 §5.6",
+      "verdict": "partial",
+      "reason": "It supports identifying and re‑evaluating results, but not the specific replacement action."
+    },
+    {
+      "id": "EVAL-006#4",
+      "case": "EVAL-006",
+      "claim": "preventive action: Implement more frequent calibration checks and wear monitoring for measuring racks",
+      "citation": "SOP-012 §5.6",
+      "verdict": "unsupported",
+      "reason": "The passage does not mention preventive calibration or wear monitoring."
+    },
+    {
+      "id": "EVAL-007#1",
+      "case": "EVAL-007",
+      "claim": "Exceeded the alert limit for non-viable particles (2,040,000 ≥ 0.5 µm) but below the action limit (3,520,000) per m³ (SOP-002 §5.1 M3)",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP table lists classification rules but does not state the alert or action limits or that 2,040,000 exceeds the alert limit."
+    },
+    {
+      "id": "EVAL-007#2",
+      "case": "EVAL-007",
+      "claim": "Ventilation rebalancing caused a pressure drop, allowing particle influx into the assembly room",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage defines root‑cause categories but does not mention ventilation rebalancing or pressure drops causing particle influx."
+    },
+    {
+      "id": "EVAL-007#3",
+      "case": "EVAL-007",
+      "claim": "preventive action: Revisit ventilation procedures during facility maintenance to ensure pressure thresholds are maintained",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section describes root‑cause categories, not ventilation procedures or pressure thresholds."
+    },
+    {
+      "id": "EVAL-007#4",
+      "case": "EVAL-007",
+      "claim": "corrective action: Install temporary particle monitoring during ventilation work to detect excursions in real-time",
+      "citation": "SOP-011 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section lists particle counter specifications, not installing temporary monitoring during ventilation work."
+    },
+    {
+      "id": "EVAL-008#1",
+      "case": "EVAL-008",
+      "claim": "The deviation falls under rule M2 (major) in SOP-002 §5.1: a measuring instrument (test setup) was out of tolerance, and its results were used for a GMP decision (batch hold), but no released product was affected.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule M2 exactly as described in the claim."
+    },
+    {
+      "id": "EVAL-008#2",
+      "case": "EVAL-008",
+      "claim": "The analyst entered the incorrect start-trigger threshold value (5.0 N instead of 0.5 N) without re-reading the entry, leading to invalid test results.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "partial",
+      "reason": "The passage identifies the analyst’s action as a ‘Man’ root cause but does not mention invalid results."
+    },
+    {
+      "id": "EVAL-008#3",
+      "case": "EVAL-008",
+      "claim": "preventive action: Implement a double-check protocol for critical test parameters (e.g., start-trigger threshold) during setup",
+      "citation": "SOP-005 §5.7",
+      "verdict": "unsupported",
+      "reason": "The passage does not mention double‑check protocols or preventive actions."
+    },
+    {
+      "id": "EVAL-008#4",
+      "case": "EVAL-008",
+      "claim": "corrective action: Retest the batch with additional validation steps to ensure data integrity",
+      "citation": "SOP-001 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP passage discusses severity classification and escalation rules, not retesting or additional validation steps for the batch."
+    },
+    {
+      "id": "EVAL-011#1",
+      "case": "EVAL-011",
+      "claim": "Incorrect expiry dates on cartons (EXP 11/2029) exceed the product's 24-month shelf life (EXP 11/2027), creating a risk of using expired products. This matches SOP-002 §5.1 rule C1: a defect that can harm a patient or cause dose failure.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule C1, which the claim uses to classify the defect; the factual part of the claim comes from the deviation report."
+    },
+    {
+      "id": "EVAL-011#2",
+      "case": "EVAL-011",
+      "claim": "Incorrect expiry dates on cartons (EXP 11/2029) exceed the product's 24-month shelf life (EXP 11/2027), creating a risk of using expired products. This matches SOP-002 §5.1 rule C1: a defect that can harm a patient or cause dose failure.",
+      "citation": "REG-21CFR820 §4",
+      "verdict": "unsupported",
+      "reason": "The passage only states labeling accuracy requirements, not the rule C1 classification."
+    },
+    {
+      "id": "EVAL-011#3",
+      "case": "EVAL-011",
+      "claim": "The carton expiry date printer on line P1 failed to update settings after batch HV25K-0316's release, leading to incorrect date printing on 5,600 cartons.",
+      "citation": "DEV-2024-008 §1",
+      "verdict": "unsupported",
+      "reason": "The cited passage describes a different incident (40 cartons, different batch) and does not support the claim."
+    },
+    {
+      "id": "EVAL-011#4",
+      "case": "EVAL-011",
+      "claim": "The carton expiry date printer on line P1 failed to update settings after batch HV25K-0316's release, leading to incorrect date printing on 5,600 cartons.",
+      "citation": "SOP-001 §5.8",
+      "verdict": "unsupported",
+      "reason": "The cited passage concerns trend analysis, not printer failure."
+    },
+    {
+      "id": "EVAL-011#5",
+      "case": "EVAL-011",
+      "claim": "corrective action: Recall all affected cartons (HV25K-0316) and initiate a Class II recall per REG-EUGMP-C8 §5.1",
+      "citation": "REG-EUGMP-C8 §5.1",
+      "verdict": "partial",
+      "reason": "The passage confirms recall procedures exist and can be started promptly, but does not mention Class II recall."
+    },
+    {
+      "id": "EVAL-011#6",
+      "case": "EVAL-011",
+      "claim": "preventive action: Inspect packaging line P1's expiry-date printer and recalibrate to prevent future errors",
+      "citation": "SOP-001 §5.8",
+      "verdict": "unsupported",
+      "reason": "The cited passage does not address printer inspection or recalibration."
+    },
+    {
+      "id": "EVAL-011#7",
+      "case": "EVAL-011",
+      "claim": "preventive action: Enhance first-off verification to include random carton sampling beyond the current 100% check",
+      "citation": "SOP-001 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage deals with severity classification, not first-off verification sampling."
+    },
+    {
+      "id": "EVAL-012#1",
+      "case": "EVAL-012",
+      "claim": "Rule M2 applies: a measuring instrument (FT-01) was out of tolerance as found, and its results were used for a GMP decision (batch acceptance), though no released product was affected.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "Passage defines rule M2 but does not confirm FT‑01’s results were used for a GMP decision."
+    },
+    {
+      "id": "EVAL-012#2",
+      "case": "EVAL-012",
+      "claim": "The lower-grade reference load cell used during calibration introduced an inaccuracy, resulting in an accuracy ratio of 2.5:1 instead of the required 4:1.",
+      "citation": "SOP-012 §5.4",
+      "verdict": "partial",
+      "reason": "Passage states the 4:1 accuracy ratio requirement but does not link the lower‑grade reference to the 2.5:1 ratio."
+    },
+    {
+      "id": "EVAL-012#3",
+      "case": "EVAL-012",
+      "claim": "preventive action: Verify reference load cell availability before calibration",
+      "citation": "SOP-012 §5.4",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention verifying reference load cell availability before calibration."
+    },
+    {
+      "id": "EVAL-012#4",
+      "case": "EVAL-012",
+      "claim": "corrective action: Implement weekly reference-force checks for all force testers",
+      "citation": "DEV-2025-004 §5",
+      "verdict": "supported",
+      "reason": "Passage explicitly states weekly reference‑force checks for all force testers."
+    },
+    {
+      "id": "EVAL-013#1",
+      "case": "EVAL-013",
+      "claim": "The in-process defect rate exceeded the action limit (2.9% vs 2%) and was contained before release, matching Major rule M1 in SOP-002 §5.1.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "Passage defines rule M1 as in-process defect rate above action limit found and contained before release."
+    },
+    {
+      "id": "EVAL-013#2",
+      "case": "EVAL-013",
+      "claim": "The press tool's contact face wore through its hard coating due to insufficient frequency of wear inspections, allowing gradual loss of press force.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "Passage lists root‑cause categories but does not mention wear inspections or loss of press force."
+    },
+    {
+      "id": "EVAL-013#3",
+      "case": "EVAL-013",
+      "claim": "corrective action: Replace the worn press insert and recalibrate the station",
+      "citation": "SOP-007 §5.6",
+      "verdict": "partial",
+      "reason": "Passage states press tools are checked for wear, but does not specify replacement or recalibration."
+    },
+    {
+      "id": "EVAL-013#4",
+      "case": "EVAL-013",
+      "claim": "preventive action: Adjust preventive maintenance schedule for press tools to include weekly wear checks",
+      "citation": "SOP-007 §5.6",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention weekly wear checks or schedule adjustment."
+    },
+    {
+      "id": "EVAL-014#1",
+      "case": "EVAL-014",
+      "claim": "The deviation falls under rule M2: a measuring instrument (AS-01) was out of tolerance (-12% flow) and its results were used for GMP decisions (environmental monitoring), but no released product was affected.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule M2, matching the deviation’s criteria."
+    },
+    {
+      "id": "EVAL-014#2",
+      "case": "EVAL-014",
+      "claim": "The flow sensor drifted without regular calibration checks, leading to underreported air volume.",
+      "citation": "DEV-2025-013 §4",
+      "verdict": "partial",
+      "reason": "It confirms underreported volume but not drift or lack of calibration."
+    },
+    {
+      "id": "EVAL-014#3",
+      "case": "EVAL-014",
+      "claim": "preventive action: Implement daily flow checks for critical air samplers",
+      "citation": "SOP-002 §6",
+      "verdict": "unsupported",
+      "reason": "The passage does not mention preventive actions or daily checks."
+    },
+    {
+      "id": "EVAL-014#4",
+      "case": "EVAL-014",
+      "claim": "corrective action: Recalibrate AS-01 immediately and schedule quarterly flow verification",
+      "citation": "SOP-001 §5.3",
+      "verdict": "unsupported",
+      "reason": "The passage does not reference recalibration or quarterly verification."
+    },
+    {
+      "id": "EVAL-016#1",
+      "case": "EVAL-016",
+      "claim": "Defect rate exceeded alert limit (1%) but contained before release",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP-002 §5.1 lists rules but does not mention alert limits or containment before release; it only references action limits and containment for action limits."
+    },
+    {
+      "id": "EVAL-016#2",
+      "case": "EVAL-016",
+      "claim": "Defect rate exceeded alert limit (1%) but contained before release",
+      "citation": "SOP-007 §5.4",
+      "verdict": "supported",
+      "reason": "SOP-007 §5.4 explicitly states the alert limit of 1%, the required supervisor notification, line check, and that units assembled since the last good hourly check are put on hold, which constitutes containment before release."
+    },
+    {
+      "id": "EVAL-016#3",
+      "case": "EVAL-016",
+      "claim": "Supplier's parts failed to meet tolerance due to overdue gauge calibration",
+      "citation": "SOP-007 §5.4",
+      "verdict": "unsupported",
+      "reason": "SOP-007 §5.4 discusses vision inspection and defect rates, not gauge calibration or supplier part tolerance failures."
+    },
+    {
+      "id": "EVAL-016#4",
+      "case": "EVAL-016",
+      "claim": "Supplier's parts failed to meet tolerance due to overdue gauge calibration",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP only lists classification rules and does not mention gauge calibration or tolerance failure."
+    },
+    {
+      "id": "EVAL-016#5",
+      "case": "EVAL-016",
+      "claim": "corrective action: Recalibrate supplier's gauges and perform full inspection on all in-stock lots",
+      "citation": "SOP-007 §5.4",
+      "verdict": "unsupported",
+      "reason": "The cited SOP describes vision inspection and defect rate limits, not recalibration or full inspection of in‑stock lots."
+    },
+    {
+      "id": "EVAL-016#6",
+      "case": "EVAL-016",
+      "claim": "preventive action: Update ERP system to reflect supplier status and enforce full inspection",
+      "citation": "SOP-004 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP discusses CAPA effectiveness criteria, not ERP updates or enforcement of full inspection."
+    },
+    {
+      "id": "EVAL-019#1",
+      "case": "EVAL-019",
+      "claim": "Rule M7 applies: line clearance failure where material from a previous batch was found after the next batch had started and was contained (SOP-002 §5.1). The wedged pen represents a foreign object risk to product integrity.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "The passage defines rule M7 but does not mention foreign object risk."
+    },
+    {
+      "id": "EVAL-019#2",
+      "case": "EVAL-019",
+      "claim": "Rule M7 applies: line clearance failure where material from a previous batch was found after the next batch had started and was contained (SOP-002 §5.1). The wedged pen represents a foreign object risk to product integrity.",
+      "citation": "SOP-001 §5.3",
+      "verdict": "unsupported",
+      "reason": "The passage only references the decision table, not the rule itself."
+    },
+    {
+      "id": "EVAL-019#3",
+      "case": "EVAL-019",
+      "claim": "The hinge spring failure caused the diverter flap to remain half-open, allowing a previous batch's product to become lodged in the reject chute.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP-002 §5.1 only describes classification rules and does not provide evidence that the hinge spring failure caused the diverter flap to remain half-open or that a previous batch’s product became lodged."
+    },
+    {
+      "id": "EVAL-019#4",
+      "case": "EVAL-019",
+      "claim": "The hinge spring failure caused the diverter flap to remain half-open, allowing a previous batch's product to become lodged in the reject chute.",
+      "citation": "SOP-001 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP-001 §5.3 concerns the timing and process for assigning a provisional severity to a deviation, not the mechanical failure of the hinge spring or its effect on the diverter flap."
+    },
+    {
+      "id": "EVAL-019#5",
+      "case": "EVAL-019",
+      "claim": "corrective action: Replace the hinge spring and recalibrate the reject chute sensor system",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage discusses classification rules, not corrective actions."
+    },
+    {
+      "id": "EVAL-019#6",
+      "case": "EVAL-019",
+      "claim": "corrective action: Replace the hinge spring and recalibrate the reject chute sensor system",
+      "citation": "SOP-001 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage covers severity assignment, not corrective actions."
+    },
+    {
+      "id": "EVAL-019#7",
+      "case": "EVAL-019",
+      "claim": "preventive action: Implement daily visual inspections of the reject chute mechanism and add a redundant spring tension check in preventive maintenance",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "SOP-002 §5.1 only describes severity classification, not preventive inspections."
+    },
+    {
+      "id": "EVAL-019#8",
+      "case": "EVAL-019",
+      "claim": "preventive action: Implement daily visual inspections of the reject chute mechanism and add a redundant spring tension check in preventive maintenance",
+      "citation": "SOP-001 §5.3",
+      "verdict": "unsupported",
+      "reason": "SOP-001 §5.3 covers deviation classification timing, not preventive actions."
+    },
+    {
+      "id": "EVAL-020#1",
+      "case": "EVAL-020",
+      "claim": "The deviation involves packaging integrity failure, which could compromise product stability if not contained, but no product was packed into affected boxes (SOP-002 §5.1)",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "SOP-002 §5.1 lists classification rules, not packaging integrity or product stability."
+    },
+    {
+      "id": "EVAL-020#2",
+      "case": "EVAL-020",
+      "claim": "The shipper-box lot SB-2512-009 had insufficient adhesive bonding due to material defects (tie-break rule 3, SOP-003 §5.3)",
+      "citation": "DEV-2025-020 §4",
+      "verdict": "partial",
+      "reason": "Passage cites material defect and tie‑break rule 3, but not adhesive bonding or the specific shipper‑box lot."
+    },
+    {
+      "id": "EVAL-020#3",
+      "case": "EVAL-020",
+      "claim": "corrective action: Reject lot SB-2512-009 and initiate supplier audit for adhesive quality",
+      "citation": "DEV-2025-020 §4",
+      "verdict": "unsupported",
+      "reason": "Passage discusses a contact‑plate lot, not rejecting SB‑2512‑009 or auditing adhesive quality."
+    },
+    {
+      "id": "EVAL-020#4",
+      "case": "EVAL-020",
+      "claim": "preventive action: Implement additional adhesive strength testing for all incoming shipper-box lots",
+      "citation": "SOP-004 §5.2",
+      "verdict": "unsupported",
+      "reason": "Passage gives CAPA due dates, not adhesive strength testing."
+    },
+    {
+      "id": "EVAL-021#1",
+      "case": "EVAL-021",
+      "claim": "Product remained within TOR (20-21°C < 25°C limit) and no degradation recorded",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention TOR, temperature limits, or degradation."
+    },
+    {
+      "id": "EVAL-021#2",
+      "case": "EVAL-021",
+      "claim": "Cold room staging area full due to lack of dedicated space for packed shippers",
+      "citation": "DEV-2025-021 §4",
+      "verdict": "supported",
+      "reason": "Passage states no staging space, causing shippers to wait at ambient."
+    },
+    {
+      "id": "EVAL-021#3",
+      "case": "EVAL-021",
+      "claim": "preventive action: Extend cold room with dedicated staging area",
+      "citation": "DEV-2025-021 §5",
+      "verdict": "supported",
+      "reason": "Passage states extension of cold room with dedicated staging area approved."
+    },
+    {
+      "id": "EVAL-021#4",
+      "case": "EVAL-021",
+      "claim": "preventive action: Shift leaders to check cold-room space pre-packing",
+      "citation": "DEV-2025-021 §5",
+      "verdict": "supported",
+      "reason": "Passage states shift leaders asked to check space before packing."
+    },
+    {
+      "id": "EVAL-022#1",
+      "case": "EVAL-022",
+      "claim": "The deviation involves a labeling error that could harm patients, meeting rule C1 in SOP-002 §5.1.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "Passage defines rule C1 as covering labeling defects that can harm patients or cause dose failure, matching the claim."
+    },
+    {
+      "id": "EVAL-022#2",
+      "case": "EVAL-022",
+      "claim": "The checklist did not account for the new rotary buffer, leading to undetected units remaining on the line.",
+      "citation": "DEV-2024-013 §4",
+      "verdict": "unsupported",
+      "reason": "Passage discusses P1 line checklist and roll removal, not the P2 line or rotary buffer."
+    },
+    {
+      "id": "EVAL-022#3",
+      "case": "EVAL-022",
+      "claim": "corrective action: Update P2 checklist to include the rotary buffer and add presence sensor",
+      "citation": "SOP-001 §5.3",
+      "verdict": "unsupported",
+      "reason": "Passage concerns severity classification, not checklist updates or sensor installation."
+    },
+    {
+      "id": "EVAL-022#4",
+      "case": "EVAL-022",
+      "claim": "corrective action: Update P2 checklist to include the rotary buffer and add presence sensor",
+      "citation": "REG-21CFR820 §4",
+      "verdict": "unsupported",
+      "reason": "Passage addresses labeling accuracy and documentation, not checklist or sensor changes."
+    },
+    {
+      "id": "EVAL-022#5",
+      "case": "EVAL-022",
+      "claim": "preventive action: Audit all recent changeovers for checklist completeness and sensor compliance",
+      "citation": "REG-ISO13485 §3",
+      "verdict": "unsupported",
+      "reason": "Passage covers equipment calibration, not auditing changeovers for checklist completeness or sensor compliance."
+    },
+    {
+      "id": "EVAL-024#1",
+      "case": "EVAL-024",
+      "claim": "Hourly defect rate 0.4-0.7% (below critical threshold), but jams could lead to misassembly if units weren't fully ejected",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP-002 §5.1 lists classification rules but does not mention defect‑rate thresholds or the risk of misassembly from un‑ejected units."
+    },
+    {
+      "id": "EVAL-024#2",
+      "case": "EVAL-024",
+      "claim": "Air-jet blockage by plastic dust caused feeder jams",
+      "citation": "DEV-2024-003 §3",
+      "verdict": "unsupported",
+      "reason": "DEV-2024-003 §3 discusses liner wear, speed, material, and product impact, but makes no reference to air‑jet blockage by plastic dust."
+    },
+    {
+      "id": "EVAL-024#3",
+      "case": "EVAL-024",
+      "claim": "preventive action: Add dust accumulation monitoring for air-jet systems",
+      "citation": "SOP-003 §5.7",
+      "verdict": "unsupported",
+      "reason": "SOP-003 §5.7 outlines report contents but does not state or imply adding dust‑accumulation monitoring for air‑jet systems."
+    },
+    {
+      "id": "EVAL-026#1",
+      "case": "EVAL-026",
+      "claim": "The deviation was detected before product release, and the as-found calibration was within tolerance (error 0.02 s against ±0.05 s). This matches the criteria for minor severity in SOP-002 §5.1 (rule m3)",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "Passage defines rule m3 for equipment used past due date but within tolerance."
+    },
+    {
+      "id": "EVAL-026#2",
+      "case": "EVAL-026",
+      "claim": "The analyst did not check the status label before using RT-02, violating SOP-012 §5.5 which requires users to verify calibration status before each use",
+      "citation": "SOP-012 §5.5",
+      "verdict": "supported",
+      "reason": "Passage states user must check status label before each use."
+    },
+    {
+      "id": "EVAL-026#3",
+      "case": "EVAL-026",
+      "claim": "preventive action: Implement additional checks for calibration status labels during daily equipment verification",
+      "citation": "SOP-012 §5.5",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention additional checks during daily verification."
+    },
+    {
+      "id": "EVAL-026#4",
+      "case": "EVAL-026",
+      "claim": "corrective action: Retrain all calibration users on SOP-012 §5.5 and the consequences of overdue calibration",
+      "citation": "SOP-012 §5.5",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention retraining users."
+    },
+    {
+      "id": "EVAL-029#1",
+      "case": "EVAL-029",
+      "claim": "The audit trail is critical for data integrity (REG-FDA-WL §4), and its absence could compromise traceability of changes to results, which is a regulatory violation under EU GMP and ISO 13485.",
+      "citation": "REG-FDA-WL §4",
+      "verdict": "partial",
+      "reason": "Passage mentions audit trail importance but not EU GMP/ISO 13485"
+    },
+    {
+      "id": "EVAL-029#2",
+      "case": "EVAL-029",
+      "claim": "The audit trail is critical for data integrity (REG-FDA-WL §4), and its absence could compromise traceability of changes to results, which is a regulatory violation under EU GMP and ISO 13485.",
+      "citation": "REG-EUGMP-C8 §2.1",
+      "verdict": "unsupported",
+      "reason": "Passage unrelated to audit trail"
+    },
+    {
+      "id": "EVAL-029#3",
+      "case": "EVAL-029",
+      "claim": "The software update inadvertently loaded a factory configuration file that disabled the audit trail, violating SOP-005 §5.4 requirements.",
+      "citation": "SOP-005 §5.4",
+      "verdict": "supported",
+      "reason": "Passage states audit trail must be enabled and changes verified"
+    },
+    {
+      "id": "EVAL-029#4",
+      "case": "EVAL-029",
+      "claim": "corrective action: Re-enable audit trail on FT-01 and verify software configuration",
+      "citation": "SOP-005 §5.4",
+      "verdict": "supported",
+      "reason": "Passage requires audit trail enabled and QA review"
+    },
+    {
+      "id": "EVAL-029#5",
+      "case": "EVAL-029",
+      "claim": "preventive action: Implement checks during software updates to ensure audit trail remains enabled",
+      "citation": "SOP-005 §5.4",
+      "verdict": "supported",
+      "reason": "Passage mandates change control and verification of audit trail settings"
+    }
+  ]
+}

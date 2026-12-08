@@ -1,0 +1,64 @@
+{
+  "case": "EVAL-016",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Defect rate exceeded alert limit (1%) but contained before release",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-007 §5.4"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's parts failed to meet tolerance due to overdue gauge calibration",
+      "citations": [
+        "SOP-007 §5.4",
+        "SOP-002 §5.1"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Recalibrate supplier's gauges and perform full inspection on all in-stock lots",
+        "citations": [
+          "SOP-007 §5.4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update ERP system to reflect supplier status and enforce full inspection",
+        "citations": [
+          "SOP-004 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "DEV-2024-003 §6",
+      "DEV-2025-009 §6",
+      "DEV-2024-017 §6",
+      "DEV-2025-020 §6",
+      "DEV-2024-003 §1",
+      "SOP-007 §5.4",
+      "SOP-002 §5.1",
+      "SOP-007 §8",
+      "SOP-011 §5.4",
+      "SOP-004 §5.3"
+    ],
+    "steps": 4,
+    "prompt_tokens": 13863,
+    "completion_tokens": 2658,
+    "cached": false,
+    "error": null,
+    "latency_s": 90.6
+  }
+}

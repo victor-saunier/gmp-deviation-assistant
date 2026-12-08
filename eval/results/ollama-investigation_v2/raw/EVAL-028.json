@@ -1,0 +1,31 @@
+{
+  "case": "EVAL-028",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "specific observations (e.g., temperature, humidity, air quality readings)",
+      "exact location within the assembly room",
+      "product/batch details",
+      "detection method (e.g., sensor data, visual inspection)"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [],
+    "steps": 1,
+    "prompt_tokens": 1355,
+    "completion_tokens": 369,
+    "cached": false,
+    "error": null,
+    "latency_s": 11.1
+  }
+}

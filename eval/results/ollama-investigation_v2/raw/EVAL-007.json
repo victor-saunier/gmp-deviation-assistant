@@ -1,0 +1,71 @@
+{
+  "case": "EVAL-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Exceeded the alert limit for non-viable particles (2,040,000 ≥ 0.5 µm) but below the action limit (3,520,000) per m³ (SOP-002 §5.1 M3)",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Ventilation rebalancing caused a pressure drop, allowing particle influx into the assembly room",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-005"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Revisit ventilation procedures during facility maintenance to ensure pressure thresholds are maintained",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Install temporary particle monitoring during ventilation work to detect excursions in real-time",
+        "citations": [
+          "SOP-011 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-011 §6",
+      "SOP-011 §7",
+      "SOP-011 §4",
+      "SOP-011 §1",
+      "SOP-011 §5.3",
+      "DEV-2024-005 §1",
+      "DEV-2024-005 §2",
+      "DEV-2024-005 §3",
+      "DEV-2025-005 §3",
+      "DEV-2025-013 §1",
+      "REG-ISO13485 §3",
+      "REG-EUGMP-C1 §2.2",
+      "REG-EUGMP-C8 §2.2",
+      "REG-EUGMP-C8 §4.2",
+      "REG-ISO13485 §1",
+      "SOP-002 §5.1",
+      "SOP-003 §5.3"
+    ],
+    "steps": 6,
+    "prompt_tokens": 25826,
+    "completion_tokens": 2946,
+    "cached": false,
+    "error": null,
+    "latency_s": 107.5
+  }
+}

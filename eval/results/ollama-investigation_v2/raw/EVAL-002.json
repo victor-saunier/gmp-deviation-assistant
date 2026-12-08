@@ -1,0 +1,64 @@
+{
+  "case": "EVAL-002",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Major defect detected at incoming inspection and quarantined before use (SOP-002 §5.1, rule M4)",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's mould maintenance delays caused incomplete moulding",
+      "citations": [
+        "DEV-2024-001 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate supplier mould maintenance practices",
+        "citations": [
+          "DEV-2024-001 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional supplier audits for mould maintenance",
+        "citations": [
+          "DEV-2024-001 §5"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.1",
+      "SOP-002 §1",
+      "SOP-002 §5.2",
+      "SOP-002 §5.3",
+      "DEV-2024-001 §4",
+      "DEV-2024-001 §5",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §2",
+      "DEV-2024-001 §6"
+    ],
+    "steps": 5,
+    "prompt_tokens": 19845,
+    "completion_tokens": 3569,
+    "cached": false,
+    "error": null,
+    "latency_s": 127.3
+  }
+}

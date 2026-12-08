@@ -1,0 +1,64 @@
+{
+  "case": "EVAL-021",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Product remained within TOR (20-21°C < 25°C limit) and no degradation recorded",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Cold room staging area full due to lack of dedicated space for packed shippers",
+      "citations": [
+        "DEV-2025-021 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-021"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Extend cold room with dedicated staging area",
+        "citations": [
+          "DEV-2025-021 §5"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Shift leaders to check cold-room space pre-packing",
+        "citations": [
+          "DEV-2025-021 §5"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-001 §5.3",
+      "SOP-011 §5.6",
+      "SOP-001 §5.8",
+      "SOP-008 §5.7",
+      "DEV-2025-021 §4",
+      "DEV-2025-021 §5",
+      "DEV-2025-021 §3",
+      "DEV-2025-021 §2",
+      "DEV-2024-010 §3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 8489,
+    "completion_tokens": 1612,
+    "cached": false,
+    "error": null,
+    "latency_s": 54.8
+  }
+}

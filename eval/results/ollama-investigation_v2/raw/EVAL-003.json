@@ -1,0 +1,68 @@
+{
+  "case": "EVAL-003",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Incorrect packaging affects product integrity but does not pose immediate patient risk",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Operator failed to scan pallet and bypass second-person check, leading to incorrect carton loading",
+      "citations": [
+        "DEV-2025-025 §2"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement mandatory pallet scanning and second-person verification before loading carton magazines",
+        "citations": [
+          "REG-21CFR820 §4",
+          "REG-EUGMP-C1 §2.2"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Reconcile all carton lots and reinspect the affected batch before release",
+        "citations": [
+          "REG-EUGMP-C1 §2.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-010 §7",
+      "SOP-002 §6",
+      "SOP-002 §5.1",
+      "SOP-002 §2",
+      "DEV-2024-008 §3",
+      "DEV-2024-008 §1",
+      "DEV-2025-025 §1",
+      "DEV-2024-008 §2",
+      "DEV-2025-025 §2",
+      "REG-21CFR820 §4",
+      "REG-21CFR820 §7",
+      "REG-21CFR820 §2",
+      "REG-EUGMP-C1 §2.2",
+      "REG-ISO13485 §5.1"
+    ],
+    "steps": 5,
+    "prompt_tokens": 18620,
+    "completion_tokens": 2486,
+    "cached": false,
+    "error": null,
+    "latency_s": 86.6
+  }
+}

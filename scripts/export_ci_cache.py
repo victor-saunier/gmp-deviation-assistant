@@ -13,12 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tests.test_ci_replay import BASELINE, CI_CACHE, CI_CASES
 
-model = json.loads((BASELINE / f"{CI_CASES[0]}.json").read_text(encoding="utf-8"))["run"]["model"]
+run = json.loads((BASELINE / f"{CI_CASES[0]}.json").read_text(encoding="utf-8"))["run"]
 CI_CACHE.mkdir(exist_ok=True)
 copied = 0
 for path in (ROOT / ".llm_cache").glob("*.json"):
     request = json.loads(path.read_text(encoding="utf-8"))["request"]
-    if request["model"] != model:
+    if (request["model"], request["prompt_version"]) != (run["model"], run["prompt_version"]):
         continue
     messages = request["messages"]
     first_user = next((m.get("content") or "" for m in messages if m["role"] == "user"), "")

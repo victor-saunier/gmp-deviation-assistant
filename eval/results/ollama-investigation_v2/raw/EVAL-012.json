@@ -1,0 +1,65 @@
+{
+  "case": "EVAL-012",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M2 applies: a measuring instrument (FT-01) was out of tolerance as found, and its results were used for a GMP decision (batch acceptance), though no released product was affected.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The lower-grade reference load cell used during calibration introduced an inaccuracy, resulting in an accuracy ratio of 2.5:1 instead of the required 4:1.",
+      "citations": [
+        "SOP-012 §5.4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Verify reference load cell availability before calibration",
+        "citations": [
+          "SOP-012 §5.4"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Implement weekly reference-force checks for all force testers",
+        "citations": [
+          "DEV-2025-004 §5"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-012 §8",
+      "SOP-012 §5.4",
+      "SOP-012 §4",
+      "SOP-012 §5.2",
+      "SOP-012 §5.3",
+      "DEV-2025-004 §4",
+      "DEV-2024-011 §3",
+      "DEV-2024-011 §4",
+      "DEV-2025-004 §3",
+      "DEV-2025-004 §5",
+      "SOP-002 §5.1"
+    ],
+    "steps": 4,
+    "prompt_tokens": 15290,
+    "completion_tokens": 2719,
+    "cached": false,
+    "error": null,
+    "latency_s": 93.9
+  }
+}

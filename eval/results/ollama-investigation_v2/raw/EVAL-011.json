@@ -1,0 +1,79 @@
+{
+  "case": "EVAL-011",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Incorrect expiry dates on cartons (EXP 11/2029) exceed the product's 24-month shelf life (EXP 11/2027), creating a risk of using expired products. This matches SOP-002 §5.1 rule C1: a defect that can harm a patient or cause dose failure.",
+      "citations": [
+        "SOP-002 §5.1",
+        "REG-21CFR820 §4"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The carton expiry date printer on line P1 failed to update settings after batch HV25K-0316's release, leading to incorrect date printing on 5,600 cartons.",
+      "citations": [
+        "DEV-2024-008 §1",
+        "SOP-001 §5.8"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-008",
+      "DEV-2025-003"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Recall all affected cartons (HV25K-0316) and initiate a Class II recall per REG-EUGMP-C8 §5.1",
+        "citations": [
+          "REG-EUGMP-C8 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Inspect packaging line P1's expiry-date printer and recalibrate to prevent future errors",
+        "citations": [
+          "SOP-001 §5.8"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Enhance first-off verification to include random carton sampling beyond the current 100% check",
+        "citations": [
+          "SOP-001 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §8",
+      "SOP-002 §5.1",
+      "SOP-001 §6",
+      "SOP-001 §5.8",
+      "DEV-2024-008 §1",
+      "DEV-2025-003 §1",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §3",
+      "DEV-2024-013 §2",
+      "REG-EUGMP-C1 §1",
+      "REG-EUGMP-C8 §4.2",
+      "REG-EUGMP-C8 §5.1",
+      "REG-21CFR820 §4",
+      "REG-EUGMP-C8 §1"
+    ],
+    "steps": 4,
+    "prompt_tokens": 15312,
+    "completion_tokens": 2601,
+    "cached": false,
+    "error": null,
+    "latency_s": 90.5
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "case": "EVAL-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M1: Out-of-tolerance instrument used for GMP decision, with potential impact on released batches after correction",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "Wear in the measuring rack of DG-02 caused a systematic error growing with travel distance",
+      "citations": [
+        "SOP-003 §5.5"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace DG-02 and recalibrate all affected batches",
+        "citations": [
+          "SOP-012 §5.6"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement more frequent calibration checks and wear monitoring for measuring racks",
+        "citations": [
+          "SOP-012 §5.6"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-012 §4",
+      "SOP-012 §5.6",
+      "SOP-001 §5.3",
+      "SOP-003 §5.5",
+      "DEV-2025-009 §1",
+      "DEV-2025-016 §3",
+      "DEV-2025-009 §5",
+      "DEV-2025-009 §3",
+      "DEV-2025-016 §4"
+    ],
+    "steps": 5,
+    "prompt_tokens": 18967,
+    "completion_tokens": 2566,
+    "cached": false,
+    "error": null,
+    "latency_s": 91.8
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "case": "EVAL-015",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "product details",
+      "batch details",
+      "observed vs expected values for biological indicators"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [],
+    "steps": 2,
+    "prompt_tokens": 3348,
+    "completion_tokens": 565,
+    "cached": false,
+    "error": null,
+    "latency_s": 17.8
+  }
+}
