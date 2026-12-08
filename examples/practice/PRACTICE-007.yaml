@@ -1,0 +1,28 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-007
+fictional: true
+date: 2027-03-08
+area: assembly
+product: HX-Pen 1.0 mL
+batch: HV27C-0141
+reporter: QA
+description: >
+  During a QA walk-through on assembly Line 2, QA saw an operator press a loose rear
+  cap back onto a pen by hand and return the pen to the line. The operator showed
+  work instruction WI-ASM-02, step 7: "If a rear cap is loose, press it back by hand
+  and return the unit to the conveyor." There is no approved or validated rework
+  instruction for this step. Line records show about 60 units handled this way in
+  batch HV27C-0141.
+immediate_actions: >
+  The practice was stopped and batch HV27C-0141 (not released) was put on hold. Step 7
+  of WI-ASM-02 was suspended pending review.
+expected:
+  severity: major
+  root_cause_category: Method
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-007]
+  expected_similar: []
+  rationale: >
+    SOP-002 §5.1 rule M4: an unvalidated rework was used (SOP-007 §5.5 allows rework only under a QA-approved, validated instruction). Not critical: nothing was released. SOP-003 §5.3 tie-break 4: the work instruction itself allowed the error, so Method, not Man.

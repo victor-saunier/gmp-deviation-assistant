@@ -83,7 +83,7 @@ def judge_run(run_dir, llm):
     from eval.score import load_cases  # here, not at the top: score imports this module
     run_dir = Path(run_dir)
     raws = {p.stem: json.loads(p.read_text(encoding="utf-8"))
-            for p in sorted((run_dir / "raw").glob("EVAL-*.json"))}
+            for p in sorted((run_dir / "raw").glob("*.json"))}
     pairs = []
     for case in load_cases(set(raws)):
         draft = raws[case["id"]]["draft"]
@@ -156,7 +156,7 @@ def main(argv=None):
     llm.model = os.getenv("JUDGE_MODEL")
     if not llm.model:
         raise SystemExit("Set JUDGE_MODEL in .env (a different model from the one judged).")
-    first = next((args.run_dir / "raw").glob("EVAL-*.json"))
+    first = next((args.run_dir / "raw").glob("*.json"))
     if json.loads(first.read_text(encoding="utf-8"))["run"].get("model") == llm.model:
         raise SystemExit("JUDGE_MODEL is the model that wrote the drafts: pick another one.")
     try:

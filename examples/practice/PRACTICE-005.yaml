@@ -1,0 +1,28 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-005
+fictional: true
+date: 2027-03-01
+area: warehouse
+product: HX-Pen 1.0 mL
+batch: 'PFS lots PS-2702-031, PS-2702-033'
+reporter: Warehouse supervisor
+description: >
+  The compressor of cold room CR-2 failed during the night. The data logger shows
+  the room above 8 °C from 01:40 to 07:00, with a maximum of 9.6 °C (limit 2–8 °C).
+  14 pallets of pre-filled syringes (lots PS-2702-031 and PS-2702-033) were stored in
+  CR-2. The alarm went off at 01:50 and the on-call technician arrived at 02:30, but
+  the spare part for the compressor only came at 06:30.
+immediate_actions: >
+  CR-1 had no free space until the morning shift; the syringes were moved there at
+  07:20 and put on hold. The compressor was repaired; CR-2 was back at 5 °C at 11:00. QA asked for stability data
+  for the excursion.
+expected:
+  severity: major
+  root_cause_category: Environment
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-007]
+  expected_similar: []
+  rationale: >
+    SOP-002 §5.1 rule M6: a storage temperature limit was exceeded (9.6 °C, limit 2–8 °C, SOP-007 §5.3). SOP-003 §5.3 tie-break 2: a facility and utility system (cold room) counts as Environment, even when the cause is a breakdown. Borderline: check that you agree the cold room is a facility, not production equipment.

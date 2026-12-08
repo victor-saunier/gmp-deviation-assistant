@@ -1,0 +1,27 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-002
+fictional: true
+date: 2027-02-09
+area: assembly
+product: HX-Pen 2.25 mL
+batch: HV27B-0114
+reporter: Line 3 operator
+description: >
+  At the 10:00 hourly check on assembly Line 3 the vision system defect rate was
+  3.1 %, all for housing closure. The 09:00 check was 0.4 %. Maintenance found that the
+  air pressure regulator of the housing closing press had failed: pressure had dropped
+  from 5.8 bar to 4.1 bar. The regulator is within its maintenance interval.
+immediate_actions: >
+  The line was stopped at 10:05 and QA informed. Units assembled since the 09:00
+  check (about 1,100) were put on hold. The regulator was replaced and pressure
+  restored to 5.8 bar; the first 200 units after restart showed 0.3 % defects.
+expected:
+  severity: major
+  root_cause_category: Machine
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-007]
+  expected_similar: []
+  rationale: >
+    SOP-002 §5.1 rule M1: in-process defect rate above the 2 % action limit (SOP-007 §5.4), contained before release. M1 is higher than m5, and the highest rule that applies wins. SOP-003 §5.3: production equipment that broke (failed regulator) is Machine.

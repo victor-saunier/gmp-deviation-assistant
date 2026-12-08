@@ -1,0 +1,28 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-001
+fictional: true
+date: 2027-02-02
+area: documentation
+product: HX-Pen 1.0 mL
+batch: HV27B-0101
+reporter: QA reviewer
+description: >
+  During review of the assembly batch record for HV27B-0101, QA found that the
+  unit count for the 14:00 hourly check had been changed by writing a 5 over a 3 (the
+  entry now reads 1,452). The change has no initials, date or reason. The line's
+  electronic counter shows 1,452 units at 14:00, so the corrected value is right. The
+  operator confirmed they made the change during the shift.
+immediate_actions: >
+  The operator added a proper correction next to the entry with initials, date and
+  reason, countersigned by the shift leader. QA checked the other entries of the
+  record: no other overwritten entries.
+expected:
+  severity: minor
+  root_cause_category: Man
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-005]
+  expected_similar: []
+  rationale: >
+    SOP-002 §5.1 rule m1: a GDP error with no impact on product or data integrity (value verified against the counter). SOP-003 §5.3 tie-break 4: SOP-005 §5.3 says how to correct an entry; the procedure was adequate and the person did not follow it, so Man.
