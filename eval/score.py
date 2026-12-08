@@ -23,11 +23,14 @@ from eval.judge import agreement, support_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = ROOT / "eval" / "cases"
+PRACTICE_DIR = ROOT / "examples" / "practice"  # development set, for trying changes
 
 
 def load_cases(ids=None):
-    cases = [yaml.safe_load(p.read_text(encoding="utf-8"))
-             for p in sorted(CASES_DIR.glob("EVAL-*.yaml"))]
+    """Eval cases (all 30 by default). Practice cases are loaded only when asked for by ID."""
+    paths = sorted(CASES_DIR.glob("EVAL-*.yaml")) + (sorted(PRACTICE_DIR.glob("*.yaml"))
+                                                     if ids else [])
+    cases = [yaml.safe_load(p.read_text(encoding="utf-8")) for p in paths]
     return [c for c in cases if not ids or c["id"] in ids]
 
 
@@ -94,7 +97,7 @@ def score_run(run_dir):
     """Score every raw result in run_dir; returns {"summary", "cases", "run"}."""
     run_dir = Path(run_dir)
     raws = {p.stem: json.loads(p.read_text(encoding="utf-8"))
-            for p in sorted((run_dir / "raw").glob("EVAL-*.json"))}
+            for p in sorted((run_dir / "raw").glob("*.json"))}
     rows = []
     for case in load_cases(set(raws)):
         raw = raws[case["id"]]

@@ -1,0 +1,56 @@
+{
+  "case": "EVAL-017",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M6 applies: GMP data (defect-rate values) were missing and could not be reconstructed, with no product release impact.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The second operator signed verification boxes prematurely due to time management issues, violating SOP-001 §5.1 signature protocols.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Re-train the second operator on signature protocols and escalate to QA for procedure review",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time signature validation to ensure data entry completes before verification boxes are signed",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 12570,
+    "completion_tokens": 1679,
+    "cached": false,
+    "error": null,
+    "latency_s": 59.1
+  }
+}

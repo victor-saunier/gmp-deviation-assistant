@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-026",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Rule m3: Equipment used past calibration due date but within tolerance as found with no product impact",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst used RT-02 past its calibration due date because they did not check the legible status label before use",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Label RT-02 as DO NOT USE - CALIBRATION OVERDUE and restrict use until recalibrated",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a pre-use calibration status check protocol for all critical instruments",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 1,
+    "prompt_tokens": 3455,
+    "completion_tokens": 879,
+    "cached": false,
+    "error": null,
+    "latency_s": 30.5
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "case": "PRACTICE-008",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "batch number",
+      "how the water originated (leak, spill, etc.)"
+    ],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Defect caught by in-process control (floor cleaning)",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Water on floor due to facility drainage failure",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate water source and clean floor",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement floor drainage improvement",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 11696,
+    "completion_tokens": 1590,
+    "cached": false,
+    "error": null,
+    "latency_s": 55.1
+  }
+}

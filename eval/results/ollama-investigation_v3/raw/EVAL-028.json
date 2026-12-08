@@ -1,0 +1,66 @@
+{
+  "case": "EVAL-028",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "product and batch details",
+      "specific environmental parameters (e.g., temperature, humidity)",
+      "method of detection (e.g., sensor data, visual inspection)"
+    ],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Environmental excursion potential without data confirmation",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Environmental excursion in assembly room due to HVAC system failure",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Investigate environmental monitoring data for excursions",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Validate HVAC system functionality",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "DEV-2025-019 §4",
+      "DEV-2025-001 §6",
+      "DEV-2024-014 §3",
+      "DEV-2025-021 §6",
+      "DEV-2024-022 §6"
+    ],
+    "steps": 4,
+    "prompt_tokens": 16645,
+    "completion_tokens": 1753,
+    "cached": false,
+    "error": null,
+    "latency_s": 62.2
+  }
+}

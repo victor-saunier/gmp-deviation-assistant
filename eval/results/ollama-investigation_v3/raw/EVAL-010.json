@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-010",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Rule m7: An environmental excursion (temperature) where the product stayed within its validated limits (26.8-27.5°C) and TOR budget, with no product impact.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The HVAC system was insufficient to handle three assembly lines simultaneously, leading to temperature excursions within validated limits.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reconfigure HVAC system to handle three assembly lines simultaneously, including additional cooling capacity.",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Revise HVAC capacity planning to account for peak production loads and conduct quarterly load testing.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 13009,
+    "completion_tokens": 1892,
+    "cached": false,
+    "error": null,
+    "latency_s": 66.9
+  }
+}

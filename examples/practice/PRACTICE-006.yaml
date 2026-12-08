@@ -1,0 +1,27 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-006
+fictional: true
+date: 2027-03-03
+area: environmental_monitoring
+product: HX-Pen 2.25 mL
+batch: HV27C-0130
+reporter: EM technician
+description: >
+  At the weekly reconciliation of settle plates, the EM technician found that no
+  plate had been placed at non-critical location NC-07 in week 9. All other
+  locations of that round were sampled. The sampling plan lists NC-07 on its own line
+  with its frequency. The technician who did the round said they skipped the line by
+  mistake.
+immediate_actions: >
+  NC-07 was sampled the same day and the result was below the alert limit. The
+  technician re-read the plan with the EM lead.
+expected:
+  severity: minor
+  root_cause_category: Man
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-011]
+  expected_similar: []
+  rationale: >
+    SOP-002 §5.1 rule m6: a missed EM sample at a non-critical location, within a single sampling round. SOP-003 §5.3 tie-break 4: the plan was clear (SOP-011 §5.2) and the person skipped it, so Man.

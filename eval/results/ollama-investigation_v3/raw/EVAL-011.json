@@ -1,0 +1,65 @@
+{
+  "case": "EVAL-011",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Rule C2: Mix-up of labelling (expiry date) in released product.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The carton coder's printing mechanism malfunctioned, leading to incorrect expiry date application.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Stop packaging line P1, recalibrate carton coder, and validate expiry date printing process.",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional in-process checks for expiry date verification on cartons.",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review and update SOP for carton coder maintenance schedules.",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 14870,
+    "completion_tokens": 2562,
+    "cached": false,
+    "error": null,
+    "latency_s": 91.7
+  }
+}

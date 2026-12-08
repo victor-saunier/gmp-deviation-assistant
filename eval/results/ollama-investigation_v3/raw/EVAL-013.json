@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-013",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The defect rate exceeded the 2% action limit (M1) and was caught by the vision system in-process control with no product impact.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The press tool insert's hard coating wore through, reducing contact force and causing incomplete rear-cap sealing.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the worn press insert and recalibrate the rear-cap station force settings.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional preventive maintenance checks for press tool inserts every 8 hours instead of 12.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 2,
+    "prompt_tokens": 7775,
+    "completion_tokens": 1286,
+    "cached": false,
+    "error": null,
+    "latency_s": 44.9
+  }
+}

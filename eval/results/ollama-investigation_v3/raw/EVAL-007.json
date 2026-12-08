@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m2: EM alert limit exceeded (2,040,000 particles/m³ > 1,760,000) but action limit not reached (3,520,000).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Ventilation rebalancing caused temporary pressure drop, leading to particle count exceeding alert limits.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Verify HVAC system calibration and maintenance logs for AR-P02",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time pressure monitoring during ventilation adjustments",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 12839,
+    "completion_tokens": 1589,
+    "cached": false,
+    "error": null,
+    "latency_s": 56.2
+  }
+}

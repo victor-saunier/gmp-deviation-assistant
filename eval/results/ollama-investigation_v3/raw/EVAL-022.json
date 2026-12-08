@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-022",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M7: Line clearance failure - material of previous batch found after next batch started and contained",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The checklist omitted the new buffer, creating a procedural gap that allowed material mix-up",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Update P2 line clearance checklist to include the rotary accumulation buffer and add presence sensor verification",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement QA double-check protocol for all new equipment additions to line checklists",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 13485,
+    "completion_tokens": 1961,
+    "cached": false,
+    "error": null,
+    "latency_s": 69.6
+  }
+}

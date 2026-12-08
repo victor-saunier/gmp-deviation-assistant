@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-001",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "M5: Non-conforming material (new trigger-sleeve lot) found after use, contained before release",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The new low-friction coating on trigger-sleeve lot TS-2510-022 reduced activation force below specification",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Block trigger-sleeve lot TS-2510-022 and initiate supplier audit for low-friction coating",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update trigger-sleeve acceptance criteria to include activation-force testing",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 13395,
+    "completion_tokens": 2234,
+    "cached": false,
+    "error": null,
+    "latency_s": 81.2
+  }
+}

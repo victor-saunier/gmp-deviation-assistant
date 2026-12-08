@@ -1,0 +1,58 @@
+{
+  "case": "EVAL-009",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "Clarify why the batch failed the activation-force test if all individual units were within specification.",
+      "Confirm whether the test failure relates to a batch-level criterion (e.g., average force, distribution) or an unexplained discrepancy."
+    ],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The contradiction between individual unit compliance and batch failure suggests a potential measurement or data interpretation issue, fitting M6 (GMP data integrity) or E2 (uncertainty).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "Conflicting test results may indicate a measurement system error or data analysis discrepancy.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Re-evaluate test criteria and data analysis for batch HV25L-0324",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional validation checks for activation-force testing procedures",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 12233,
+    "completion_tokens": 1893,
+    "cached": false,
+    "error": null,
+    "latency_s": 66.0
+  }
+}

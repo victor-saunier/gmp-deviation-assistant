@@ -70,9 +70,9 @@ stopped. `--cases EVAL-001 EVAL-004` runs a subset. Scoring rules are in `eval/R
 
 Citation support is checked by a second model, the judge (`JUDGE_MODEL` in `.env`):
 ```powershell
-.\.venv\Scripts\python -m eval.judge eval\results\ollama-investigation_v2
-.\.venv\Scripts\python -m eval.judge eval\results\ollama-investigation_v2 --sample 20
-.\.venv\Scripts\python -m eval.judge eval\results\ollama-investigation_v2 --agreement
+.\.venv\Scripts\python -m eval.judge eval\results\ollama-investigation_v3
+.\.venv\Scripts\python -m eval.judge eval\results\ollama-investigation_v3 --sample 20
+.\.venv\Scripts\python -m eval.judge eval\results\ollama-investigation_v3 --agreement
 ```
 The second command writes a blind spot-check sheet (`spot_check.csv`) to fill in by hand;
 the third compares it with the judge. `python -m eval.score <run folder>` rebuilds the tables.
@@ -81,22 +81,29 @@ the third compares it with the judge. `python -m eval.score <run folder>` rebuil
 Ollama `qwen3:8b` (thinking on, 12k context) on a laptop RTX 4060, all 30 held-out cases.
 Citation support judged by `openai/gpt-oss-20b`. With 30 cases, one case is about 3 points.
 
-| Metric | Prompt v1 | Prompt v2 |
-|---|---|---|
-| Abstention correct (6 cases) | 6/6 | 6/6 |
-| Root-cause (6M) accuracy (24 cases) | 10/24 | 13/24 |
-| Severity accuracy (24 cases) | 7/24 | 8/24 |
-| Failed runs (no valid draft) | 8/30 | 4/30 |
-| False abstentions | 1/24 | 2/24 |
-| Required-document recall | 0.32 | 0.39 |
-| Citation support rate | 9/87 (10 %) | 17/83 (20 %) |
-| Median time per case | 94 s | 94 s |
+| Metric | Prompt v1 | Prompt v2 | Prompt v3 |
+|---|---|---|---|
+| Abstention correct (6 cases) | 6/6 | 6/6 | 5/6 |
+| Root-cause (6M) accuracy (24 cases) | 10/24 | 13/24 | 19/24 |
+| Severity accuracy (24 cases) | 7/24 | 8/24 | 15/24 |
+| Failed runs (no valid draft) | 8/30 | 4/30 | 0/30 |
+| False abstentions | 1/24 | 2/24 | 1/24 |
+| Required-document recall | 0.32 | 0.39 | 0.56 |
+| Citation support rate | 9/87 (10 %) | 17/83 (20 %) | 24/107 (22 %) |
+| Median time per case | 94 s | 94 s | 67 s |
 
 v2 tells the model its step budget and to read a section before citing an ID it only saw
-inside another passage (chosen on the 3 demo deviations, not on eval cases). Reading the
-results: the small local model never guessed on an incomplete report, but it rates severity
-too high and many of its citations do not support the claim they are attached to. That is
-why the tool only drafts and a qualified person decides. The cloud comparison
+inside another passage. v3 gives the core severity and 6M rules up front, sends a draft back
+if its severity has no rule ID, and adds two worked examples. Each prompt was chosen on the
+3 demo deviations and 8 practice cases (`examples/practice/`), never on eval cases; every
+version was run once on the eval set and all versions are reported. On the practice cases v3
+went from 5/7 to 6/7 on severity and 4/7 to 6/7 on root cause.
+
+Reading the results: v3 fixed most root-cause errors and every failed run. Most remaining
+severity errors rate the deviation one level too low (7 of 9: major as minor, or critical
+as major), and many citations still do not
+support the claim they are attached to. That is why the tool only drafts and a qualified
+person decides. The cloud comparison
 (Groq `openai/gpt-oss-120b`) is running within the free quota and will be added here.
 
 ## License

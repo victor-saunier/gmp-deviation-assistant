@@ -1,0 +1,64 @@
+{
+  "case": "PRACTICE-002",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The defect rate exceeded the action limit of 2 % (SOP-007 §5.4), triggering rule M1 in SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-007 §5.4"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The air pressure regulator failed, reducing the closing press force and causing housing closure defects.",
+      "citations": [
+        "SOP-007 §5.4"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the failed air pressure regulator and recalibrate the housing closing press.",
+        "citations": [
+          "SOP-007 §5.4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional daily visual inspections of the air pressure regulator and adjust the maintenance schedule to include quarterly functional testing.",
+        "citations": [
+          "SOP-007 §5.4",
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [
+      "SOP-001 §5.3",
+      "SOP-002 §5.1",
+      "SOP-002 §5.3",
+      "SOP-007 §5.4",
+      "SOP-002 §6",
+      "DEV-2025-005 §3",
+      "DEV-2024-003 §6",
+      "DEV-2024-005 §3",
+      "DEV-2024-017 §6",
+      "DEV-2024-017 §1"
+    ],
+    "steps": 5,
+    "prompt_tokens": 19016,
+    "completion_tokens": 2962,
+    "cached": false,
+    "error": null,
+    "latency_s": 100.7
+  }
+}

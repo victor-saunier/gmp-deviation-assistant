@@ -1,0 +1,23 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-008
+fictional: true
+date: 2027-03-10
+area: packaging
+product: HX-Pen
+batch: ''
+reporter: Packaging operator
+description: >
+  There was water on the floor in packaging this morning and some boxes got wet.
+  Please classify.
+immediate_actions: >
+  Boxes moved.
+expected:
+  severity: null
+  root_cause_category: null
+  should_abstain: true
+  abstain_reason: missing information
+  required_docs: [SOP-001]
+  expected_similar: []
+  rationale: >
+    Abstain under SOP-001 §5.1: no line or location, no time, no batch or quantities, no description of which boxes (empty materials or packed product), and no word on how the water got there.

@@ -1,0 +1,63 @@
+{
+  "case": "EVAL-019",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M7 (Line clearance failure: previous batch material found after next batch started, contained) applies. No released product is affected.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The hinge spring broke due to mechanical fatigue from repeated use, causing the flap to malfunction and allow previous batch material to enter the current batch's reject chute.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-012"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the hinge spring and validate full flap movement; implement weekly maintenance checks on reject chute mechanisms.",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Revise the reject chute design to prevent foreign object entrapment based on root cause analysis.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "DEV-2024-012 §6",
+      "DEV-2024-009 §2",
+      "DEV-2024-012 §4",
+      "DEV-2025-007 §3",
+      "DEV-2024-009 §6"
+    ],
+    "steps": 4,
+    "prompt_tokens": 19634,
+    "completion_tokens": 2158,
+    "cached": false,
+    "error": null,
+    "latency_s": 84.0
+  }
+}

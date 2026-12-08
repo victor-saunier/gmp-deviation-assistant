@@ -1,0 +1,29 @@
+{
+  "case": "PRACTICE-007",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "Exact location on assembly Line 2 where the deviation occurred",
+      "Relevant regulatory requirements (e.g., EU GMP, ISO 13485) violated by this practice"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v2",
+    "retrieved": [],
+    "steps": 2,
+    "prompt_tokens": 3383,
+    "completion_tokens": 688,
+    "cached": false,
+    "error": null,
+    "latency_s": 21.5
+  }
+}

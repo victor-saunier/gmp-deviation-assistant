@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-024",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m5: A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The air jet nozzle became blocked by plastic dust, causing misoriented parts to pile up and jam the feeder.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement daily air-jet nozzle cleaning and dust filtration in the feeder system",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Inspect and replace air-jet nozzles monthly",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 12585,
+    "completion_tokens": 1623,
+    "cached": false,
+    "error": null,
+    "latency_s": 56.8
+  }
+}

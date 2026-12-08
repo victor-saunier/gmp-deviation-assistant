@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-027",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation falls under SOP-002 §5.1 m6: missed or invalid EM samples at non-critical locations within a single sampling round.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The sampling plan lacked explicit timing instructions for non-critical locations, leading to inconsistent sampling practices.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Update EM sampling procedure to explicitly state sampling must occur before cleaning for non-critical locations",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Retrain EM technicians on sampling timing requirements",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 2,
+    "prompt_tokens": 7560,
+    "completion_tokens": 1433,
+    "cached": false,
+    "error": null,
+    "latency_s": 50.1
+  }
+}

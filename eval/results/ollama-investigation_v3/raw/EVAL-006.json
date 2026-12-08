@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "C1: A defect (needle extension exceeding specification) may have reached released product (batches HV25J-0302, HV25J-0306, HV25K-0309)",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The gauge was used past its calibration due date, leading to undetected wear and measurement errors",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Revalidate all batches tested with DG-02 using a calibrated gauge",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time calibration status checks for all critical measuring instruments",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 2,
+    "prompt_tokens": 10693,
+    "completion_tokens": 3966,
+    "cached": false,
+    "error": null,
+    "latency_s": 145.3
+  }
+}

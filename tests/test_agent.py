@@ -1,13 +1,14 @@
 """Agent loop tests with a scripted fake LLM: no network, no embedding model."""
 import json
 
-from backend.agent import MAX_STEPS, investigate
+from backend.agent import CORE_SECTIONS, MAX_STEPS, investigate
 
 DEVIATION = {"id": "DEV-TEST-001", "date": "2026-01-15", "area": "assembly",
              "description": "Activation force 6.9 N, spec 8-20 N.",
              "expected": {"severity": "major", "root_cause_category": "Material"}}
 DRAFT = {"insufficient_evidence": False, "severity": "major",
-         "severity_justification": {"text": "Out of spec", "citations": ["SOP-002 §5.1"]},
+         "severity_justification": {"text": "Out of spec, rule M1",
+                                    "citations": ["SOP-002 §5.1"]},
          "root_cause_category": "Material",
          "root_cause_hypothesis": {"text": "New lot", "citations": ["SOP-002 §5.1"]},
          "proposed_capa": [{"type": "corrective", "action": "Block lot",
@@ -41,15 +42,17 @@ def test_search_then_grounded_draft():
     llm = ScriptedLLM(READ, call("submit_draft", DRAFT, 1))
     draft, meta = investigate(DEVIATION, llm)
     assert draft.severity == "major"
-    assert meta["retrieved"] == ["SOP-002 §5.1"]
+    assert meta["retrieved"] == list(CORE_SECTIONS)  # v3: given up front
     assert (meta["steps"], meta["prompt_tokens"], meta["error"]) == (2, 20, None)
-    assert meta["prompt_version"] == "investigation_v2"
+    assert meta["prompt_version"] == "investigation_v3"
 
 
 def test_eval_labels_never_reach_the_llm():
     llm = ScriptedLLM(READ, call("submit_draft", DRAFT, 1))
     investigate(DEVIATION, llm)
-    report = json.loads(llm.sent[0][0])[1]["content"]  # the user message after the system prompt
+    user = json.loads(llm.sent[0][0])[1]["content"]  # the user message after the system prompt
+    report, core = user.split("Core rules (already retrieved):")
+    assert "SOP-002 §5.1" in core
     assert "6.9 N" in report
     assert "expected" not in report and "Material" not in report
 
@@ -95,5 +98,16 @@ def test_draft_written_as_plain_json_is_accepted_after_the_same_checks():
     text = {"role": "assistant", "content": "```json\n" + json.dumps(DRAFT) + "\n```"}
     draft, meta = investigate(DEVIATION, ScriptedLLM(READ, text))
     assert draft.severity == "major" and meta["steps"] == 2
-    draft, meta = investigate(DEVIATION, ScriptedLLM(text))  # nothing retrieved yet
+    unseen = {"role": "assistant",  # cites a deviation that no tool returned
+              "content": json.dumps({**DRAFT, "similar_past_deviations": ["DEV-2025-007"]})}
+    draft, meta = investigate(DEVIATION, ScriptedLLM(unseen))
     assert draft is None
+
+
+def test_severity_without_a_rule_id_is_sent_back():
+    vague = {**DRAFT, "severity_justification": {"text": "Out of spec",
+                                                 "citations": ["SOP-002 §5.1"]}}
+    llm = ScriptedLLM(call("submit_draft", vague), call("submit_draft", DRAFT, 1))
+    draft, meta = investigate(DEVIATION, llm)
+    assert draft is not None and meta["steps"] == 2
+    assert "must name the SOP-002 rule" in llm.sent[1][0]

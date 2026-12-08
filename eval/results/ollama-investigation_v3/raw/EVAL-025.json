@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-025",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "C1: Defect (non-activation) reached released product, risking dose failure",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "Mold cavity 7's tooling wore unevenly, causing inconsistent latch height in housing parts",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Block all units from lot HS-2510-031 and initiate rework of affected batches",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Inspect mold cavity 7 for tool wear and implement daily dimensional checks",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 4,
+    "prompt_tokens": 19168,
+    "completion_tokens": 2403,
+    "cached": false,
+    "error": null,
+    "latency_s": 85.9
+  }
+}

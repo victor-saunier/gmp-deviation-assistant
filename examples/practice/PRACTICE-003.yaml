@@ -1,0 +1,26 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-003
+fictional: true
+date: 2027-02-15
+area: incoming_inspection
+product: HX-Pen 1.0 mL
+batch: Leaflet lot PL-2702-008
+reporter: Incoming inspector
+description: >
+  Incoming inspection of patient leaflet lot PL-2702-008 (2,800 leaflets) found 6 of
+  the 125 sampled leaflets folded with the text upside down on the outer panel. The
+  acceptance number for this attribute is 2. The supplier's folding machine settings
+  are listed on the certificate; the previous lot used different settings.
+immediate_actions: >
+  The lot was rejected and kept in quarantine. It was never released to packaging.
+  The supplier was asked for a corrective action.
+expected:
+  severity: minor
+  root_cause_category: Material
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-006]
+  expected_similar: []
+  rationale: >
+    SOP-002 §5.1 rule m4: non-conforming material detected at incoming inspection and quarantined before use. SOP-003 §5.3 tie-break 3: a defect made by the supplier, so Material.

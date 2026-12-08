@@ -1,0 +1,62 @@
+{
+  "case": "EVAL-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M2 applies: a measuring instrument (HG-03) was found out of tolerance (25.05 mm vs 25.00 mm reference) and its results could have impacted GMP decisions, but no released product was affected.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The height gauge HG-03 exhibited consistent out-of-tolerance readings despite being within its calibration due date, indicating inherent measurement instrument inaccuracy.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Send HG-03 to metrology lab for recalibration and defect analysis",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement daily visual inspection of height gauges for wear/dirt",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Add secondary verification step for critical measurements",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 13434,
+    "completion_tokens": 2273,
+    "cached": false,
+    "error": null,
+    "latency_s": 80.4
+  }
+}
