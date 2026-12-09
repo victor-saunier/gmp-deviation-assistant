@@ -56,48 +56,47 @@ export default function Audit() {
 
       <ErrorBox>{error}</ErrorBox>
       {verify && (verify.ok ? (
-        <div className="rounded border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
           ✓ <strong>Chain intact.</strong> All {verify.checked} entries were recomputed and every link matches:
           nothing was changed or removed since it was written.
         </div>
       ) : (
-        <div className="rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
+        <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
           ✗ <strong>Chain broken at entry #{verify.broken_seq}</strong>: {verify.problem}.
           The {verify.checked} entries before it are intact.
         </div>
       ))}
 
-      <Card>
-        {!entries ? <p className="text-sm text-slate-500">Loading…</p> : (
-          <table className="w-full text-sm">
+      <Card flush>
+        {!entries ? <p className="p-5 text-sm text-slate-500">Loading…</p> : (
+          <div className="overflow-x-auto">
+          <table className="data-table">
             <thead>
-              <tr className="text-left text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200">
-                <th className="py-2 pr-3">#</th><th className="py-2 pr-3">Time</th><th className="py-2 pr-3">Event</th>
-                <th className="py-2 pr-3">Deviation</th><th className="py-2 pr-3">Who</th><th className="py-2 pr-3">Details</th>
-                <th className="py-2">Hash</th>
+              <tr>
+                <th>#</th><th>Time</th><th>Event</th><th>Deviation</th><th>Who</th><th>Details</th><th>Hash</th>
               </tr>
             </thead>
             <tbody>
               {entries.map((e) => (
                 <Fragment key={e.seq}>
                   <tr onClick={() => setOpen(open === e.seq ? null : e.seq)}
-                    className={`border-b border-slate-100 align-top cursor-pointer hover:bg-slate-50 ${broken === e.seq ? 'bg-red-50' : ''}`}>
-                    <td className="py-2 pr-3 font-mono text-xs text-slate-500">{e.seq}</td>
-                    <td className="py-2 pr-3 whitespace-nowrap text-slate-600">{localTime(e.ts)}</td>
-                    <td className="py-2 pr-3 whitespace-nowrap">
+                    className={`cursor-pointer transition-colors hover:bg-slate-50 ${broken === e.seq ? 'bg-red-50' : ''}`}>
+                    <td className="font-mono text-xs text-slate-400">{e.seq}</td>
+                    <td className="whitespace-nowrap text-slate-600 tabular-nums">{localTime(e.ts)}</td>
+                    <td className="whitespace-nowrap font-medium">
                       {broken === e.seq ? <Badge color="red">{EVENT_LABELS[e.event] ?? e.event}</Badge> : (EVENT_LABELS[e.event] ?? e.event)}
                     </td>
-                    <td className="py-2 pr-3 whitespace-nowrap">
+                    <td className="whitespace-nowrap">
                       {e.deviation_id && <Link to={`/deviations/${e.deviation_id}`} onClick={(ev) => ev.stopPropagation()}
                         className="text-blue-700 hover:underline font-mono text-xs">{e.deviation_id}</Link>}
                     </td>
-                    <td className="py-2 pr-3 whitespace-nowrap">{e.actor}</td>
-                    <td className="py-2 pr-3 text-slate-600">{summary(e)}</td>
-                    <td className="py-2 font-mono text-xs text-slate-400" title={e.hash}>{e.hash.slice(0, 10)}…</td>
+                    <td className="whitespace-nowrap">{e.actor}</td>
+                    <td className="text-slate-600">{summary(e)}</td>
+                    <td className="font-mono text-xs text-slate-400" title={e.hash}>{e.hash.slice(0, 10)}…</td>
                   </tr>
                   {open === e.seq && (
-                    <tr className="bg-slate-50 border-b border-slate-200">
-                      <td colSpan={7} className="p-3">
+                    <tr className="bg-slate-50">
+                      <td colSpan={7}>
                         <div className="font-mono text-[11px] text-slate-500 mb-2">
                           previous: {e.prev_hash}<br />this entry: {e.hash}
                         </div>
@@ -107,9 +106,10 @@ export default function Audit() {
                   )}
                 </Fragment>
               ))}
-              {!entries.length && <tr><td colSpan={7} className="py-4 text-slate-500">No entries yet.</td></tr>}
+              {!entries.length && <tr><td colSpan={7} className="text-slate-500">No entries yet.</td></tr>}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
     </div>

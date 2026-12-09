@@ -40,6 +40,7 @@ export default function Review() {
   return (
     <div className="space-y-5">
       <PageTitle
+        crumb={<><Link to="/deviations" className="hover:text-slate-700 hover:underline">Deviations</Link> / {d.id}</>}
         title={d.id}
         sub={<>{d.area.replace(/_/g, ' ')} · {d.product || 'no product'} · batch {d.batch || '–'} · event {d.date} · reported by {d.reporter}</>}
         right={<StatusBadge status={d.status} />}
@@ -94,7 +95,7 @@ function DraftControls({ data, onChange }: { data: DeviationDetail; onChange: ()
   }
   if (d.status === 'drafting') {
     return (
-      <div className="flex items-center gap-3 rounded border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+      <div className="flex items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
         <Spinner /> The AI is searching the SOPs, past deviations and regulations and writing a draft.
         This takes about a minute with the local model; the page updates by itself.
       </div>
@@ -102,7 +103,7 @@ function DraftControls({ data, onChange }: { data: DeviationDetail; onChange: ()
   }
   if (!['new', 'draft_failed', 'rejected'].includes(d.status)) return null
   return (
-    <div className="flex items-center justify-between rounded border border-slate-200 bg-white px-4 py-3">
+    <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-5 py-3 shadow-sm">
       <div className="text-sm">
         {d.status === 'new' && 'No AI draft yet.'}
         {d.status === 'draft_failed' && <span className="text-red-700">The AI draft failed: {draft?.error}</span>}
@@ -144,7 +145,7 @@ export function DraftView({ draft, selected, onCite }:
   if (draft.insufficient_evidence) {
     return (
       <div>
-        <div className="rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 mb-3">
+        <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 mb-3">
           The AI <strong>abstained</strong>: the report lacks facts needed to classify it, so it did not guess.
         </div>
         <Row label="Missing information">
@@ -222,7 +223,7 @@ function PassagePanel({ passages, selected, onSelect, highlight }:
           const p = passages[cid]
           return (
             <div key={cid} ref={(el) => { refs.current[cid] = el }} onClick={() => onSelect(cid)}
-              className={`rounded border p-3 cursor-pointer transition-colors ${selected === cid
+              className={`rounded-md border p-3 cursor-pointer transition-colors ${selected === cid
                 ? 'border-blue-400 bg-blue-50 ring-2 ring-blue-200' : 'border-slate-200 hover:border-slate-300'}`}>
               <div className="flex items-baseline justify-between gap-2 mb-1">
                 <span className="font-mono text-xs font-semibold text-blue-800">{cid}</span>
@@ -245,7 +246,7 @@ function CorrectDecision({ id, ai, decision, retrieved, onDone }: {
   const [open, setOpen] = useState(false)
   if (!open) {
     return (
-      <div className="flex items-center justify-between rounded border border-slate-200 bg-white px-4 py-3 text-sm">
+      <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm shadow-sm">
         <span className="text-slate-600">
           A recorded decision is never changed. If it contains a mistake, record a correction: a new decision with a reason
           that supersedes it. Both stay in the record and the audit trail.
@@ -296,13 +297,13 @@ function DecisionForm({ id, ai, retrieved, onDone, correction, onCancel }: {
 
   return (
     <form onSubmit={submit}>
-      <Card title={correction ? `Correct decision #${correction.id}` : 'Reviewer decision'}
+      <Card title={<span className="flex items-center gap-2">{correction ? `Correct decision #${correction.id}` : 'Reviewer decision'}<Badge color="green">Human</Badge></span>}
         right={<span className="text-xs text-slate-500">{correction
           ? 'Starts from the recorded decision; the reason for the correction is required'
           : 'A qualified person decides; the AI draft stays on record unchanged'}</span>}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
           {choices.map(([value, label, help]) => (
-            <label key={value} className={`rounded border p-3 cursor-pointer ${action === value ? 'border-blue-400 bg-blue-50' : 'border-slate-200'}`}>
+            <label key={value} className={`rounded-lg border p-3 cursor-pointer transition-colors ${action === value ? 'border-blue-400 bg-blue-50 ring-1 ring-blue-200' : 'border-slate-200 hover:border-slate-300'}`}>
               <div className="flex items-center gap-2 text-sm font-medium">
                 <input type="radio" name="action" checked={action === value} onChange={() => setAction(value)} />
                 {label}
@@ -344,7 +345,7 @@ function EditDraft({ value, onChange, retrieved }:
   const set = (patch: Partial<InvestigationDraft>) => onChange({ ...value, ...patch })
   const cite = { index, retrieved }
   return (
-    <div className="mb-4 rounded border border-slate-200 bg-slate-50 p-4 space-y-4">
+    <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <Field label="Severity">
           <select className={inputCls} value={value.severity ?? ''}
@@ -431,22 +432,24 @@ function Comparison({ ai, decision }: { ai: InvestigationDraft; decision: NonNul
       {decision.reason && (
         <p className="text-sm mb-3"><span className="font-medium">Reason: </span>{decision.reason}</p>
       )}
-      <table className="w-full text-sm">
+      <div className="overflow-hidden rounded-md border border-slate-200">
+      <table className="data-table">
         <thead>
-          <tr className="text-left text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200">
-            <th className="py-2 pr-4 w-48">Field</th><th className="py-2 pr-4">AI proposed</th><th className="py-2">Human decided</th>
+          <tr>
+            <th className="w-48">Field</th><th>AI proposed</th><th>Human decided</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((f) => (
-            <tr key={f} className={`border-b border-slate-100 align-top ${changed.has(f) ? 'bg-amber-50' : ''}`}>
-              <td className="py-2 pr-4 font-medium text-slate-600">{FIELD_LABELS[f]}{changed.has(f) && <span className="ml-1 text-amber-700">(changed)</span>}</td>
-              <td className="py-2 pr-4">{show(f, ai)}</td>
-              <td className="py-2">{decision.action === 'reject' ? <span className="text-red-700">Rejected</span> : show(f, decision.final)}</td>
+            <tr key={f} className={changed.has(f) ? 'bg-amber-50' : ''}>
+              <td className="font-medium text-slate-600">{FIELD_LABELS[f]}{changed.has(f) && <span className="ml-1 text-amber-700">(changed)</span>}</td>
+              <td>{show(f, ai)}</td>
+              <td>{decision.action === 'reject' ? <span className="text-red-700">Rejected</span> : show(f, decision.final)}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
       {!!decision.history?.length && (
         <div className="mt-4 border-t border-slate-200 pt-3">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Superseded decisions (kept on record)</h3>

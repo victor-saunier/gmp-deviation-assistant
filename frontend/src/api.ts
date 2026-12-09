@@ -160,7 +160,7 @@ export const api = {
 
 /** ISO time from the API (UTC) shown in the browser's local time. */
 export function localTime(iso: string) {
-  return new Date(iso).toLocaleString(undefined, {
+  return new Date(iso).toLocaleString('en-GB', { // fixed English format, whatever the browser language
     year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit',
   })
 }
