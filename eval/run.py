@@ -16,7 +16,7 @@ from types import SimpleNamespace
 
 import openai
 
-from backend.agent import PROMPT_VERSION, investigate
+from backend.agent import investigate, prompt_version
 from backend.llm import CACHE_DIR, LLM, PROVIDERS, QuotaError
 from eval.score import ROOT, load_cases, markdown, write_report
 
@@ -70,7 +70,7 @@ def main(argv=None):
 
     llm = LLM(args.provider, cache_dir=args.cache_dir,
               client=NoNetwork() if args.offline else None)
-    out = args.out or ROOT / "eval" / "results" / f"{llm.provider}-{PROMPT_VERSION}"
+    out = args.out or ROOT / "eval" / "results" / f"{llm.provider}-{prompt_version()}"
     cases = load_cases(set(args.cases or []))
     if not run(cases, llm, out):
         print(f"Quota used up. Run the same command later to continue ({out}).")

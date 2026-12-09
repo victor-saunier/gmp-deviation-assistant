@@ -5,30 +5,68 @@ must be a passage a tool returned in this run. Otherwise the error goes back to 
 """
 
 import json
+import os
 import re
 import time
 
 import yaml
 from pydantic import ValidationError
 
+from backend import case_file
 from backend.llm import LLM, ROOT
 from backend.schema import SUBMIT_DRAFT, InvestigationDraft
 from backend.tools import SPECS, get_document_section, run_tool
 
-PROMPT_VERSION = "investigation_v3"
+PROMPT_VERSION = "investigation_v3"  # default; PROMPT_VERSION in .env picks another
+VERSIONS = ("investigation_v3", "investigation_v4")
+# v4: code also reads the area's process SOP and the closest past deviations up front
+CASE_FILE_FROM = "investigation_v4"
 # v3: every case needs these, so they are given up front instead of costing search steps
 CORE_SECTIONS = ("SOP-002 §5.1", "SOP-002 §5.2", "SOP-003 §5.3")
 RULE_ID = re.compile(r"\b(C[1-4]|M[1-7]|m[1-7]|E[12])\b")  # SOP-002 §5.1 and §5.2 rule IDs
+LEVELS = ("minor", "major", "critical")
+RULE_LEVEL = {"m": "minor", "M": "major", "C": "critical"}
 MAX_STEPS = 8  # LLM calls per deviation; protects the free quota from an endless loop
 INTAKE_FIELDS = ("id", "date", "area", "product", "batch", "reporter", "description",
                  "immediate_actions")  # SPEC §4.1; anything else (e.g. eval labels) is dropped
 
 
-def prompt():
-    return (ROOT / "prompts" / f"{PROMPT_VERSION}.md").read_text(encoding="utf-8")
+def prompt_version():
+    """The prompt and agent version to run. Read when a run starts, after LLM() loaded .env."""
+    version = os.getenv("PROMPT_VERSION") or PROMPT_VERSION
+    if version not in VERSIONS:
+        raise ValueError(f"PROMPT_VERSION must be one of {', '.join(VERSIONS)}, not {version!r}")
+    return version
 
 
-def check_draft(arguments, seen):
+def has_case_file(version):
+    return VERSIONS.index(version) >= VERSIONS.index(CASE_FILE_FROM)
+
+
+def prompt(version=PROMPT_VERSION):
+    return (ROOT / "prompts" / f"{version}.md").read_text(encoding="utf-8")
+
+
+def severity_mismatch(draft):
+    """v4: the severity must be the level of a rule the justification names (EVAL-001 named
+    rule M5, a major rule, and said minor). E1 allows one level up; E2 skips the check.
+    Returns an error message for the model, or None."""
+    if draft.insufficient_evidence or not draft.severity_justification:
+        return None
+    rules = set(RULE_ID.findall(draft.severity_justification.text))
+    if "E2" in rules:
+        return None
+    named = {LEVELS.index(RULE_LEVEL[r[0]]) for r in rules if r[0] in RULE_LEVEL}
+    allowed = named | ({min(i + 1, 2) for i in named} if "E1" in rules else set())
+    if not named or LEVELS.index(draft.severity) in allowed:
+        return None
+    names = ", ".join(sorted(r for r in rules if r[0] in RULE_LEVEL))
+    return (f"severity is {draft.severity!r} but the justification names rule(s) {names}, "
+            "which are at another level. The severity must be the level of the highest rule "
+            "that applies (raised one level for E1). Fix it and call submit_draft again.")
+
+
+def check_draft(arguments, seen, version=PROMPT_VERSION):
     """Return (draft, None) if the submitted JSON is valid and grounded, else (None, error)."""
     try:
         draft = InvestigationDraft.model_validate_json(arguments)
@@ -45,6 +83,8 @@ def check_draft(arguments, seen):
         return None, ("These IDs were not returned by any tool in this investigation: "
                       f"{', '.join(ungrounded)}. Search for them or remove them, then call "
                       "submit_draft again.")
+    if has_case_file(version) and (error := severity_mismatch(draft)):
+        return None, error
     return draft, None
 
 
@@ -52,17 +92,24 @@ def investigate(deviation, llm=None):
     """Draft an investigation for one deviation (a dict of intake fields).
     Returns (draft or None, run metadata for the audit trail and the evaluation)."""
     llm = llm or LLM()
+    version = prompt_version()
     intake = {k: deviation[k] for k in INTAKE_FIELDS if k in deviation}
     core = [p for cid in CORE_SECTIONS for p in get_document_section(cid)]
     report = yaml.safe_dump(intake, sort_keys=False, allow_unicode=True)
-    messages = [{"role": "system", "content": prompt()},
-                {"role": "user", "content": report + "\nCore rules (already retrieved):\n"
-                 + json.dumps(core, ensure_ascii=False)}]
-    meta = {"provider": llm.provider, "model": llm.model, "prompt_version": PROMPT_VERSION,
-            "retrieved": [], "steps": 0, "prompt_tokens": 0, "completion_tokens": 0,
+    content = (report + "\nCore rules (already retrieved):\n"
+               + json.dumps(core, ensure_ascii=False))
+    given = [p["id"] for p in core]
+    if has_case_file(version):
+        case, ids = case_file.build(intake)
+        content += ("\n\nCase file (already retrieved for this deviation):\n"
+                    + json.dumps(case, ensure_ascii=False))
+        given += ids
+    messages = [{"role": "system", "content": prompt(version)},
+                {"role": "user", "content": content}]
+    meta = {"provider": llm.provider, "model": llm.model, "prompt_version": version,
+            "retrieved": given, "steps": 0, "prompt_tokens": 0, "completion_tokens": 0,
             "cached": True, "error": None}
-    seen, start = {p["id"] for p in core}, time.perf_counter()
-    meta["retrieved"] = [p["id"] for p in core]
+    seen, start = set(given), time.perf_counter()
 
     for step in range(1, MAX_STEPS + 1):
         last = step == MAX_STEPS
@@ -76,7 +123,7 @@ def investigate(deviation, llm=None):
         # Last step: force submit_draft. Without it, a model that still calls a search tool
         # gets a 400 from Groq ("tool not in request.tools") and the case is lost.
         force = {"type": "function", "function": {"name": "submit_draft"}} if last else None
-        message, usage, cached = llm.chat(messages, tools, prompt_version=PROMPT_VERSION,
+        message, usage, cached = llm.chat(messages, tools, prompt_version=version,
                                           tool_choice=force)
         meta["steps"] = step
         meta["cached"] &= cached
@@ -89,7 +136,8 @@ def investigate(deviation, llm=None):
             # Some models write the draft as plain JSON instead of calling submit_draft:
             # accept it under the same checks rather than lose the whole run.
             text = message.get("content") or ""
-            draft, result = check_draft(text[text.find("{"):text.rfind("}") + 1], seen)
+            draft, result = check_draft(text[text.find("{"):text.rfind("}") + 1], seen,
+                                        version)
             if draft:
                 meta["latency_s"] = round(time.perf_counter() - start, 1)
                 return draft, meta
@@ -97,7 +145,7 @@ def investigate(deviation, llm=None):
         for call in calls:
             name, arguments = call["function"]["name"], call["function"]["arguments"]
             if name == "submit_draft":
-                draft, result = check_draft(arguments, seen)
+                draft, result = check_draft(arguments, seen, version)
                 if draft:
                     meta["latency_s"] = round(time.perf_counter() - start, 1)
                     return draft, meta

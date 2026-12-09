@@ -111,3 +111,29 @@ def test_severity_without_a_rule_id_is_sent_back():
     draft, meta = investigate(DEVIATION, llm)
     assert draft is not None and meta["steps"] == 2
     assert "must name the SOP-002 rule" in llm.sent[1][0]
+
+
+def test_v4_severity_must_be_the_level_of_a_named_rule(monkeypatch):
+    from backend import agent
+    monkeypatch.setenv("PROMPT_VERSION", "investigation_v4")
+    monkeypatch.setattr(agent.case_file, "build", lambda intake: ({}, []))  # no model needed
+    wrong = {**DRAFT, "severity": "minor"}  # names rule M1, a major rule (EVAL-001 pattern)
+    llm = ScriptedLLM(call("submit_draft", wrong), call("submit_draft", DRAFT, 1))
+    draft, meta = investigate(DEVIATION, llm)
+    assert draft.severity == "major" and meta["steps"] == 2
+    assert "at another level" in llm.sent[1][0]
+
+
+def test_severity_check_allows_e1_one_level_up_and_skips_e2():
+    from backend.agent import severity_mismatch
+    from backend.schema import InvestigationDraft
+
+    def draft(severity, text):
+        return InvestigationDraft.model_validate(
+            {**DRAFT, "severity": severity,
+             "severity_justification": {"text": text, "citations": ["SOP-002 §5.1"]}})
+    assert severity_mismatch(draft("major", "rule m2, repeat so rule E1")) is None
+    assert severity_mismatch(draft("major", "m5 or M1, unclear, so rule E2")) is None
+    assert severity_mismatch(draft("minor", "rule m5 applies, rule M1 does not")) is None
+    assert severity_mismatch(draft("minor", "rule M5")) is not None
+    assert severity_mismatch(draft("critical", "rule M1")) is not None
