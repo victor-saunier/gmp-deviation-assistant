@@ -115,7 +115,7 @@ def score_run(run_dir):
         summary["citation_support"] = support_summary(judged["pairs"])
         summary["spot_check"] = agreement(run_dir)
     return {"run": {k: first.get(k) for k in ("provider", "model", "prompt_version")},
-            "scored_on": str(datetime.date.today()), "summary": summary, "cases": rows}
+            "scored_on": str(datetime.datetime.now().astimezone().date()), "summary": summary, "cases": rows}
 
 
 def _pct(share):
@@ -130,7 +130,7 @@ def _support_lines(s):
     lines = [f"| Citation support rate (judge: `{j['model']}`, `{j['prompt_version']}`) | "
              + f"{rate}; partial {c['partial']}, unsupported {c['unsupported']} |"]
     if spot:
-        lines.append(f"| Judge vs manual spot-check | {spot['agree']}/{spot['n']} agree |")
+        lines.append(f"| Judge vs spot-check sheet | {spot['agree']}/{spot['n']} agree |")
     return lines
 
 
