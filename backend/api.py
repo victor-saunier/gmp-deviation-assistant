@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from backend import audit, db
 from backend.agent import investigate
-from backend.chunks import get_section
+from backend.chunks import build_chunks, get_section
 from backend.llm import LLM, ROOT
 from backend.schema import InvestigationDraft
 
@@ -229,6 +229,12 @@ def create_app(db_path=None, llm_factory=LLM):
             raise HTTPException(422, "a reason is required to edit or reject a draft")
         if body.action == "edit_approve" and body.final is None:
             raise HTTPException(422, "edit_approve needs the edited draft in 'final'")
+        if body.final:  # the reviewer may change citations, but only to sections that exist
+            unknown = [c for c in body.final.citations() if get_section(c) is None]
+            unknown += [d for d in body.final.similar_past_deviations
+                        if get_section(f"{d} §1") is None]
+            if unknown:
+                raise HTTPException(422, f"unknown citation IDs: {', '.join(unknown)}")
         with db.transaction(path) as con:
             row = get_row(con, deviation_id)
             if row["status"] != "draft_ready":
@@ -253,6 +259,13 @@ def create_app(db_path=None, llm_factory=LLM):
             audit.append(con, body.reviewer, "review_decision", deviation_id, payload)
             return _decision(con.execute("SELECT * FROM decisions WHERE id = ?",
                                          (cur.lastrowid,)).fetchone())
+
+    @app.get("/api/passages")
+    def passage_index():
+        """Every citable section (ID, document title, heading), for the reviewer's citation
+        picker."""
+        return [{"id": c["id"], "title": c["title"], "heading": c["heading"]}
+                for c in build_chunks()]
 
     @app.get("/api/audit")
     def audit_trail(deviation_id: str | None = None):

@@ -3,11 +3,13 @@ import { Link, useParams } from 'react-router'
 import {
   api, ApiError, localTime, SEVERITIES, SIX_M,
   type Action, type AuditEntry, type DeviationDetail, type InvestigationDraft, type Passage,
+  type PassageRef,
 } from '../api'
 import {
   Badge, Button, Card, ErrorBox, Field, inputCls, PageTitle, SeverityBadge,
   Spinner, StatusBadge,
 } from '../components/ui'
+import CitationEditor from '../components/CitationEditor'
 import PassageText from '../components/PassageText'
 import { actionLabel, EVENT_LABELS, ruleIds } from '../labels'
 
@@ -66,7 +68,7 @@ export default function Review() {
         </div>
       )}
 
-      {ai && d.status === 'draft_ready' && <DecisionForm id={d.id} ai={ai} onDone={load} />}
+      {ai && d.status === 'draft_ready' && <DecisionForm id={d.id} ai={ai} retrieved={draft?.run.retrieved ?? []} onDone={load} />}
       {ai && decision && <Comparison ai={ai} decision={decision} />}
 
       <Card title="Audit trail for this deviation"
@@ -234,7 +236,7 @@ function PassagePanel({ passages, selected, onSelect, highlight }:
   )
 }
 
-function DecisionForm({ id, ai, onDone }: { id: string; ai: InvestigationDraft; onDone: () => void }) {
+function DecisionForm({ id, ai, retrieved, onDone }: { id: string; ai: InvestigationDraft; retrieved: string[]; onDone: () => void }) {
   const [reviewer, setReviewer] = useState('')
   const [action, setAction] = useState<Action>('approve')
   const [reason, setReason] = useState('')
@@ -279,7 +281,7 @@ function DecisionForm({ id, ai, onDone }: { id: string; ai: InvestigationDraft; 
           ))}
         </div>
 
-        {action === 'edit_approve' && <EditDraft value={edited} onChange={setEdited} />}
+        {action === 'edit_approve' && <EditDraft value={edited} onChange={setEdited} retrieved={retrieved} />}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Field label="Reviewer name" hint="Typed name; no login in this demo">
@@ -303,10 +305,14 @@ function DecisionForm({ id, ai, onDone }: { id: string; ai: InvestigationDraft; 
   )
 }
 
-function EditDraft({ value, onChange }: { value: InvestigationDraft; onChange: (d: InvestigationDraft) => void }) {
+function EditDraft({ value, onChange, retrieved }:
+  { value: InvestigationDraft; onChange: (d: InvestigationDraft) => void; retrieved: string[] }) {
+  const [index, setIndex] = useState<PassageRef[]>([])
+  useEffect(() => { api.passageIndex().then(setIndex).catch(() => setIndex([])) }, [])
   const set = (patch: Partial<InvestigationDraft>) => onChange({ ...value, ...patch })
+  const cite = { index, retrieved }
   return (
-    <div className="mb-4 rounded border border-slate-200 bg-slate-50 p-4 space-y-3">
+    <div className="mb-4 rounded border border-slate-200 bg-slate-50 p-4 space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <Field label="Severity">
           <select className={inputCls} value={value.severity ?? ''}
@@ -322,26 +328,41 @@ function EditDraft({ value, onChange }: { value: InvestigationDraft; onChange: (
         </Field>
       </div>
       {value.severity_justification && (
-        <Field label="Severity justification">
-          <textarea rows={2} className={inputCls} value={value.severity_justification.text}
-            onChange={(e) => set({ severity_justification: { ...value.severity_justification!, text: e.target.value } })} />
-        </Field>
+        <div>
+          <Field label="Severity justification">
+            <textarea rows={2} className={inputCls} value={value.severity_justification.text}
+              onChange={(e) => set({ severity_justification: { ...value.severity_justification!, text: e.target.value } })} />
+          </Field>
+          <CitationEditor {...cite} value={value.severity_justification.citations}
+            onChange={(c) => set({ severity_justification: { ...value.severity_justification!, citations: c } })} />
+        </div>
       )}
       {value.root_cause_hypothesis && (
-        <Field label="Root-cause hypothesis">
-          <textarea rows={2} className={inputCls} value={value.root_cause_hypothesis.text}
-            onChange={(e) => set({ root_cause_hypothesis: { ...value.root_cause_hypothesis!, text: e.target.value } })} />
-        </Field>
+        <div>
+          <Field label="Root-cause hypothesis">
+            <textarea rows={2} className={inputCls} value={value.root_cause_hypothesis.text}
+              onChange={(e) => set({ root_cause_hypothesis: { ...value.root_cause_hypothesis!, text: e.target.value } })} />
+          </Field>
+          <CitationEditor {...cite} value={value.root_cause_hypothesis.citations}
+            onChange={(c) => set({ root_cause_hypothesis: { ...value.root_cause_hypothesis!, citations: c } })} />
+        </div>
       )}
-      {value.proposed_capa.map((c, i) => (
-        <Field key={i} label={`CAPA ${i + 1} (${c.type})`}>
-          <textarea rows={2} className={inputCls} value={c.action}
-            onChange={(e) => set({
-              proposed_capa: value.proposed_capa.map((x, j) => j === i ? { ...x, action: e.target.value } : x),
-            })} />
-        </Field>
-      ))}
-      <p className="text-xs text-slate-500">Citations stay as the AI gave them; the comparison below the decision shows every field you changed.</p>
+      {value.proposed_capa.map((c, i) => {
+        const setCapa = (patch: Partial<typeof c>) =>
+          set({ proposed_capa: value.proposed_capa.map((x, j) => j === i ? { ...x, ...patch } : x) })
+        return (
+          <div key={i}>
+            <Field label={`CAPA ${i + 1} (${c.type})`}>
+              <textarea rows={2} className={inputCls} value={c.action} onChange={(e) => setCapa({ action: e.target.value })} />
+            </Field>
+            <CitationEditor {...cite} value={c.citations} onChange={(ids) => setCapa({ citations: ids })} />
+          </div>
+        )
+      })}
+      <p className="text-xs text-slate-500">
+        Change text, category, severity and citations. ★ marks sections the AI retrieved in this run; any section of the SOPs,
+        regulations or past deviations can be cited. The AI draft stays on record unchanged.
+      </p>
     </div>
   )
 }
@@ -357,8 +378,8 @@ function show(field: string, d: InvestigationDraft | null): React.ReactNode {
   if (!d) return <span className="text-slate-400">–</span>
   const v = d[field as keyof InvestigationDraft]
   if (field === 'severity') return <SeverityBadge severity={d.severity} />
-  if (field === 'proposed_capa') return <ul className="list-disc pl-4">{d.proposed_capa.map((c, i) => <li key={i}>{c.action}</li>)}</ul>
-  if (v && typeof v === 'object' && 'text' in v) return v.text
+  if (field === 'proposed_capa') return <ul className="list-disc pl-4">{d.proposed_capa.map((c, i) => <li key={i}>{c.action}<span className="ml-1 font-mono text-[11px] text-blue-800">[{c.citations.join(', ')}]</span></li>)}</ul>
+  if (v && typeof v === 'object' && 'text' in v) return <>{v.text}<span className="ml-1 font-mono text-[11px] text-blue-800">[{v.citations.join(', ')}]</span></>
   if (Array.isArray(v)) return v.join(', ') || '–'
   return String(v ?? '–')
 }
