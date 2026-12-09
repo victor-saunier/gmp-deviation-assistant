@@ -135,7 +135,7 @@ def create_app(db_path=None, llm_factory=LLM):
     def create_deviation(body: DeviationIn):
         intake = body.model_dump(mode="json")
         with db.transaction(path) as con:
-            prefix = f"DEV-{dt.date.today().year}-"
+            prefix = f"DEV-{dt.datetime.now().astimezone().date().year}-"
             n = con.execute("SELECT COUNT(*) FROM deviations WHERE id LIKE ?",
                             (prefix + "%",)).fetchone()[0]
             deviation_id = f"{prefix}{n + 1:03d}"
@@ -261,7 +261,7 @@ def create_app(db_path=None, llm_factory=LLM):
     def audit_export(format: Literal["csv", "json"] = Query("json")):
         with db.connect(path) as con:
             rows = audit.entries(con)
-        stamp = dt.date.today().isoformat()
+        stamp = dt.datetime.now().astimezone().date().isoformat()
         if format == "csv":
             return PlainTextResponse(audit.to_csv(rows), media_type="text/csv", headers={
                 "Content-Disposition": f'attachment; filename="audit-trail-{stamp}.csv"'})
