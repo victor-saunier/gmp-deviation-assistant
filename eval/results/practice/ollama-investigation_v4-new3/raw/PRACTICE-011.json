@@ -1,0 +1,45 @@
+{
+  "case": "PRACTICE-011",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "observed vs expected values",
+      "location and time of deviation",
+      "detection method",
+      "product and batch details",
+      "immediate actions taken"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-005 §5.4",
+      "SOP-005 §5.3",
+      "SOP-005 §5.7",
+      "DEV-2025-024 §1",
+      "DEV-2025-024 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2024-012 §1",
+      "DEV-2024-012 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 11507,
+    "completion_tokens": 1274,
+    "cached": false,
+    "error": null,
+    "latency_s": 50.4
+  }
+}

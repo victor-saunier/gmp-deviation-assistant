@@ -18,7 +18,7 @@ from backend.schema import SUBMIT_DRAFT, InvestigationDraft
 from backend.tools import SPECS, get_document_section, run_tool
 
 PROMPT_VERSION = "investigation_v3"  # default; PROMPT_VERSION in .env picks another
-VERSIONS = ("investigation_v3", "investigation_v4")
+VERSIONS = ("investigation_v3", "investigation_v4", "investigation_v4_1")  # v4_1: abstention
 # v4: code also reads the area's process SOP and the closest past deviations up front
 CASE_FILE_FROM = "investigation_v4"
 # v3: every case needs these, so they are given up front instead of costing search steps

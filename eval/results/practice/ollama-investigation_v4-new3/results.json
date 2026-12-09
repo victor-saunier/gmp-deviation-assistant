@@ -1,0 +1,87 @@
+{
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4"
+  },
+  "scored_on": "2026-12-09",
+  "summary": {
+    "cases": 3,
+    "failed_runs": [],
+    "severity_accuracy": {
+      "hits": 0,
+      "n": 0,
+      "rate": null
+    },
+    "root_cause_accuracy": {
+      "hits": 0,
+      "n": 0,
+      "rate": null
+    },
+    "false_abstentions": {
+      "hits": 0,
+      "n": 0,
+      "rate": null
+    },
+    "abstention_correct": {
+      "hits": 2,
+      "n": 3,
+      "rate": 0.667
+    },
+    "required_doc_recall": null,
+    "similar_recall": null,
+    "latency_s_median": 68.2,
+    "prompt_tokens_mean": 12311.667,
+    "completion_tokens_mean": 1771.333
+  },
+  "cases": [
+    {
+      "id": "PRACTICE-009",
+      "failed": false,
+      "abstained": true,
+      "severity": null,
+      "root_cause_category": null,
+      "abstain_ok": true,
+      "expected_severity": null,
+      "expected_cause": null,
+      "steps": 2,
+      "latency_s": 68.2,
+      "prompt_tokens": 12339,
+      "completion_tokens": 1492,
+      "cached": false,
+      "error": null
+    },
+    {
+      "id": "PRACTICE-010",
+      "failed": false,
+      "abstained": false,
+      "severity": "minor",
+      "root_cause_category": "Method",
+      "abstain_ok": false,
+      "expected_severity": null,
+      "expected_cause": null,
+      "steps": 2,
+      "latency_s": 98.4,
+      "prompt_tokens": 13089,
+      "completion_tokens": 2548,
+      "cached": false,
+      "error": null
+    },
+    {
+      "id": "PRACTICE-011",
+      "failed": false,
+      "abstained": true,
+      "severity": null,
+      "root_cause_category": null,
+      "abstain_ok": true,
+      "expected_severity": null,
+      "expected_cause": null,
+      "steps": 2,
+      "latency_s": 50.4,
+      "prompt_tokens": 11507,
+      "completion_tokens": 1274,
+      "cached": false,
+      "error": null
+    }
+  ]
+}

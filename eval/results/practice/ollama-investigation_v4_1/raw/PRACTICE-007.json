@@ -1,0 +1,70 @@
+{
+  "case": "PRACTICE-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Unvalidated rework method (rule M4) used for 60 units in batch HV27C-0141, contained before release",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-002 §5.2"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "Work instruction allowed unvalidated manual rework step, violating SOP-007 §5.5 requirement for validated rework instructions",
+      "citations": [
+        "SOP-007 §5.5",
+        "DEV-2025-015 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-015"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Revise WI-ASM-02 to remove unvalidated rework step and require QA approval for any manual rework",
+        "citations": [
+          "SOP-007 §5.5",
+          "DEV-2025-015 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement training on rework validation requirements and EM sampling procedures",
+        "citations": [
+          "SOP-007 §5.5",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_1",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.5",
+      "SOP-007 §5.1",
+      "DEV-2025-015 §1",
+      "DEV-2025-015 §4",
+      "DEV-2025-006 §1",
+      "DEV-2025-006 §4",
+      "DEV-2025-022 §1",
+      "DEV-2025-022 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12680,
+    "completion_tokens": 1805,
+    "cached": false,
+    "error": null,
+    "latency_s": 99.9
+  }
+}

@@ -44,15 +44,16 @@ def test_no_past_deviation_after_the_report_date():
 
 
 @pytest.mark.model
-def test_v4_gives_the_case_file_up_front_and_its_ids_can_be_cited(monkeypatch):
-    monkeypatch.setenv("PROMPT_VERSION", "investigation_v4")
+@pytest.mark.parametrize("version", ["investigation_v4", "investigation_v4_1"])
+def test_v4_gives_the_case_file_up_front_and_its_ids_can_be_cited(monkeypatch, version):
+    monkeypatch.setenv("PROMPT_VERSION", version)
     cites = {**DRAFT, "similar_past_deviations": ["DEV-2024-005"],
              "root_cause_hypothesis": {"text": "Door propped open",
                                        "citations": ["SOP-011 §5.1", "DEV-2024-005 §4"]}}
     llm = ScriptedLLM(call("submit_draft", cites))
     draft, meta = investigate(AIRLOCK, llm)
     assert draft is not None and meta["steps"] == 1  # nothing searched, no step spent
-    assert meta["prompt_version"] == "investigation_v4"
+    assert meta["prompt_version"] == version
     assert "SOP-011 §5.1" in meta["retrieved"]
     user = json.loads(llm.sent[0][0])[1]["content"]
     assert "Case file (already retrieved" in user and "within_12_months" in user

@@ -1,0 +1,68 @@
+{
+  "case": "PRACTICE-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M6 applies: the storage temperature limit (2–8 °C) was exceeded, and the product was stored during the excursion. The data logger recorded the event, but the product was moved to a controlled environment before release.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The compressor failure caused the temperature excursion, as the data logger was functional but the HVAC system malfunctioned.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-019"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Repair the compressor and replace the data logger battery",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-012 §5.7"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement redundant HVAC systems for critical cold rooms",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_1",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-009 §5.6",
+      "SOP-012 §5.7",
+      "DEV-2025-019 §1",
+      "DEV-2025-019 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13243,
+    "completion_tokens": 1817,
+    "cached": false,
+    "error": null,
+    "latency_s": 80.0
+  }
+}
