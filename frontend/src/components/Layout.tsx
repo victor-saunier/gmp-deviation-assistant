@@ -4,6 +4,7 @@ const nav = [
   { to: '/deviations', label: 'Deviations' },
   { to: '/new', label: 'New deviation' },
   { to: '/audit', label: 'Audit trail' },
+  { to: '/results', label: 'Evaluation' },
 ]
 
 export default function Layout() {
