@@ -53,15 +53,15 @@ export default function Results() {
         sub="30 held-out cases the AI never saw during development (24 answerable, 6 built to be unanswerable). Labels written before any run." />
       <ErrorBox>{error}</ErrorBox>
       <Card title={local[0] ? `Local model: ${local[0].run.model} (Ollama, thinking on)` : 'Local model'}
-        right={<Badge>one case ≈ 3 points: small gaps are noise</Badge>}>
-        {!runs ? <p className="text-sm text-slate-500">Loading…</p> : (
-          <table className="w-full text-sm">
+        right={<Badge>one case ≈ 3 points: small gaps are noise</Badge>} flush>
+        {!runs ? <p className="p-5 text-sm text-slate-500">Loading…</p> : (
+          <table className="data-table">
             <thead>
-              <tr className="text-left border-b border-slate-200">
-                <th className="py-2 pr-4 text-xs uppercase tracking-wide text-slate-500">Metric</th>
+              <tr>
+                <th className="align-bottom">Metric</th>
                 {local.map((r) => (
-                  <th key={r.folder} className={`py-2 px-3 text-right ${r.run.prompt_version === best ? 'bg-blue-50' : ''}`}>
-                    <div className="font-semibold">Prompt {r.run.prompt_version.replace('investigation_', '')}</div>
+                  <th key={r.folder} className={`text-right normal-case tracking-normal whitespace-normal ${r.run.prompt_version === best ? 'bg-blue-50' : ''}`}>
+                    <div className="text-sm font-semibold text-slate-800">{r.run.prompt_version === best && <Badge color="blue">latest</Badge>} Prompt {r.run.prompt_version.replace('investigation_', '')}</div>
                     <div className="text-[11px] font-normal text-slate-500 max-w-48 ml-auto">{NOTES[r.run.prompt_version]}</div>
                   </th>
                 ))}
@@ -69,15 +69,15 @@ export default function Results() {
             </thead>
             <tbody>
               {ROWS.map((row) => (
-                <tr key={row.label} className="border-b border-slate-100">
-                  <td className="py-2 pr-4">
+                <tr key={row.label}>
+                  <td>
                     <div className="font-medium">{row.label}</div>
                     <div className="text-xs text-slate-500">{row.help}</div>
                   </td>
                   {local.map((r) => {
                     const [main, sub] = row.value(r.summary)
                     return (
-                      <td key={r.folder} className={`py-2 px-3 text-right tabular-nums ${r.run.prompt_version === best ? 'bg-blue-50 font-semibold' : ''}`}>
+                      <td key={r.folder} className={`text-right align-middle tabular-nums ${r.run.prompt_version === best ? 'bg-blue-50 font-semibold' : ''}`}>
                         {main}{sub && <span className="ml-1 text-xs font-normal text-slate-500">({sub})</span>}
                       </td>
                     )
