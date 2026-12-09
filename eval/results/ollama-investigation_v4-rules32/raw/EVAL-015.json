@@ -1,0 +1,79 @@
+{
+  "case": "EVAL-015",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The OOS biological indicator result (M1) was contained before release, but the deviation is a repeat of Material failures (E1), raising severity to major. No released product is affected, so C1 does not apply.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-002 §5.2"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The biological indicator growth suggests inadequate sterilization efficacy in the contractor's EO cycle, a defect made by the supplier (SOP-003 §5.3, tie-break rule 3).",
+      "citations": [
+        "SOP-003 §5.3",
+        "DEV-2025-020 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-020",
+      "DEV-2025-007"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Review the sterilization contractor's process validation and corrective actions for the EO-25-1187 cycle",
+        "citations": [
+          "SOP-006 §5.3",
+          "DEV-2025-020 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional sterility testing for high-risk components from this contractor",
+        "citations": [
+          "SOP-006 §5.7",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Enhance supplier qualification criteria for sterilization processes",
+        "citations": [
+          "SOP-003 §5.3",
+          "DEV-2025-007 §4"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.3",
+      "SOP-006 §5.1",
+      "SOP-006 §5.7",
+      "DEV-2025-020 §1",
+      "DEV-2025-020 §4",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4",
+      "DEV-2024-009 §1",
+      "DEV-2024-009 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 21830,
+    "completion_tokens": 3778,
+    "cached": false,
+    "error": null,
+    "latency_s": 231.5
+  }
+}

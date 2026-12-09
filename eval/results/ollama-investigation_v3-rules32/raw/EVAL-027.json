@@ -1,0 +1,63 @@
+{
+  "case": "EVAL-027",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation meets rule m6 (missed EM sample at non-critical location) and is classified as major under E1 repeat rule due to a similar past deviation (DEV-2024-022) with the same root cause (procedural gap in sampling plan).",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-002 §5.2"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The sampling plan lacks explicit instructions on whether to sample surfaces before or after cleaning, leading to inconsistent practice.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-022"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Update the EM sampling plan to explicitly state whether samples are taken before or after cleaning.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Train QA and EM technicians on the revised sampling plan and its implementation.",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "DEV-2024-022 §3",
+      "DEV-2024-022 §1",
+      "DEV-2024-022 §6",
+      "DEV-2025-013 §6",
+      "DEV-2024-022 §5"
+    ],
+    "steps": 7,
+    "prompt_tokens": 43565,
+    "completion_tokens": 4752,
+    "cached": false,
+    "error": null,
+    "latency_s": 197.9
+  }
+}

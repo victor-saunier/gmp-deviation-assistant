@@ -1,0 +1,78 @@
+{
+  "case": "EVAL-016",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Repeat of Material root cause (E1) under rule M4: non-conforming material detected at incoming inspection and quarantined",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-002 §5.2"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's overdue calibration of gauges allowed non-conforming housing to pass skip-lot inspection",
+      "citations": [
+        "SOP-006 §5.3",
+        "DEV-2025-007 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-007"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Recalibrate supplier's gauges and verify calibration status before accepting skip-lot material",
+        "citations": [
+          "SOP-006 §5.3",
+          "DEV-2025-007 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update ERP supplier status to 'full inspection' until calibration gaps are resolved",
+        "citations": [
+          "SOP-006 §5.3",
+          "DEV-2025-007 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review skip-lot acceptance criteria for critical components per SOP-006 §5.3",
+        "citations": [
+          "SOP-006 §5.3",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.3",
+      "SOP-006 §5.6",
+      "SOP-006 §5.1",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2024-003 §1",
+      "DEV-2024-003 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12533,
+    "completion_tokens": 1413,
+    "cached": false,
+    "error": null,
+    "latency_s": 82.9
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "case": "EVAL-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The particle count exceeded the alert limit (1,760,000) but not the action limit (3,520,000), triggering **rule m2** (EM alert limit exceeded, action limit not reached). Resampling confirmed values were within limits, and no product impact is evident.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The ventilation rebalancing caused a temporary pressure cascade loss, triggering the room pressure alarm and indirectly affecting particle counts.",
+      "citations": [
+        "SOP-011 §5.1",
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-005"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Review HVAC maintenance schedules and implement real-time pressure monitoring during facility adjustments.",
+        "citations": [
+          "SOP-011 §5.1",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Validate particle counter calibration and airflow flow checks weekly.",
+        "citations": [
+          "SOP-011 §5.4",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.4",
+      "SOP-011 §5.1",
+      "SOP-011 §5.6",
+      "DEV-2024-005 §1",
+      "DEV-2024-005 §4",
+      "DEV-2025-005 §1",
+      "DEV-2025-005 §4",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4"
+    ],
+    "steps": 4,
+    "prompt_tokens": 28126,
+    "completion_tokens": 2688,
+    "cached": false,
+    "error": null,
+    "latency_s": 170.6
+  }
+}

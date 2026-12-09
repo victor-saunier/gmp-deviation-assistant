@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M2 applies: DG-02 was out of tolerance as found and used for GMP decision (batch acceptance), with no released product affected yet.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "DG-02's measuring rack wear caused systematic under-readings at 7.00 mm, leading to false pass decisions for needle extension.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Isolate DG-02 and validate all batches tested with it using a calibrated gauge. Re-test HV25J-0302, HV25J-0306, HV25K-0309 with a secondary gauge to confirm true extension values. If out-of-spec, initiate recall per SOP-002 §5.1 C1.",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time wear monitoring for DG-02's measuring rack. Schedule bi-monthly calibration checks instead of 6-month intervals. Replace wear-prone components proactively.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 1,
+    "prompt_tokens": 3805,
+    "completion_tokens": 1800,
+    "cached": false,
+    "error": null,
+    "latency_s": 95.8
+  }
+}

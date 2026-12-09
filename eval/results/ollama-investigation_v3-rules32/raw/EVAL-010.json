@@ -1,0 +1,63 @@
+{
+  "case": "EVAL-010",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The temperature excursion stayed within validated limits (no time above 30 °C), and the product remained within its stability data. This falls under rule m7 (environmental excursion with no product impact).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Staff did not follow the tray return protocol during line stops, leading to extended TOR beyond the 4-hour allowance.",
+      "citations": [
+        "SOP-007 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-010"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Revise assembly procedure to include real-time TOR tracking for trays",
+        "citations": [
+          "SOP-007 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Conduct staff training on tray return protocols during line stops",
+        "citations": [
+          "SOP-007 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §6",
+      "DEV-2024-010 §1",
+      "DEV-2025-001 §2",
+      "DEV-2025-001 §4",
+      "SOP-007 §5.3"
+    ],
+    "steps": 4,
+    "prompt_tokens": 22417,
+    "completion_tokens": 2697,
+    "cached": false,
+    "error": null,
+    "latency_s": 205.4
+  }
+}

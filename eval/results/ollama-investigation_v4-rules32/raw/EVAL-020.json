@@ -1,0 +1,69 @@
+{
+  "case": "EVAL-020",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The defect was caught by the camera inspection system (SOP-009 §5.4) before any cartons were packed, with no product impact. This fits rule m5: a defect caught by an in-process control with no product impact.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The carton material from lot SB-2512-009 had defective glue application, likely due to a supplier defect or manufacturing inconsistency.",
+      "citations": [
+        "SOP-009 §5.1",
+        "DEV-2025-007 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-007"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate the cause of the glue seam failure in lot SB-2512-009, including supplier audit and material testing.",
+        "citations": [
+          "SOP-009 §5.1",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional material strength checks for carton lots before loading, including a second-person verification step.",
+        "citations": [
+          "SOP-009 §5.1",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13000,
+    "completion_tokens": 2179,
+    "cached": false,
+    "error": null,
+    "latency_s": 123.4
+  }
+}

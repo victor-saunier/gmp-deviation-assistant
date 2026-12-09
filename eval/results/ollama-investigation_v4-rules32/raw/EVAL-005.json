@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The measuring instrument (HG-03) was out of tolerance as found, and its results could have impacted GMP decisions if used for product acceptance. No released product was affected, meeting M2 criteria.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The height gauge's measurement system drifted out of tolerance, leading to inaccurate readings.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-006",
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Schedule immediate recalibration and verification of HG-03 per SOP-006 §5.4",
+        "citations": [
+          "SOP-006 §5.4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional daily checks for height gauges between calibrations to detect drift",
+        "citations": [
+          "SOP-006 §5.4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.4",
+      "SOP-006 §5.3",
+      "SOP-006 §5.5",
+      "DEV-2024-024 §1",
+      "DEV-2024-024 §4",
+      "DEV-2024-006 §1",
+      "DEV-2024-006 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 5562,
+    "completion_tokens": 1961,
+    "cached": false,
+    "error": null,
+    "latency_s": 120.7
+  }
+}

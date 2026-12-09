@@ -1,0 +1,35 @@
+{
+  "case": "EVAL-018",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "observed vs expected values",
+      "location of deviation",
+      "detection method",
+      "immediate actions taken"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 2,
+    "prompt_tokens": 7506,
+    "completion_tokens": 753,
+    "cached": false,
+    "error": null,
+    "latency_s": 28.8
+  }
+}

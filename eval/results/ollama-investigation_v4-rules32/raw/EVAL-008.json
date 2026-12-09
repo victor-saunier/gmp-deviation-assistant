@@ -1,0 +1,70 @@
+{
+  "case": "EVAL-008",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The error was caught by an in-process control (QC review) with no product impact, matching rule m5.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst set the start-trigger threshold to 5.0 N instead of 0.5 N due to a data entry error and failed to recheck the setup record.",
+      "citations": [
+        "SOP-008 §5.2",
+        "DEV-2024-023 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-002",
+      "DEV-2024-023"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Retrain the analyst on test setup procedures and implement a double-check step for critical parameters.",
+        "citations": [
+          "SOP-008 §5.2",
+          "DEV-2024-023 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Add a verification step in the test setup process to ensure correct parameter settings.",
+        "citations": [
+          "SOP-008 §5.2",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.4",
+      "SOP-008 §5.2",
+      "SOP-008 §5.1",
+      "DEV-2024-018 §1",
+      "DEV-2024-018 §4",
+      "DEV-2024-023 §1",
+      "DEV-2024-023 §4",
+      "DEV-2025-002 §1",
+      "DEV-2025-002 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 21753,
+    "completion_tokens": 3299,
+    "cached": false,
+    "error": null,
+    "latency_s": 198.4
+  }
+}

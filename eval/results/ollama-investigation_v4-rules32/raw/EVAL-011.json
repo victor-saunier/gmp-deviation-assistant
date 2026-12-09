@@ -1,0 +1,77 @@
+{
+  "case": "EVAL-011",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "The deviation meets rule C2: a mix-up of labelling (expiry date) in released product. The cartons were released with incorrect expiry dates, posing a risk of mislabeling.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The carton coder's print-head misalignment or ink drying mechanism failure caused the expiry date to be printed incorrectly on all cartons, bypassing the first-off check.",
+      "citations": [
+        "SOP-009 §5.3",
+        "DEV-2024-008 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-008"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate the carton coder's print-head alignment and ink drying mechanism",
+        "citations": [
+          "SOP-009 §5.3",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional first-off checks for expiry date consistency across all packaging lines",
+        "citations": [
+          "SOP-009 §5.3",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Schedule preventive maintenance for all coders and label applicators",
+        "citations": [
+          "SOP-009 §5.1",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.7",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13573,
+    "completion_tokens": 2593,
+    "cached": false,
+    "error": null,
+    "latency_s": 160.1
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "case": "EVAL-030",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "product",
+      "batch"
+    ],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Environmental excursion covered by m7: product remained within validated limits",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Environmental exposure due to canopy absence during unloading",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Add product and batch details to the deviation report",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement canopy repair and weather contingency plan",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      }
+    ],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 13130,
+    "completion_tokens": 1724,
+    "cached": false,
+    "error": null,
+    "latency_s": 62.1
+  }
+}

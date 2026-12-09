@@ -1,0 +1,35 @@
+{
+  "case": "EVAL-028",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "specific environmental parameters (temperature, humidity, etc.)",
+      "product/batch affected",
+      "method of detection",
+      "immediate corrective actions taken"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 1,
+    "prompt_tokens": 3454,
+    "completion_tokens": 535,
+    "cached": false,
+    "error": null,
+    "latency_s": 19.8
+  }
+}

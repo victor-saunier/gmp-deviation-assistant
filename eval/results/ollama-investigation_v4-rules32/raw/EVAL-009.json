@@ -1,0 +1,70 @@
+{
+  "case": "EVAL-009",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The activation-force results were within specification and contained, meeting rule m5 (caught by an in-process control with no product impact).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst did not zero the load cell after changing the fixture, leading to a procedural error in the activation-force test.",
+      "citations": [
+        "DEV-2024-004 §4",
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-004",
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Verify force-tester calibration and zeroing procedures",
+        "citations": [
+          "SOP-008 §5.3",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional checks for fixture changes and zeroing",
+        "citations": [
+          "SOP-008 §5.1",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.3",
+      "SOP-008 §5.1",
+      "SOP-008 §5.4",
+      "DEV-2024-004 §1",
+      "DEV-2024-004 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4",
+      "DEV-2025-026 §1",
+      "DEV-2025-026 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12667,
+    "completion_tokens": 2410,
+    "cached": false,
+    "error": null,
+    "latency_s": 138.2
+  }
+}

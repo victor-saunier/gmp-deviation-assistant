@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-024",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Rule m5: A defect was caught by an in-process control (vision system) with no product impact.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The air-jet nozzle became blocked by plastic dust, causing misoriented parts to pile up at the outlet.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-003",
+      "DEV-2024-017"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Clean and inspect air-jet nozzles daily to prevent dust buildup",
+        "citations": [
+          "SOP-007 §5.6"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Verify air-jet functionality during preventive maintenance checks",
+        "citations": [
+          "SOP-007 §5.6"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.2",
+      "SOP-007 §5.6",
+      "SOP-007 §5.4",
+      "DEV-2024-003 §1",
+      "DEV-2024-003 §4",
+      "DEV-2024-017 §1",
+      "DEV-2024-017 §4",
+      "DEV-2024-021 §1",
+      "DEV-2024-021 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12619,
+    "completion_tokens": 1999,
+    "cached": false,
+    "error": null,
+    "latency_s": 118.9
+  }
+}
