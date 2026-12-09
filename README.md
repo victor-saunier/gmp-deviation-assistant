@@ -129,6 +129,18 @@ This starts the API in a second window and the UI at http://localhost:5173.
   The reviewer types their name and approves, edits then approves, or rejects with a reason;
   the page then shows "AI proposed / Human decided" field by field.
 - **Audit trail**: every entry with its hash, a **Verify chain** button and CSV/JSON export.
+- **Evaluation**: the v1 / v2 / v3 results table from `eval/results/`.
+
+### Prepare a demo
+Stop the API first (the database file is in use while it runs), then:
+```powershell
+.\.venv\Scripts\python -m backend.demo --fresh --provider ollama
+```
+This keeps the old database as a backup, records the 3 demo deviations (`examples/DEMO-*.yaml`)
+through the API and drafts them (about 3 minutes the first time, instant afterwards because
+answers are cached). They wait in the list for a reviewer. To show that tampering is caught,
+`python -m backend.demo --tamper 3` rewrites audit entry #3 directly in the database, as someone
+with access to the file could; **Verify chain** then turns red and names entry #3.
 
 ### API
 To start only the API:
