@@ -1,0 +1,77 @@
+{
+  "case": "PRACTICE-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M6 applies: the storage temperature limit (2–8 °C) was exceeded, and the TOR budget was impacted, but no released product was affected. This matches SOP-002 §5.1 M6.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The cold room compressor failure caused a temperature excursion exceeding the 2–8 °C limit, classified as an Environment issue per SOP-003 §5.3 tie-break rule 2.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-019"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Repair the compressor and validate HVAC system functionality",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-012 §5.7"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Review TOR budget for affected batches and conduct stability analysis",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement redundant temperature monitoring for cold rooms",
+        "citations": [
+          "SOP-012 §5.7",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-009 §5.6",
+      "SOP-012 §5.7",
+      "DEV-2025-019 §1",
+      "DEV-2025-019 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14185,
+    "completion_tokens": 2184,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 114.0
+  }
+}

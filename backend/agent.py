@@ -19,11 +19,11 @@ from backend.tools import SPECS, get_document_section, run_tool
 
 PROMPT_VERSION = "investigation_v3"  # default; PROMPT_VERSION in .env picks another
 VERSIONS = ("investigation_v3", "investigation_v4", "investigation_v4_1",  # v4_1: abstention
-            "investigation_v4_2")
+            "investigation_v4_2", "investigation_v4_3")
 # v4: code also reads the area's process SOP and the closest past deviations up front
 CASE_FILE_FROM = "investigation_v4"
-# v4.2: a separate "may I draft?" call comes first (backend/triage.py)
-TRIAGE_FROM = "investigation_v4_2"
+# v4.2: a separate "may I draft?" call comes first (backend/triage.py); v4.3 narrows it
+TRIAGE = {"investigation_v4_2": "triage_v1", "investigation_v4_3": "triage_v2"}
 # v3: every case needs these, so they are given up front instead of costing search steps
 CORE_SECTIONS = ("SOP-002 §5.1", "SOP-002 §5.2", "SOP-003 §5.3")
 RULE_ID = re.compile(r"\b(C[1-4]|M[1-7]|m[1-7]|E[12])\b")  # SOP-002 §5.1 and §5.2 rule IDs
@@ -44,10 +44,6 @@ def prompt_version():
 
 def has_case_file(version):
     return VERSIONS.index(version) >= VERSIONS.index(CASE_FILE_FROM)
-
-
-def has_triage(version):
-    return VERSIONS.index(version) >= VERSIONS.index(TRIAGE_FROM)
 
 
 def prompt(version=PROMPT_VERSION):
@@ -103,8 +99,8 @@ def investigate(deviation, llm=None):
     intake = {k: deviation[k] for k in INTAKE_FIELDS if k in deviation}
     start = time.perf_counter()
     triage_meta = {}
-    if has_triage(version):
-        reasons, usage, cached, ids = triage.triage(intake, llm)
+    if version in TRIAGE:
+        reasons, usage, cached, ids = triage.triage(intake, llm, TRIAGE[version])
         triage_meta = {"triage": "refused" if reasons else "investigate", "cached": cached,
                        **{k: usage.get(k) or 0 for k in ("prompt_tokens", "completion_tokens")}}
         if reasons:

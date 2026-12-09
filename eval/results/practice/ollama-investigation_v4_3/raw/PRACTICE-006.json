@@ -1,0 +1,67 @@
+{
+  "case": "PRACTICE-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation fits SOP-002 §5.1 rule m6: Missed or invalid EM samples at non-critical locations, within a single sampling round.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "A technician skipped a non-critical location in the sampling plan due to a human error during the weekly round.",
+      "citations": [
+        "SOP-011 §5.2"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-022"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement additional training for EM technicians on sampling plan adherence",
+        "citations": [
+          "SOP-011 §5.2"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Introduce a digital checklist for weekly sampling rounds",
+        "citations": [
+          "SOP-011 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.2",
+      "SOP-011 §5.3",
+      "SOP-011 §5.6",
+      "DEV-2024-014 §1",
+      "DEV-2024-014 §4",
+      "DEV-2024-022 §1",
+      "DEV-2024-022 §4",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 20032,
+    "completion_tokens": 2114,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 113.0
+  }
+}
