@@ -1,0 +1,412 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router'
+import {
+  api, ApiError, localTime, SEVERITIES, SIX_M,
+  type Action, type AuditEntry, type DeviationDetail, type InvestigationDraft, type Passage,
+} from '../api'
+import {
+  Badge, Button, Card, ErrorBox, Field, inputCls, PageTitle, SeverityBadge,
+  Spinner, StatusBadge,
+} from '../components/ui'
+import PassageText from '../components/PassageText'
+import { actionLabel, EVENT_LABELS, ruleIds } from '../labels'
+
+export default function Review() {
+  const { id = '' } = useParams()
+  const [data, setData] = useState<DeviationDetail | null>(null)
+  const [error, setError] = useState('')
+  const [selected, setSelected] = useState<string | null>(null)
+
+  const load = useCallback(() => {
+    api.getDeviation(id).then(setData).catch((e) => setError(e.message))
+  }, [id])
+  useEffect(load, [load])
+
+  // While the AI drafts in the background, ask the API again every 3 seconds.
+  const status = data?.deviation.status
+  useEffect(() => {
+    if (status !== 'drafting') return
+    const t = setInterval(load, 3000)
+    return () => clearInterval(t)
+  }, [status, load])
+
+  if (error) return <ErrorBox>{error}</ErrorBox>
+  if (!data) return <p className="text-sm text-slate-500">Loading…</p>
+  const { deviation: d, draft, decision, passages } = data
+  const ai = draft?.draft ?? null
+
+  return (
+    <div className="space-y-5">
+      <PageTitle
+        title={d.id}
+        sub={<>{d.area.replace(/_/g, ' ')} · {d.product || 'no product'} · batch {d.batch || '–'} · event {d.date} · reported by {d.reporter}</>}
+        right={<StatusBadge status={d.status} />}
+      />
+
+      <Card title="Deviation report">
+        <p className="text-sm whitespace-pre-line">{d.description}</p>
+        {d.immediate_actions && (
+          <>
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mt-4 mb-1">Immediate actions</h3>
+            <p className="text-sm whitespace-pre-line">{d.immediate_actions}</p>
+          </>
+        )}
+      </Card>
+
+      <DraftControls data={data} onChange={load} />
+
+      {ai && draft && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          <Card title="AI draft" right={<Badge color="blue">AI proposal · {draft.run.prompt_version}</Badge>}>
+            <DraftView draft={ai} selected={selected} onCite={setSelected} />
+            <RunDetails draft={draft} />
+          </Card>
+          <PassagePanel passages={passages} selected={selected} onSelect={setSelected}
+            highlight={ruleIds(ai.severity_justification?.text, decision?.final?.severity_justification?.text, decision?.reason ?? '')} />
+        </div>
+      )}
+
+      {ai && d.status === 'draft_ready' && <DecisionForm id={d.id} ai={ai} onDone={load} />}
+      {ai && decision && <Comparison ai={ai} decision={decision} />}
+
+      <Card title="Audit trail for this deviation"
+        right={<Link to="/audit" className="text-xs text-blue-700 hover:underline">Full audit trail →</Link>}>
+        <AuditMini entries={data.audit} />
+      </Card>
+    </div>
+  )
+}
+
+function DraftControls({ data, onChange }: { data: DeviationDetail; onChange: () => void }) {
+  const { deviation: d, draft } = data
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  async function start() {
+    setBusy(true)
+    setError('')
+    try { await api.investigate(d.id); onChange() } catch (e) { setError((e as Error).message) }
+    setBusy(false)
+  }
+  if (d.status === 'drafting') {
+    return (
+      <div className="flex items-center gap-3 rounded border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+        <Spinner /> The AI is searching the SOPs, past deviations and regulations and writing a draft.
+        This takes about a minute with the local model; the page updates by itself.
+      </div>
+    )
+  }
+  if (!['new', 'draft_failed', 'rejected'].includes(d.status)) return null
+  return (
+    <div className="flex items-center justify-between rounded border border-slate-200 bg-white px-4 py-3">
+      <div className="text-sm">
+        {d.status === 'new' && 'No AI draft yet.'}
+        {d.status === 'draft_failed' && <span className="text-red-700">The AI draft failed: {draft?.error}</span>}
+        {d.status === 'rejected' && 'The last draft was rejected. You can ask the AI for a new one.'}
+      </div>
+      <div className="flex items-center gap-3">
+        <ErrorBox>{error}</ErrorBox>
+        <Button onClick={start} disabled={busy}>{busy && <Spinner />} {d.status === 'new' ? 'Draft investigation' : 'Draft again'}</Button>
+      </div>
+    </div>
+  )
+}
+
+function Cites({ ids, selected, onCite }: { ids: string[]; selected: string | null; onCite: (id: string) => void }) {
+  return (
+    <span className="inline-flex flex-wrap gap-1 ml-1 align-middle">
+      {ids.map((c) => (
+        <button key={c} type="button" onClick={() => onCite(c)}
+          className={`rounded px-1.5 py-0.5 text-[11px] font-mono ring-1 ring-inset ${selected === c
+            ? 'bg-blue-700 text-white ring-blue-700' : 'bg-blue-50 text-blue-800 ring-blue-200 hover:bg-blue-100'}`}>
+          {c}
+        </button>
+      ))}
+    </span>
+  )
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="py-2.5 border-b border-slate-100 last:border-0">
+      <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">{label}</div>
+      <div className="text-sm">{children}</div>
+    </div>
+  )
+}
+
+export function DraftView({ draft, selected, onCite }:
+  { draft: InvestigationDraft; selected: string | null; onCite: (id: string) => void }) {
+  if (draft.insufficient_evidence) {
+    return (
+      <div>
+        <div className="rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 mb-3">
+          The AI <strong>abstained</strong>: the report lacks facts needed to classify it, so it did not guess.
+        </div>
+        <Row label="Missing information">
+          <ul className="list-disc pl-5 space-y-1">{draft.missing_information.map((m, i) => <li key={i}>{m}</li>)}</ul>
+        </Row>
+        <Row label="Confidence">{draft.confidence}</Row>
+      </div>
+    )
+  }
+  return (
+    <div>
+      <Row label="Severity">
+        <SeverityBadge severity={draft.severity} />
+        {draft.severity_justification && (
+          <p className="mt-1">{draft.severity_justification.text}
+            <Cites ids={draft.severity_justification.citations} selected={selected} onCite={onCite} /></p>
+        )}
+      </Row>
+      <Row label="Root cause (6M)">
+        <Badge>{draft.root_cause_category}</Badge>
+        {draft.root_cause_hypothesis && (
+          <p className="mt-1">{draft.root_cause_hypothesis.text}
+            <Cites ids={draft.root_cause_hypothesis.citations} selected={selected} onCite={onCite} /></p>
+        )}
+      </Row>
+      <Row label="Similar past deviations">
+        {draft.similar_past_deviations.length
+          ? <Cites ids={draft.similar_past_deviations} selected={selected} onCite={onCite} />
+          : <span className="text-slate-400">None found</span>}
+      </Row>
+      <Row label="Proposed CAPA">
+        <ul className="space-y-2">
+          {draft.proposed_capa.map((c, i) => (
+            <li key={i}>
+              <Badge color={c.type === 'corrective' ? 'amber' : 'blue'}>{c.type}</Badge>{' '}
+              {c.action}<Cites ids={c.citations} selected={selected} onCite={onCite} />
+            </li>
+          ))}
+        </ul>
+      </Row>
+      <Row label="AI confidence">{draft.confidence}</Row>
+    </div>
+  )
+}
+
+function RunDetails({ draft }: { draft: NonNullable<DeviationDetail['draft']> }) {
+  const r = draft.run
+  return (
+    <details className="mt-3 text-xs text-slate-500">
+      <summary className="cursor-pointer select-none">Run details (recorded in the audit trail)</summary>
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+        <dt>Model</dt><dd className="font-mono">{r.provider} · {r.model}</dd>
+        <dt>Prompt version</dt><dd className="font-mono">{r.prompt_version}</dd>
+        <dt>Steps / time</dt><dd>{r.steps} LLM calls · {r.latency_s} s</dd>
+        <dt>Tokens</dt><dd>{r.prompt_tokens} in / {r.completion_tokens} out</dd>
+        <dt>Passages retrieved</dt><dd className="font-mono break-words">{r.retrieved?.join(', ')}</dd>
+        <dt>Drafted</dt><dd>{localTime(draft.created_at)}</dd>
+      </dl>
+    </details>
+  )
+}
+
+function PassagePanel({ passages, selected, onSelect, highlight }:
+  { passages: Record<string, Passage>; selected: string | null; onSelect: (id: string) => void; highlight: Set<string> }) {
+  const refs = useRef<Record<string, HTMLDivElement | null>>({})
+  useEffect(() => {
+    if (selected) refs.current[selected]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }, [selected])
+  const ids = Object.keys(passages)
+  return (
+    <Card title={`Cited passages (${ids.length})`}
+      right={<span className="text-xs text-slate-500">Click a citation to highlight its source{highlight.size > 0 && <> · rule <span className="bg-yellow-100 px-1">{[...highlight].join(', ')}</span> marked</>}</span>}>
+      <div className="space-y-3 max-h-[70vh] overflow-y-auto pr-1">
+        {ids.map((cid) => {
+          const p = passages[cid]
+          return (
+            <div key={cid} ref={(el) => { refs.current[cid] = el }} onClick={() => onSelect(cid)}
+              className={`rounded border p-3 cursor-pointer transition-colors ${selected === cid
+                ? 'border-blue-400 bg-blue-50 ring-2 ring-blue-200' : 'border-slate-200 hover:border-slate-300'}`}>
+              <div className="flex items-baseline justify-between gap-2 mb-1">
+                <span className="font-mono text-xs font-semibold text-blue-800">{cid}</span>
+                <span className="text-[11px] text-slate-500">v{p.version}</span>
+              </div>
+              <div className="text-xs font-medium text-slate-700 mb-1">{p.title} — {p.heading}</div>
+              <PassageText text={p.text} highlight={highlight} />
+            </div>
+          )
+        })}
+        {!ids.length && <p className="text-sm text-slate-500">No passages cited.</p>}
+      </div>
+    </Card>
+  )
+}
+
+function DecisionForm({ id, ai, onDone }: { id: string; ai: InvestigationDraft; onDone: () => void }) {
+  const [reviewer, setReviewer] = useState('')
+  const [action, setAction] = useState<Action>('approve')
+  const [reason, setReason] = useState('')
+  const [edited, setEdited] = useState<InvestigationDraft>(() => structuredClone(ai))
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const needsReason = action !== 'approve'
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await api.decide(id, { reviewer, action, reason, ...(action === 'edit_approve' ? { final: edited } : {}) })
+      onDone()
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : String(err))
+      setBusy(false)
+    }
+  }
+
+  const choices: [Action, string, string][] = [
+    ['approve', 'Approve', 'The draft is correct as written.'],
+    ...(!ai.insufficient_evidence
+      ? [['edit_approve', 'Edit then approve', 'Correct the draft, then approve your version.'] as [Action, string, string]]
+      : []),
+    ['reject', 'Reject', 'The draft is not usable.'],
+  ]
+
+  return (
+    <form onSubmit={submit}>
+      <Card title="Reviewer decision" right={<span className="text-xs text-slate-500">A qualified person decides; the AI draft stays on record unchanged</span>}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+          {choices.map(([value, label, help]) => (
+            <label key={value} className={`rounded border p-3 cursor-pointer ${action === value ? 'border-blue-400 bg-blue-50' : 'border-slate-200'}`}>
+              <div className="flex items-center gap-2 text-sm font-medium">
+                <input type="radio" name="action" checked={action === value} onChange={() => setAction(value)} />
+                {label}
+              </div>
+              <div className="text-xs text-slate-500 mt-1 ml-5">{help}</div>
+            </label>
+          ))}
+        </div>
+
+        {action === 'edit_approve' && <EditDraft value={edited} onChange={setEdited} />}
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Field label="Reviewer name" hint="Typed name; no login in this demo">
+            <input required className={inputCls} value={reviewer} onChange={(e) => setReviewer(e.target.value)} />
+          </Field>
+          <div className="md:col-span-2">
+            <Field label={needsReason ? 'Reason (required)' : 'Comment (optional)'}>
+              <textarea rows={2} required={needsReason} className={inputCls} value={reason}
+                onChange={(e) => setReason(e.target.value)} />
+            </Field>
+          </div>
+        </div>
+        <div className="mt-4 flex items-center justify-end gap-3">
+          <ErrorBox>{error}</ErrorBox>
+          <Button type="submit" variant={action === 'reject' ? 'danger' : 'primary'} disabled={busy}>
+            {busy && <Spinner />} Record decision
+          </Button>
+        </div>
+      </Card>
+    </form>
+  )
+}
+
+function EditDraft({ value, onChange }: { value: InvestigationDraft; onChange: (d: InvestigationDraft) => void }) {
+  const set = (patch: Partial<InvestigationDraft>) => onChange({ ...value, ...patch })
+  return (
+    <div className="mb-4 rounded border border-slate-200 bg-slate-50 p-4 space-y-3">
+      <div className="grid grid-cols-2 gap-4">
+        <Field label="Severity">
+          <select className={inputCls} value={value.severity ?? ''}
+            onChange={(e) => set({ severity: e.target.value as InvestigationDraft['severity'] })}>
+            {SEVERITIES.map((s) => <option key={s}>{s}</option>)}
+          </select>
+        </Field>
+        <Field label="Root cause category (6M)">
+          <select className={inputCls} value={value.root_cause_category ?? ''}
+            onChange={(e) => set({ root_cause_category: e.target.value as InvestigationDraft['root_cause_category'] })}>
+            {SIX_M.map((s) => <option key={s}>{s}</option>)}
+          </select>
+        </Field>
+      </div>
+      {value.severity_justification && (
+        <Field label="Severity justification">
+          <textarea rows={2} className={inputCls} value={value.severity_justification.text}
+            onChange={(e) => set({ severity_justification: { ...value.severity_justification!, text: e.target.value } })} />
+        </Field>
+      )}
+      {value.root_cause_hypothesis && (
+        <Field label="Root-cause hypothesis">
+          <textarea rows={2} className={inputCls} value={value.root_cause_hypothesis.text}
+            onChange={(e) => set({ root_cause_hypothesis: { ...value.root_cause_hypothesis!, text: e.target.value } })} />
+        </Field>
+      )}
+      {value.proposed_capa.map((c, i) => (
+        <Field key={i} label={`CAPA ${i + 1} (${c.type})`}>
+          <textarea rows={2} className={inputCls} value={c.action}
+            onChange={(e) => set({
+              proposed_capa: value.proposed_capa.map((x, j) => j === i ? { ...x, action: e.target.value } : x),
+            })} />
+        </Field>
+      ))}
+      <p className="text-xs text-slate-500">Citations stay as the AI gave them; the comparison below the decision shows every field you changed.</p>
+    </div>
+  )
+}
+
+const FIELD_LABELS: Record<string, string> = {
+  severity: 'Severity', severity_justification: 'Severity justification',
+  root_cause_category: 'Root cause (6M)', root_cause_hypothesis: 'Root-cause hypothesis',
+  proposed_capa: 'Proposed CAPA', similar_past_deviations: 'Similar past deviations',
+  insufficient_evidence: 'Abstained', missing_information: 'Missing information', confidence: 'Confidence',
+}
+
+function show(field: string, d: InvestigationDraft | null): React.ReactNode {
+  if (!d) return <span className="text-slate-400">–</span>
+  const v = d[field as keyof InvestigationDraft]
+  if (field === 'severity') return <SeverityBadge severity={d.severity} />
+  if (field === 'proposed_capa') return <ul className="list-disc pl-4">{d.proposed_capa.map((c, i) => <li key={i}>{c.action}</li>)}</ul>
+  if (v && typeof v === 'object' && 'text' in v) return v.text
+  if (Array.isArray(v)) return v.join(', ') || '–'
+  return String(v ?? '–')
+}
+
+function Comparison({ ai, decision }: { ai: InvestigationDraft; decision: NonNullable<DeviationDetail['decision']> }) {
+  const changed = new Set(decision.changed_fields ?? [])
+  const rows = ai.insufficient_evidence
+    ? ['insufficient_evidence', 'missing_information']
+    : ['severity', 'root_cause_category', 'severity_justification', 'root_cause_hypothesis', 'proposed_capa']
+  const color = decision.action === 'reject' ? 'red' : decision.action === 'edit_approve' ? 'amber' : 'green'
+  return (
+    <Card title="AI proposed / Human decided"
+      right={<Badge color={color}>{actionLabel[decision.action]} by {decision.reviewer} · {localTime(decision.created_at)}</Badge>}>
+      {decision.reason && (
+        <p className="text-sm mb-3"><span className="font-medium">Reason: </span>{decision.reason}</p>
+      )}
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-left text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200">
+            <th className="py-2 pr-4 w-48">Field</th><th className="py-2 pr-4">AI proposed</th><th className="py-2">Human decided</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((f) => (
+            <tr key={f} className={`border-b border-slate-100 align-top ${changed.has(f) ? 'bg-amber-50' : ''}`}>
+              <td className="py-2 pr-4 font-medium text-slate-600">{FIELD_LABELS[f]}{changed.has(f) && <span className="ml-1 text-amber-700">(changed)</span>}</td>
+              <td className="py-2 pr-4">{show(f, ai)}</td>
+              <td className="py-2">{decision.action === 'reject' ? <span className="text-red-700">Rejected</span> : show(f, decision.final)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
+  )
+}
+
+function AuditMini({ entries }: { entries: AuditEntry[] }) {
+  return (
+    <ol className="space-y-1.5 text-sm">
+      {entries.map((e) => (
+        <li key={e.seq} className="flex gap-3">
+          <span className="font-mono text-xs text-slate-400 w-10 shrink-0">#{e.seq}</span>
+          <span className="text-slate-500 w-44 shrink-0 whitespace-nowrap">{localTime(e.ts)}</span>
+          <span className="font-medium">{EVENT_LABELS[e.event] ?? e.event}</span>
+          <span className="text-slate-500">by {e.actor}</span>
+          <span className="ml-auto font-mono text-xs text-slate-400" title={e.hash}>{e.hash.slice(0, 12)}…</span>
+        </li>
+      ))}
+    </ol>
+  )
+}

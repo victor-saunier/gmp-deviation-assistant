@@ -25,7 +25,7 @@ M4 (review UI and audit trail) is in progress.
 | `backend/` | Corpus loader, section chunks, hybrid search (BM25 + embeddings, RRF), LLM client, agent; later API | M1–M2 |
 | `prompts/` | Versioned prompts | M2 |
 | `eval/run.py` | Evaluation runner | M3 |
-| `frontend/` | React review UI | M4 |
+| `frontend/` | React review UI (Vite, TypeScript, Tailwind) | M4 |
 
 ## Setup (Windows, PowerShell)
 ```powershell
@@ -115,7 +115,26 @@ support the claim they are attached to. That is why the tool only drafts and a q
 person decides. The cloud comparison
 (Groq `openai/gpt-oss-120b`) is running within the free quota and will be added here.
 
-## Review app API (M4, in progress)
+## Review app (M4, in progress)
+Needs Python (above) and Node.js LTS (`winget install OpenJS.NodeJS.LTS`).
+```powershell
+.\scripts\start.ps1
+```
+This starts the API in a second window and the UI at http://localhost:5173.
+
+- **Deviations**: every recorded deviation with its status, the AI proposal and the decision.
+- **New deviation**: the intake form; saving can start the AI draft straight away.
+- **Review**: the report, the AI draft and the full text of every cited passage side by side
+  (click a citation to highlight its source; the SOP-002 rule line the draft names is marked).
+  The reviewer types their name and approves, edits then approves, or rejects with a reason;
+  the page then shows "AI proposed / Human decided" field by field.
+- **Audit trail**: every entry with its hash, a **Verify chain** button and CSV/JSON export.
+
+### API
+To start only the API:
+```powershell
+.\.venv\Scripts\python -m uvicorn backend.api:create_app --factory --port 8000
+```
 ```powershell
 .\.venv\Scripts\python -m pip install -e ".[dev]"
 .\.venv\Scripts\python -m uvicorn backend.api:create_app --factory --port 8000

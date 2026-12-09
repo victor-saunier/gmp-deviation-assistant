@@ -63,6 +63,15 @@ def test_ai_draft_entry_records_model_prompt_and_passages(make):
     assert entry["payload"]["draft"]["severity"] == "major"
 
 
+def test_similar_past_deviation_is_shown_with_its_description_and_root_cause(make):
+    draft = {**DRAFT, "similar_past_deviations": ["DEV-2024-013"]}
+    client, _ = make(lambda: ScriptedLLM(call("get_document_section",
+                                              {"citation_id": "DEV-2024-013 §4"}),
+                                         call("submit_draft", draft, 1)))
+    passage = client.get(f"/api/deviations/{drafted(client)}").json()["passages"]["DEV-2024-013"]
+    assert "**Root cause**" in passage["text"]
+
+
 @pytest.mark.parametrize("action", ["reject", "edit_approve"])
 def test_reason_is_required_to_edit_or_reject(make, action):
     client, _ = make()
