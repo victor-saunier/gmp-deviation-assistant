@@ -1,0 +1,34 @@
+{
+  "case": "PRACTICE-009",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "Missing facts: observed values (leakage results) and expected values (specification limits) are not stated.",
+      "Contradiction: the report states 'No unit leaked' but then says 'Three units leaked during the test'"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_2",
+    "retrieved": [
+      "SOP-001 §2",
+      "SOP-001 §3",
+      "SOP-001 §5.1"
+    ],
+    "steps": 0,
+    "error": null,
+    "triage": "refused",
+    "cached": false,
+    "prompt_tokens": 1237,
+    "completion_tokens": 435,
+    "latency_s": 13.5
+  }
+}

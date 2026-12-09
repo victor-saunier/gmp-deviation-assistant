@@ -1,0 +1,33 @@
+{
+  "case": "PRACTICE-007",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "Missing facts: the report does not state observed values (e.g., cap tightness measurements) or expected values (e.g., acceptable cap retention force), nor the exact time window for the deviation (only the date is given)."
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_2",
+    "retrieved": [
+      "SOP-001 §2",
+      "SOP-001 §3",
+      "SOP-001 §5.1"
+    ],
+    "steps": 0,
+    "error": null,
+    "triage": "refused",
+    "cached": false,
+    "prompt_tokens": 1327,
+    "completion_tokens": 563,
+    "latency_s": 17.4
+  }
+}
