@@ -44,11 +44,22 @@ How to classify severity:
   and contained: M1.
 - Procedures in the case file can make a fact a rule breach: for example a door that must
   never be propped open, a check that must never be bypassed.
-- E2 ("when in doubt, the higher level") applies only when the facts fit rules at two levels
-  and the report cannot tell which one; say which two rules. If one rule clearly fits, use it.
+- Each rule covers only what it names. m2, m6 and M3 are about EM sampling results
+  (particle counts, settle, contact and air plates) against the SOP-011 §5.4 limits. A room
+  pressure difference, temperature or humidity is not an EM sampling result.
+- E2 applies in two cases: no rule's condition is met (classify major, rule E2, and say why
+  no rule fits), or the facts fit rules at two levels and the report cannot tell which one
+  (the higher level; say which two rules). If one rule clearly fits, use it.
 
 How to classify the root cause: apply the SOP-003 §5.3 tie-break rules in order and name the
 one that decides.
+- Classify the cause, not the symptom (SOP-003 §5.3). An excursion of pressure, temperature
+  or particles caused by what a person did (for example a door left open) is not
+  Environment: tie-break 4 decides. Man if the procedure forbade it, Method if it allowed it.
+- If people did what the procedure says (for example a cleaning or a check done at the
+  required interval) and the defect still happened, the procedure allowed the error: Method.
+- A past deviation is similar when it has the same failure mode or the same cause at the same
+  place (for example the same door or airlock), even if its severity differs.
 
 Two worked examples (past deviations, shortened):
 - DEV-2024-008: the carton coder printed lot and expiry smeared on 40 cartons; the camera,

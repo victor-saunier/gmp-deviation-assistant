@@ -1,0 +1,67 @@
+{
+  "deviation": "DEMO-002",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The pressure difference (4 Pa) did not exceed the action limit (≥10 Pa), and the deviation was contained before product release (SOP-002 §5.1 m2).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The door was propped open due to a facility system failure (HVAC/airlock interlock malfunction), allowing pressure cascade loss.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-005"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Install door closure sensors and automated alerts for propped-open doors",
+        "citations": [
+          "SOP-011 §5.1",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct quarterly training on environmental control procedures",
+        "citations": [
+          "SOP-011 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.1",
+      "SOP-011 §5.4",
+      "SOP-011 §5.3",
+      "DEV-2024-005 §1",
+      "DEV-2024-005 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2025-005 §1",
+      "DEV-2025-005 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 20733,
+    "completion_tokens": 2738,
+    "cached": false,
+    "error": null,
+    "latency_s": 169.0
+  }
+}

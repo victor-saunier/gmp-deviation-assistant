@@ -1,0 +1,69 @@
+{
+  "case": "PRACTICE-008",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "product and batch details",
+      "whether the product was affected by the wet boxes"
+    ],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation was contained before product release, and no patient harm or data integrity issues were reported.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "A facility system failure (e.g., leaking pipe) caused water on the floor, leading to wet boxes.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-008"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate the source of the water leak and repair it immediately.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Document the incident and update the environmental monitoring plan to include floor moisture checks.",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.7",
+      "SOP-009 §5.6",
+      "DEV-2025-008 §1",
+      "DEV-2025-008 §4",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2024-020 §1",
+      "DEV-2024-020 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 11914,
+    "completion_tokens": 1630,
+    "cached": false,
+    "error": null,
+    "latency_s": 93.6
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "judge": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "prompt_version": "judge_v1"
+  },
+  "pairs": [
+    {
+      "id": "PRACTICE-001#1",
+      "case": "PRACTICE-001",
+      "claim": "Error caught by in-process control (electronic counter verification) with no product impact (rule m5)",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule m5 as a defect or error caught by an in-process control (e.g., QA verification) with no product impact, matching the claim."
+    },
+    {
+      "id": "PRACTICE-001#2",
+      "case": "PRACTICE-001",
+      "claim": "Operator made a data entry error without proper documentation",
+      "citation": "SOP-003 §5.3",
+      "verdict": "partial",
+      "reason": "The passage defines the Man root‑cause category, which can include slips or errors, but it does not mention documentation or lack thereof, so it only partially supports the claim."
+    },
+    {
+      "id": "PRACTICE-001#3",
+      "case": "PRACTICE-001",
+      "claim": "corrective action: Operator retrained on GMP data entry protocols and proper correction procedures",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section describes root‑cause categories, not training or corrective actions."
+    },
+    {
+      "id": "PRACTICE-001#4",
+      "case": "PRACTICE-001",
+      "claim": "preventive action: Implement real-time data entry validation checks in batch records",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section explains rule classification, not real‑time validation checks."
+    },
+    {
+      "id": "PRACTICE-002#1",
+      "case": "PRACTICE-002",
+      "claim": "rule m5: A defect or error was caught by an in-process control (vision system) with no product impact.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "Passage defines rule m5 as a defect caught by an in-process control with no product impact."
+    },
+    {
+      "id": "PRACTICE-002#2",
+      "case": "PRACTICE-002",
+      "claim": "The air pressure regulator's failure caused insufficient pressure during housing closure, leading to increased defects.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "Passage only lists root‑cause categories; it does not mention regulator failure or pressure effects."
+    },
+    {
+      "id": "PRACTICE-002#3",
+      "case": "PRACTICE-002",
+      "claim": "corrective action: Replace the faulty air pressure regulator and validate the vision system's defect rate post-repair.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage describes classification rules, not corrective actions such as replacing a regulator or validating a vision system."
+    },
+    {
+      "id": "PRACTICE-002#4",
+      "case": "PRACTICE-002",
+      "claim": "preventive action: Implement additional maintenance checks for pressure regulators in the housing closing press.",
+      "citation": "SOP-002 §5.2",
+      "verdict": "unsupported",
+      "reason": "The cited passage discusses repeat classification, not preventive actions like adding maintenance checks for regulators."
+    },
+    {
+      "id": "PRACTICE-003#1",
+      "case": "PRACTICE-003",
+      "claim": "rule m4: Non-conforming material detected at incoming inspection and quarantined before use.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule m4 as \"Non-conforming material was detected at incoming inspection and quarantined before use,\" matching the claim."
+    },
+    {
+      "id": "PRACTICE-003#2",
+      "case": "PRACTICE-003",
+      "claim": "Supplier's folding machine settings caused text inversion during leaflet folding.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "partial",
+      "reason": "The passage lists wrong machine settings as a root‑cause category (Man), implying such settings can cause defects, but it does not state that the supplier’s settings actually caused the inversion."
+    },
+    {
+      "id": "PRACTICE-003#3",
+      "case": "PRACTICE-003",
+      "claim": "corrective action: Reject the lot and initiate supplier corrective action per the certificate of analysis.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP table describes classification rules, not the specific corrective action of rejecting the lot or initiating supplier corrective action."
+    },
+    {
+      "id": "PRACTICE-003#4",
+      "case": "PRACTICE-003",
+      "claim": "preventive action: Implement additional incoming inspection sampling for leaflet folding defects.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP table does not provide guidance on implementing additional incoming inspection sampling for leaflet folding defects."
+    },
+    {
+      "id": "PRACTICE-004#1",
+      "case": "PRACTICE-004",
+      "claim": "C1: A defect (underreported doses) that could harm patients has reached released product (batches HV27A-0062/HV27A-0071)",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule C1, which matches the claim that a defect that can harm patients has reached released product."
+    },
+    {
+      "id": "PRACTICE-004#2",
+      "case": "PRACTICE-004",
+      "claim": "The dose-accuracy balance BAL-04 was out of tolerance as found, leading to underreported delivered doses",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The passage only defines root‑cause categories and does not state that the balance was out of tolerance or that it caused underreported doses."
+    },
+    {
+      "id": "PRACTICE-004#3",
+      "case": "PRACTICE-004",
+      "claim": "corrective action: Recalibrate BAL-04 and validate its accuracy against a traceable standard",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "passage does not mention recalibration or validation"
+    },
+    {
+      "id": "PRACTICE-004#4",
+      "case": "PRACTICE-004",
+      "claim": "corrective action: Recalibrate BAL-04 and validate its accuracy against a traceable standard",
+      "citation": "SOP-003 §5.3",
+      "verdict": "partial",
+      "reason": "passage identifies measurement issue but not corrective action"
+    },
+    {
+      "id": "PRACTICE-004#5",
+      "case": "PRACTICE-004",
+      "claim": "corrective action: Conduct a retrospective review of release test data for HV27A-0062/HV27A-0071 using a secondary reference standard",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP-002 §5.1 passage only defines classification rules and does not mention retrospective review or secondary reference standards."
+    },
+    {
+      "id": "PRACTICE-004#6",
+      "case": "PRACTICE-004",
+      "claim": "preventive action: Implement additional calibration checks for critical dose-accuracy instruments every 6 months",
+      "citation": "SOP-002 §5.2",
+      "verdict": "unsupported",
+      "reason": "The cited SOP-002 §5.2 passage discusses repeat classification, not calibration checks."
+    },
+    {
+      "id": "PRACTICE-004#7",
+      "case": "PRACTICE-004",
+      "claim": "preventive action: Implement additional calibration checks for critical dose-accuracy instruments every 6 months",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP-003 §5.3 passage defines root‑cause categories, not preventive calibration actions."
+    },
+    {
+      "id": "PRACTICE-005#1",
+      "case": "PRACTICE-005",
+      "claim": "rule M6: TOR budget or storage temperature limit was exceeded or not monitored",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule M6 and its criteria, matching the claim."
+    },
+    {
+      "id": "PRACTICE-005#2",
+      "case": "PRACTICE-005",
+      "claim": "Compressor failure caused temperature excursion",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The passage lists root‑cause categories but does not state that compressor failure caused the temperature excursion."
+    },
+    {
+      "id": "PRACTICE-005#3",
+      "case": "PRACTICE-005",
+      "claim": "corrective action: Repair compressor and install backup cooling system",
+      "citation": "SOP-002 §5.2",
+      "verdict": "unsupported",
+      "reason": "The passage discusses classification levels, not corrective actions such as repairing the compressor or installing backup cooling."
+    },
+    {
+      "id": "PRACTICE-005#4",
+      "case": "PRACTICE-005",
+      "claim": "preventive action: Implement daily compressor status checks and spare part inventory",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage discusses root‑cause categories, not daily compressor checks or spare part inventory."
+    },
+    {
+      "id": "PRACTICE-006#1",
+      "case": "PRACTICE-006",
+      "claim": "The deviation falls under rule m6: Missed or invalid EM samples at non-critical locations within a single sampling round.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule m6 as \"Missed or invalid EM samples at non‑critical locations, within a single sampling round,\" matching the claim."
+    },
+    {
+      "id": "PRACTICE-006#2",
+      "case": "PRACTICE-006",
+      "claim": "The technician skipped the NC-07 line due to a procedural oversight or lack of attention during the sampling round.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "partial",
+      "reason": "The passage lists the root‑cause category \"Man\" for attention slips, but it does not state that the technician actually skipped the line due to oversight, so it only partially supports the claim."
+    },
+    {
+      "id": "PRACTICE-006#3",
+      "case": "PRACTICE-006",
+      "claim": "preventive action: Implement a checklist reminder for EM technicians during sampling rounds to ensure all locations are sampled.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage describes root‑cause categories, not a recommendation for checklists or preventive actions."
+    },
+    {
+      "id": "PRACTICE-006#4",
+      "case": "PRACTICE-006",
+      "claim": "corrective action: Re-train EM technicians on sampling plan adherence and the criticality of non-critical locations.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage explains root‑cause categories, not a directive to retrain technicians."
+    },
+    {
+      "id": "PRACTICE-007#1",
+      "case": "PRACTICE-007",
+      "claim": "M4: Unvalidated method used (manual cap pressing without approved rework instruction) with contained product",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines M4 as an unvalidated method, matching the claim."
+    },
+    {
+      "id": "PRACTICE-007#2",
+      "case": "PRACTICE-007",
+      "claim": "Unvalidated rework method in WI-ASM-02 step 7 allowed manual cap pressing without documented procedure",
+      "citation": "SOP-003 §5.3",
+      "verdict": "partial",
+      "reason": "The passage identifies missing or unclear procedures as a Method root cause, but does not explicitly state the method was unvalidated."
+    },
+    {
+      "id": "PRACTICE-007#3",
+      "case": "PRACTICE-007",
+      "claim": "corrective action: Suspend WI-ASM-02 step 7 until rework procedures are validated",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "The passage identifies rule M4 (unvalidated method or rework) indicating a major deviation, but it does not explicitly state that the corrective action should be to suspend step 7."
+    },
+    {
+      "id": "PRACTICE-007#4",
+      "case": "PRACTICE-007",
+      "claim": "preventive action: Update WI-ASM-02 to include validated rework instructions for loose rear caps",
+      "citation": "SOP-003 §5.3",
+      "verdict": "supported",
+      "reason": "The passage defines the Method root‑cause category as covering missing, wrong, unclear or not updated procedures, supporting the need to update WI‑ASM‑02 with validated rework instructions."
+    }
+  ]
+}

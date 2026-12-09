@@ -1,0 +1,76 @@
+{
+  "case": "PRACTICE-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M6 applies: a GMP data item (temperature monitoring) was lost, and the TOR budget was exceeded, requiring product hold.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The compressor failure caused the temperature excursion, which is a machine malfunction.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-019"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the compressor in CR-2 and install redundant cooling systems",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-012 §5.7"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time temperature alerts for cold rooms",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-007 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Verify TOR budget calculations for affected batches",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-009 §5.6"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-009 §5.6",
+      "SOP-012 §5.7",
+      "DEV-2025-019 §1",
+      "DEV-2025-019 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12054,
+    "completion_tokens": 1206,
+    "cached": false,
+    "error": null,
+    "latency_s": 60.9
+  }
+}
