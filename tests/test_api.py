@@ -1,0 +1,218 @@
+"""Review app API and audit trail, with a temporary database and a scripted fake LLM:
+no network, no embedding model. FastAPI's test client runs the background draft at once."""
+import json
+import sqlite3
+
+import pytest
+from fastapi.testclient import TestClient
+
+from backend import audit, db
+from backend.api import create_app
+from tests.test_agent import DRAFT, READ, ScriptedLLM, call
+
+INTAKE = {"date": "2026-02-10", "area": "packaging", "product": "HX-Pen 1.0 mL",
+          "batch": "HV26B-0371", "reporter": "Packaging operator",
+          "description": "3 of 20 cartons had a smeared, unreadable expiry date.",
+          "immediate_actions": "Line stopped, cartons on hold."}
+
+
+def good_run():
+    return ScriptedLLM(READ, call("submit_draft", DRAFT, 1))
+
+
+@pytest.fixture
+def make(tmp_path):
+    """make(llm_factory) -> (client, database path)."""
+    def factory(llm_factory=good_run):
+        path = str(tmp_path / "app.db")
+        return TestClient(create_app(path, llm_factory=llm_factory)), path
+    return factory
+
+
+def drafted(client):
+    dev = client.post("/api/deviations", json=INTAKE).json()
+    assert client.post(f"/api/deviations/{dev['id']}/investigate").status_code == 202
+    return dev["id"]
+
+
+def test_full_flow_and_the_chain_verifies(make):
+    client, _ = make()
+    dev_id = drafted(client)
+    detail = client.get(f"/api/deviations/{dev_id}").json()
+    assert detail["deviation"]["status"] == "draft_ready"
+    assert detail["draft"]["draft"]["severity"] == "major"
+    assert detail["draft"]["run"]["prompt_version"] == "investigation_v3"
+    assert "SOP-002 §5.1" in detail["passages"]  # cited passage text for the side-by-side view
+    r = client.post(f"/api/deviations/{dev_id}/decision",
+                    json={"reviewer": "A. Martin", "action": "approve"})
+    assert r.status_code == 201
+    events = [e["event"] for e in client.get("/api/audit").json()]
+    assert events == ["deviation_created", "ai_draft_started", "ai_draft_created",
+                      "review_decision"]
+    assert client.get("/api/audit/verify").json() == {"ok": True, "checked": 4,
+                                                       "broken_seq": None, "problem": None}
+
+
+def test_ai_draft_entry_records_model_prompt_and_passages(make):
+    client, _ = make()
+    dev_id = drafted(client)
+    entry = client.get("/api/audit", params={"deviation_id": dev_id}).json()[2]
+    assert entry["actor"] == "AI (fake fake-model)"
+    assert entry["payload"]["prompt_version"] == "investigation_v3"
+    assert "SOP-002 §5.1" in entry["payload"]["retrieved"]
+    assert entry["payload"]["draft"]["severity"] == "major"
+
+
+@pytest.mark.parametrize("action", ["reject", "edit_approve"])
+def test_reason_is_required_to_edit_or_reject(make, action):
+    client, _ = make()
+    dev_id = drafted(client)
+    body = {"reviewer": "A. Martin", "action": action, "final": DRAFT}
+    assert client.post(f"/api/deviations/{dev_id}/decision", json=body).status_code == 422
+    body["reason"] = "   "  # blank is not a reason
+    assert client.post(f"/api/deviations/{dev_id}/decision", json=body).status_code == 422
+
+
+def test_reviewer_name_is_required(make):
+    client, _ = make()
+    dev_id = drafted(client)
+    r = client.post(f"/api/deviations/{dev_id}/decision", json={"reviewer": " ",
+                                                                "action": "approve"})
+    assert r.status_code == 422
+
+
+def test_edit_keeps_the_ai_proposal_next_to_the_human_decision(make):
+    client, _ = make()
+    dev_id = drafted(client)
+    edited = {**DRAFT, "severity": "critical"}
+    r = client.post(f"/api/deviations/{dev_id}/decision", json={
+        "reviewer": "A. Martin", "action": "edit_approve", "final": edited,
+        "reason": "Unreadable expiry date on released cartons is critical (rule C2)."})
+    assert r.status_code == 201
+    detail = client.get(f"/api/deviations/{dev_id}").json()
+    assert detail["draft"]["draft"]["severity"] == "major"  # AI proposal unchanged
+    assert detail["decision"]["final"]["severity"] == "critical"
+    assert detail["decision"]["changed_fields"] == ["severity"]
+
+
+def test_reject_then_a_new_draft_can_be_started(make):
+    client, _ = make()
+    dev_id = drafted(client)
+    client.post(f"/api/deviations/{dev_id}/decision", json={
+        "reviewer": "A. Martin", "action": "reject", "reason": "Wrong root cause."})
+    assert client.get(f"/api/deviations/{dev_id}").json()["deviation"]["status"] == "rejected"
+    assert client.post(f"/api/deviations/{dev_id}/investigate").status_code == 202
+    detail = client.get(f"/api/deviations/{dev_id}").json()
+    assert detail["deviation"]["status"] == "draft_ready"
+    assert detail["decision"] is None  # the new draft waits for its own review
+
+
+def test_no_second_decision_and_no_draft_while_approved(make):
+    client, _ = make()
+    dev_id = drafted(client)
+    approve = {"reviewer": "A. Martin", "action": "approve"}
+    assert client.post(f"/api/deviations/{dev_id}/decision", json=approve).status_code == 201
+    assert client.post(f"/api/deviations/{dev_id}/decision", json=approve).status_code == 409
+    assert client.post(f"/api/deviations/{dev_id}/investigate").status_code == 409
+
+
+def test_failed_ai_run_is_recorded_and_can_be_retried(make):
+    def broken():
+        raise RuntimeError("Ollama is not running")
+    client, _ = make(llm_factory=broken)
+    dev_id = drafted(client)
+    detail = client.get(f"/api/deviations/{dev_id}").json()
+    assert detail["deviation"]["status"] == "draft_failed"
+    assert "Ollama is not running" in detail["draft"]["error"]
+    assert detail["audit"][-1]["event"] == "ai_draft_failed"
+    assert client.post(f"/api/deviations/{dev_id}/investigate").status_code == 202
+
+
+def test_missing_intake_fields_are_refused(make):
+    client, _ = make()
+    assert client.post("/api/deviations", json={**INTAKE, "reporter": ""}).status_code == 422
+    assert client.post("/api/deviations", json={**INTAKE, "date": "soon"}).status_code == 422
+
+
+def test_list_shows_ai_proposal_and_decision(make):
+    client, _ = make()
+    dev_id = drafted(client)
+    client.post(f"/api/deviations/{dev_id}/decision", json={
+        "reviewer": "A. Martin", "action": "reject", "reason": "Wrong root cause."})
+    [row] = client.get("/api/deviations").json()
+    assert (row["id"], row["ai_severity"], row["decision"]) == (dev_id, "major", "reject")
+    assert dev_id.startswith("DEV-") and dev_id.endswith("-001")
+
+
+def test_audit_log_refuses_update_and_delete(make):
+    client, path = make()
+    drafted(client)
+    with db.connect(path) as con:
+        for sql in ("UPDATE audit_log SET actor = 'someone else' WHERE seq = 1",
+                    "DELETE FROM audit_log WHERE seq = 1"):
+            with pytest.raises(sqlite3.IntegrityError, match="append-only"):
+                con.execute(sql)
+
+
+def tamper(path, sql):
+    """What someone with direct access to the database file could do: drop the triggers,
+    change history, put the triggers back."""
+    with db.connect(path) as con:
+        con.execute("DROP TRIGGER audit_no_update")
+        con.execute("DROP TRIGGER audit_no_delete")
+        con.execute(sql)
+    db.init(path)
+
+
+def test_tampering_with_an_old_entry_is_detected(make):
+    client, path = make()
+    dev_id = drafted(client)
+    client.post(f"/api/deviations/{dev_id}/decision",
+                json={"reviewer": "A. Martin", "action": "approve"})
+    with db.connect(path) as con:
+        payload = json.loads(con.execute(
+            "SELECT payload_json FROM audit_log WHERE seq = 3").fetchone()[0])
+    payload["draft"]["severity"] = "minor"  # rewrite what the AI proposed
+    tamper(path, "UPDATE audit_log SET payload_json = '"
+           + json.dumps(payload).replace("'", "''") + "' WHERE seq = 3")
+    result = client.get("/api/audit/verify").json()
+    assert result == {"ok": False, "checked": 2, "broken_seq": 3,
+                      "problem": "its content was changed after it was written"}
+
+
+def test_tampering_even_with_a_recomputed_hash_breaks_the_next_link(make):
+    client, path = make()
+    dev_id = drafted(client)
+    client.post(f"/api/deviations/{dev_id}/decision",
+                json={"reviewer": "A. Martin", "action": "approve"})
+    with db.connect(path) as con:
+        entry = audit.entries(con)[0]
+    entry["actor"] = "someone else"
+    tamper(path, f"UPDATE audit_log SET actor = 'someone else', hash = '{audit.entry_hash(entry)}'"
+           " WHERE seq = 1")
+    result = client.get("/api/audit/verify").json()
+    assert (result["ok"], result["broken_seq"]) == (False, 2)
+    assert result["problem"] == "its link to the previous entry does not match"
+
+
+def test_deleted_entry_is_detected(make):
+    client, path = make()
+    drafted(client)
+    tamper(path, "DELETE FROM audit_log WHERE seq = 2")
+    result = client.get("/api/audit/verify").json()
+    assert (result["ok"], result["broken_seq"]) == (False, 3)
+
+
+def test_export_csv_and_json(make):
+    client, _ = make()
+    drafted(client)
+    csv_text = client.get("/api/audit/export", params={"format": "csv"}).text
+    assert csv_text.splitlines()[0] == "seq,ts,actor,event,deviation_id,payload,prev_hash,hash"
+    assert len(json.loads(client.get("/api/audit/export").text)) == 3
+
+
+def test_eval_results_lists_the_committed_runs(make):
+    client, _ = make()
+    runs = {r["run"]["prompt_version"]: r for r in client.get("/api/eval/results").json()
+            if r["run"]["provider"] == "ollama"}
+    assert runs["investigation_v3"]["summary"]["severity_accuracy"]["hits"] == 15
