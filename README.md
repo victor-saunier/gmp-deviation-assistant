@@ -13,8 +13,8 @@ audit trail. The project's core is a measured evaluation on a held-out test set.
 > It is **not** a validated system and makes no compliance claim.
 
 ## Status
-Work in progress. M0 (data), M1 (retrieval), M2 (agent) and M3 (evaluation) are done;
-M4 (review UI and audit trail) is in progress.
+M0 (data), M1 (retrieval), M2 (agent), M3 (evaluation) and M4 (review UI and audit trail)
+are done. Next: improving draft quality (prompt v4) and a second model run.
 
 ## Repository layout
 | Path | Content | Milestone |
@@ -115,7 +115,7 @@ support the claim they are attached to. That is why the tool only drafts and a q
 person decides. The cloud comparison
 (Groq `openai/gpt-oss-120b`) is running within the free quota and will be added here.
 
-## Review app (M4, in progress)
+## Review app (M4)
 Needs Python (above) and Node.js LTS (`winget install OpenJS.NodeJS.LTS`).
 ```powershell
 .\scripts\start.ps1
@@ -130,6 +130,16 @@ This starts the API in a second window and the UI at http://localhost:5173.
   the page then shows "AI proposed / Human decided" field by field.
 - **Audit trail**: every entry with its hash, a **Verify chain** button and CSV/JSON export.
 - **Evaluation**: the v1 / v2 / v3 results table from `eval/results/`.
+
+When editing, the reviewer can also change the citations (only existing corpus sections are
+accepted). A recorded decision is never overwritten: **Correct this decision** adds a new,
+reasoned decision that supersedes it, and both stay on record and in the audit trail.
+
+| Deviations | Review: AI proposed / Human decided |
+|---|---|
+| ![Deviations list](docs/img/m4-list.png) | ![Review page](docs/img/m4-review.png) |
+| **Audit trail: chain verified** | **Evaluation results** |
+| ![Audit trail](docs/img/m4-audit.png) | ![Evaluation](docs/img/m4-results.png) |
 
 ### Prepare a demo
 Stop the API first (the database file is in use while it runs), then:
