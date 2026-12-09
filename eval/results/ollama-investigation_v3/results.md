@@ -12,6 +12,7 @@
 | Median latency, live runs (s) | 66.5 |
 | Mean tokens per draft (prompt / completion) | 13415 / 2143.533 |
 | Citation support rate (judge: `openai/gpt-oss-20b`, `judge_v1`) | 24/107 (22%); partial 15, unsupported 68 |
+| Judge vs spot-check sheet | 15/20 agree |
 
 30 cases. One case is about 3 points: small gaps are noise.
 

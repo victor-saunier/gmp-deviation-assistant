@@ -13,7 +13,8 @@ audit trail. The project's core is a measured evaluation on a held-out test set.
 > It is **not** a validated system and makes no compliance claim.
 
 ## Status
-Work in progress. M0 (data), M1 (retrieval) and M2 (agent) are done; M3 (evaluation) is in progress.
+Work in progress. M0 (data), M1 (retrieval), M2 (agent) and M3 (evaluation) are done;
+M4 (review UI and audit trail) is in progress.
 
 ## Repository layout
 | Path | Content | Milestone |
@@ -91,6 +92,8 @@ Citation support judged by `openai/gpt-oss-20b`. With 30 cases, one case is abou
 | Required-document recall | 0.32 | 0.39 | 0.56 |
 | Citation support rate | 9/87 (10 %) | 17/83 (20 %) | 24/107 (22 %) |
 | Median time per case | 94 s | 94 s | 67 s |
+| Similar past deviations found (recall) | 0.26 | 0.31 | 0.00 |
+| Judge vs spot-check sheet, 20 pairs (second-model check) | – | – | 15/20 agree |
 
 v2 tells the model its step budget and to read a section before citing an ID it only saw
 inside another passage. v3 gives the core severity and 6M rules up front, sends a draft back
@@ -98,6 +101,12 @@ if its severity has no rule ID, and adds two worked examples. Each prompt was ch
 3 demo deviations and 8 practice cases (`examples/practice/`), never on eval cases; every
 version was run once on the eval set and all versions are reported. On the practice cases v3
 went from 5/7 to 6/7 on severity and 4/7 to 6/7 on root cause.
+
+The spot-check sheet for v3 was labelled by a second model (Claude), not by a person, so it
+is a second-model check of the judge, not a human review. It agreed with the judge on 15 of
+20 pairs; the judge was more lenient in all 5 disagreements. A human-labelled sheet is planned.
+With v3 the agent rarely searches past deviations (2 of 30 cases), which is why similar-deviation
+recall is 0.0; this is the first thing to improve.
 
 Reading the results: v3 fixed most root-cause errors and every failed run. Most remaining
 severity errors rate the deviation one level too low (7 of 9: major as minor, or critical
