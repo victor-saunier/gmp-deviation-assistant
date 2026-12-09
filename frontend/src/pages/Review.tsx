@@ -70,6 +70,9 @@ export default function Review() {
 
       {ai && d.status === 'draft_ready' && <DecisionForm id={d.id} ai={ai} retrieved={draft?.run.retrieved ?? []} onDone={load} />}
       {ai && decision && <Comparison ai={ai} decision={decision} />}
+      {ai && decision && ['approved', 'rejected'].includes(d.status) && draft && decision.draft_id === draft.id && (
+        <CorrectDecision id={d.id} ai={ai} decision={decision} retrieved={draft.run.retrieved ?? []} onDone={load} />
+      )}
 
       <Card title="Audit trail for this deviation"
         right={<Link to="/audit" className="text-xs text-blue-700 hover:underline">Full audit trail →</Link>}>
@@ -236,21 +239,46 @@ function PassagePanel({ passages, selected, onSelect, highlight }:
   )
 }
 
-function DecisionForm({ id, ai, retrieved, onDone }: { id: string; ai: InvestigationDraft; retrieved: string[]; onDone: () => void }) {
+function CorrectDecision({ id, ai, decision, retrieved, onDone }: {
+  id: string; ai: InvestigationDraft; decision: NonNullable<DeviationDetail['decision']>; retrieved: string[]; onDone: () => void
+}) {
+  const [open, setOpen] = useState(false)
+  if (!open) {
+    return (
+      <div className="flex items-center justify-between rounded border border-slate-200 bg-white px-4 py-3 text-sm">
+        <span className="text-slate-600">
+          A recorded decision is never changed. If it contains a mistake, record a correction: a new decision with a reason
+          that supersedes it. Both stay in the record and the audit trail.
+        </span>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Correct this decision</Button>
+      </div>
+    )
+  }
+  return (
+    <DecisionForm id={id} ai={ai} retrieved={retrieved} onDone={() => { setOpen(false); onDone() }} onCancel={() => setOpen(false)}
+      correction={{ id: decision.id, action: decision.action, final: decision.final }} />
+  )
+}
+
+function DecisionForm({ id, ai, retrieved, onDone, correction, onCancel }: {
+  id: string; ai: InvestigationDraft; retrieved: string[]; onDone: () => void
+  correction?: { id: number; action: Action; final: InvestigationDraft | null }; onCancel?: () => void
+}) {
   const [reviewer, setReviewer] = useState('')
-  const [action, setAction] = useState<Action>('approve')
+  const [action, setAction] = useState<Action>(correction?.action ?? 'approve')
   const [reason, setReason] = useState('')
-  const [edited, setEdited] = useState<InvestigationDraft>(() => structuredClone(ai))
+  const [edited, setEdited] = useState<InvestigationDraft>(() => structuredClone(correction?.final ?? ai))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const needsReason = action !== 'approve'
+  const needsReason = action !== 'approve' || !!correction
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setBusy(true)
     setError('')
     try {
-      await api.decide(id, { reviewer, action, reason, ...(action === 'edit_approve' ? { final: edited } : {}) })
+      await api.decide(id, { reviewer, action, reason, ...(action === 'edit_approve' ? { final: edited } : {}),
+        ...(correction ? { corrects: correction.id } : {}) })
       onDone()
     } catch (err) {
       setError(err instanceof ApiError ? err.message : String(err))
@@ -268,7 +296,10 @@ function DecisionForm({ id, ai, retrieved, onDone }: { id: string; ai: Investiga
 
   return (
     <form onSubmit={submit}>
-      <Card title="Reviewer decision" right={<span className="text-xs text-slate-500">A qualified person decides; the AI draft stays on record unchanged</span>}>
+      <Card title={correction ? `Correct decision #${correction.id}` : 'Reviewer decision'}
+        right={<span className="text-xs text-slate-500">{correction
+          ? 'Starts from the recorded decision; the reason for the correction is required'
+          : 'A qualified person decides; the AI draft stays on record unchanged'}</span>}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
           {choices.map(([value, label, help]) => (
             <label key={value} className={`rounded border p-3 cursor-pointer ${action === value ? 'border-blue-400 bg-blue-50' : 'border-slate-200'}`}>
@@ -296,8 +327,9 @@ function DecisionForm({ id, ai, retrieved, onDone }: { id: string; ai: Investiga
         </div>
         <div className="mt-4 flex items-center justify-end gap-3">
           <ErrorBox>{error}</ErrorBox>
+          {onCancel && <Button type="button" variant="secondary" onClick={onCancel}>Cancel</Button>}
           <Button type="submit" variant={action === 'reject' ? 'danger' : 'primary'} disabled={busy}>
-            {busy && <Spinner />} Record decision
+            {busy && <Spinner />} {correction ? 'Record correction' : 'Record decision'}
           </Button>
         </div>
       </Card>
@@ -393,6 +425,9 @@ function Comparison({ ai, decision }: { ai: InvestigationDraft; decision: NonNul
   return (
     <Card title="AI proposed / Human decided"
       right={<Badge color={color}>{actionLabel[decision.action]} by {decision.reviewer} · {localTime(decision.created_at)}</Badge>}>
+      {decision.corrects_id && (
+        <p className="text-sm mb-2"><Badge color="blue">Correction</Badge> supersedes decision #{decision.corrects_id} (shown below).</p>
+      )}
       {decision.reason && (
         <p className="text-sm mb-3"><span className="font-medium">Reason: </span>{decision.reason}</p>
       )}
@@ -412,6 +447,20 @@ function Comparison({ ai, decision }: { ai: InvestigationDraft; decision: NonNul
           ))}
         </tbody>
       </table>
+      {!!decision.history?.length && (
+        <div className="mt-4 border-t border-slate-200 pt-3">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Superseded decisions (kept on record)</h3>
+          <ul className="space-y-1.5 text-sm text-slate-500">
+            {decision.history.map((h) => (
+              <li key={h.id}>
+                <span className="font-mono text-xs">#{h.id}</span> {actionLabel[h.action]} by {h.reviewer} · {localTime(h.created_at)}
+                {h.final && <> · <span className="line-through">{h.final.severity ?? 'abstained'} / {h.final.root_cause_category ?? '–'}</span></>}
+                {h.reason && <> · reason: {h.reason}</>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </Card>
   )
 }

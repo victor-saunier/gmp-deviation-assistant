@@ -45,7 +45,8 @@ CREATE TABLE IF NOT EXISTS decisions (
     action TEXT NOT NULL,                -- approve, edit_approve, reject
     reason TEXT,
     final_json TEXT,                     -- what the human approved (NULL when rejected)
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    corrects_id INTEGER REFERENCES decisions(id)  -- set when this decision corrects an earlier one
 );
 CREATE TABLE IF NOT EXISTS audit_log (
     seq INTEGER PRIMARY KEY,             -- 1, 2, 3, ... in order of writing
@@ -99,6 +100,10 @@ def init(path):
     with connect(path) as con:
         con.execute("PRAGMA journal_mode = WAL")  # readers don't block the drafting thread
         con.executescript(SCHEMA)
+        columns = {r["name"] for r in con.execute("PRAGMA table_info(decisions)")}
+        if "corrects_id" not in columns:  # databases created before decision corrections
+            con.execute("ALTER TABLE decisions ADD COLUMN corrects_id INTEGER "
+                        "REFERENCES decisions(id)")
 
 
 def now():

@@ -50,6 +50,10 @@ class DecisionIn(BaseModel):
     reason: str = ""
     final: InvestigationDraft | None = Field(
         default=None, description="The edited draft; only for edit_approve")
+    corrects: int | None = Field(
+        default=None, description="ID of the recorded decision this one corrects. A recorded "
+        "decision is never changed: a correction is a new decision, with a reason, that "
+        "supersedes it; both stay in the record and the audit trail.")
 
     @field_validator("reviewer", "reason", mode="before")
     @classmethod
@@ -180,6 +184,10 @@ def create_app(db_path=None, llm_factory=LLM):
             decision = _decision(latest(con, "decisions", deviation_id))
             if decision and draft and decision["draft_id"] != draft["id"]:
                 decision = None  # a newer AI draft is waiting for review
+            if decision:  # earlier decisions this one corrected, newest first
+                decision["history"] = [_decision(r) for r in con.execute(
+                    "SELECT * FROM decisions WHERE draft_id = ? AND id < ? ORDER BY id DESC",
+                    (decision["draft_id"], decision["id"]))]
             ai = (draft or {}).get("draft")
             final = (decision or {}).get("final")
             if decision and ai and final:
@@ -227,6 +235,8 @@ def create_app(db_path=None, llm_factory=LLM):
     def decide(deviation_id: str, body: DecisionIn):
         if body.action in ("edit_approve", "reject") and not body.reason:
             raise HTTPException(422, "a reason is required to edit or reject a draft")
+        if body.corrects and not body.reason:
+            raise HTTPException(422, "a reason is required to correct a decision")
         if body.action == "edit_approve" and body.final is None:
             raise HTTPException(422, "edit_approve needs the edited draft in 'final'")
         if body.final:  # the reviewer may change citations, but only to sections that exist
@@ -237,26 +247,38 @@ def create_app(db_path=None, llm_factory=LLM):
                 raise HTTPException(422, f"unknown citation IDs: {', '.join(unknown)}")
         with db.transaction(path) as con:
             row = get_row(con, deviation_id)
-            if row["status"] != "draft_ready":
-                raise HTTPException(409, f"nothing to review: status is {row['status']}")
             draft = _draft(latest(con, "drafts", deviation_id))
+            previous = _decision(latest(con, "decisions", deviation_id))
+            if body.corrects:
+                if (row["status"] not in ("approved", "rejected") or not previous
+                        or previous["id"] != body.corrects or previous["draft_id"] != draft["id"]):
+                    raise HTTPException(409, "only the latest decision on the current draft "
+                                        "can be corrected")
+            elif row["status"] != "draft_ready":
+                raise HTTPException(409, f"nothing to review: status is {row['status']}")
             ai = draft["draft"]
             final = {"approve": ai, "reject": None,
                      "edit_approve": body.final.model_dump(mode="json") if body.final else None
                      }[body.action]
             cur = con.execute("INSERT INTO decisions (deviation_id, draft_id, reviewer, action, "
-                              "reason, final_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                              "reason, final_json, created_at, corrects_id) "
+                              "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                               (deviation_id, draft["id"], body.reviewer, body.action,
                                body.reason or None,
                                json.dumps(final, ensure_ascii=False) if final else None,
-                               db.now()))
+                               db.now(), body.corrects))
             status = "rejected" if body.action == "reject" else "approved"
             con.execute("UPDATE deviations SET status = ? WHERE id = ?", (status, deviation_id))
             payload = {"decision_id": cur.lastrowid, "draft_id": draft["id"],
                        "action": body.action, "reason": body.reason or None,
                        "changed_fields": _changed_fields(ai, final) if final else None,
                        "final": final}
-            audit.append(con, body.reviewer, "review_decision", deviation_id, payload)
+            if body.corrects:
+                payload["corrects_decision_id"] = body.corrects
+                payload["previous_action"] = previous["action"]
+            audit.append(con, body.reviewer,
+                         "decision_corrected" if body.corrects else "review_decision",
+                         deviation_id, payload)
             return _decision(con.execute("SELECT * FROM decisions WHERE id = ?",
                                          (cur.lastrowid,)).fetchone())
 
