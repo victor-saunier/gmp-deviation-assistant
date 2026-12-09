@@ -1,0 +1,28 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2025 on purpose: DEV-2025-001 is 8 months before (rule E1).
+id: PRACTICE-012
+fictional: true
+date: 2025-09-16
+area: assembly
+product: HX-Pen 2.25 mL
+batch: HV25I-0291
+reporter: Shift leader
+description: >
+  The assembly room temperature rose above 25 °C from 13:20 to 13:55, with a maximum
+  of 26.4 °C (room limit 18–25 °C), while Line 1 was assembling batch HV25I-0291. The
+  room temperature alarm sounded at 13:20. Facility maintenance found compressor 1 of
+  the assembly-room HVAC unit stopped: its start capacitor had failed, as in January.
+immediate_actions: >
+  The 3 open trays of syringes were returned to the cold room at 13:30; assembly went on
+  with closed trays only. The capacitor was replaced and the room was at 22.8 °C by
+  14:30. The TOR calculation shows every unit within the 4-hour allowance and the
+  72-hour budget; the room never exceeded 30 °C.
+expected:
+  severity: major
+  root_cause_category: Environment
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-007]
+  expected_similar: [DEV-2025-001]
+  rationale: >
+    Base rule SOP-002 §5.1 m7: a temperature excursion where the product stayed within its validated limits and TOR budget (minor). But DEV-2025-001 (2025-01-09, 8 months before) had the same failure mode (assembly room above 25 °C) and the same root cause (failed start capacitor of HVAC compressor 1, Environment): a repeat, so rule E1 (SOP-002 §5.2) raises it one level to major. SOP-003 §5.3 tie-break 2: a facility system (HVAC) is Environment.

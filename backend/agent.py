@@ -13,17 +13,23 @@ import yaml
 from pydantic import ValidationError
 
 from backend import case_file, triage
+from backend.corpus import load
 from backend.llm import LLM, ROOT
 from backend.schema import SUBMIT_DRAFT, InvestigationDraft
 from backend.tools import SPECS, get_document_section, run_tool
 
 PROMPT_VERSION = "investigation_v3"  # default; PROMPT_VERSION in .env picks another
 VERSIONS = ("investigation_v3", "investigation_v4", "investigation_v4_1",  # v4_1: abstention
-            "investigation_v4_2", "investigation_v4_3")
+            "investigation_v4_2", "investigation_v4_3", "investigation_v4_4")
 # v4: code also reads the area's process SOP and the closest past deviations up front
 CASE_FILE_FROM = "investigation_v4"
 # v4.2: a separate "may I draft?" call comes first (backend/triage.py); v4.3 narrows it
-TRIAGE = {"investigation_v4_2": "triage_v1", "investigation_v4_3": "triage_v2"}
+TRIAGE = {"investigation_v4_2": "triage_v1", "investigation_v4_3": "triage_v2",
+          "investigation_v4_4": "triage_v2"}
+# v4.4: code checks what a documented rule decides: the E1 repeat window and cause, the
+# product scope of SOP-001 §2
+CODE_CHECKS_FROM = "investigation_v4_4"
+DEV_ID = re.compile(r"\bDEV-\d{4}-\d{3}\b")
 # v3: every case needs these, so they are given up front instead of costing search steps
 CORE_SECTIONS = ("SOP-002 §5.1", "SOP-002 §5.2", "SOP-003 §5.3")
 RULE_ID = re.compile(r"\b(C[1-4]|M[1-7]|m[1-7]|E[12])\b")  # SOP-002 §5.1 and §5.2 rule IDs
@@ -44,6 +50,48 @@ def prompt_version():
 
 def has_case_file(version):
     return VERSIONS.index(version) >= VERSIONS.index(CASE_FILE_FROM)
+
+
+def has_code_checks(version):
+    return VERSIONS.index(version) >= VERSIONS.index(CODE_CHECKS_FROM)
+
+
+def out_of_scope(intake):
+    """v4.4: SOP-001 §2 covers the two HX-Pen products only. A product field naming anything
+    else is refused by code; empty, 'n/a' or 'null' (a component, material) is left to triage."""
+    product = intake.get("product")
+    if (isinstance(product, str) and product.strip().lower() not in ("", "n/a", "null")
+            and "hx-pen" not in product.lower()):
+        return (f"Product '{product}' is not covered by the site's procedures (SOP-001 §2 "
+                "covers HX-Pen 1.0 mL and 2.25 mL only).")
+    return None
+
+
+def repeat_mismatch(draft, reported):
+    """v4.4: rule E1 (SOP-002 §5.2) needs a named past deviation dated within the 12 months
+    before the report with the same root-cause category. Returns an error message, or None."""
+    if (draft.insufficient_evidence or not draft.severity_justification
+            or "E1" not in RULE_ID.findall(draft.severity_justification.text)):
+        return None
+    try:
+        reported = case_file._to_date(reported)
+    except (ValueError, TypeError):
+        return None  # no usable report date: nothing to check against
+    docs, _ = load()
+    named = sorted(set(draft.similar_past_deviations)
+                   | set(DEV_ID.findall(draft.severity_justification.text)))
+    rejected = []
+    for dev_id in named:
+        meta = docs.get(dev_id, {}).get("meta")
+        if not meta:
+            continue
+        when, cause = case_file._to_date(meta["date"]), meta.get("root_cause_category")
+        if 0 < (reported - when).days <= 365 and cause == draft.root_cause_category:
+            return None
+        rejected.append(f"{dev_id}: dated {when}, root cause {cause} -> not a repeat")
+    return ("Rule E1 needs a past deviation within the 12 months before this report with the "
+            f"same root cause. {'; '.join(rejected) or 'No past deviation is named.'} "
+            "Remove E1 or name the repeat, then call submit_draft again.")
 
 
 def prompt(version=PROMPT_VERSION):
@@ -69,7 +117,7 @@ def severity_mismatch(draft):
             "that applies (raised one level for E1). Fix it and call submit_draft again.")
 
 
-def check_draft(arguments, seen, version=PROMPT_VERSION):
+def check_draft(arguments, seen, version=PROMPT_VERSION, reported=None):
     """Return (draft, None) if the submitted JSON is valid and grounded, else (None, error)."""
     try:
         draft = InvestigationDraft.model_validate_json(arguments)
@@ -88,6 +136,8 @@ def check_draft(arguments, seen, version=PROMPT_VERSION):
                       "submit_draft again.")
     if has_case_file(version) and (error := severity_mismatch(draft)):
         return None, error
+    if has_code_checks(version) and (error := repeat_mismatch(draft, reported)):
+        return None, error
     return draft, None
 
 
@@ -100,8 +150,13 @@ def investigate(deviation, llm=None):
     start = time.perf_counter()
     triage_meta = {}
     if version in TRIAGE:
-        reasons, usage, cached, ids = triage.triage(intake, llm, TRIAGE[version])
-        triage_meta = {"triage": "refused" if reasons else "investigate", "cached": cached,
+        scope = has_code_checks(version) and out_of_scope(intake)
+        if scope:  # decided by code: no LLM call
+            reasons, usage, cached, ids = [scope], {}, True, ["SOP-001 §2"]
+        else:
+            reasons, usage, cached, ids = triage.triage(intake, llm, TRIAGE[version])
+        decision = "refused (scope)" if scope else "refused" if reasons else "investigate"
+        triage_meta = {"triage": decision, "cached": cached,
                        **{k: usage.get(k) or 0 for k in ("prompt_tokens", "completion_tokens")}}
         if reasons:
             meta = {"provider": llm.provider, "model": llm.model, "prompt_version": version,
@@ -109,7 +164,7 @@ def investigate(deviation, llm=None):
                     "latency_s": round(time.perf_counter() - start, 1)}
             return InvestigationDraft(insufficient_evidence=True, missing_information=reasons,
                                       confidence="low"), meta
-    core =[p for cid in CORE_SECTIONS for p in get_document_section(cid)]
+    core = [p for cid in CORE_SECTIONS for p in get_document_section(cid)]
     report = yaml.safe_dump(intake, sort_keys=False, allow_unicode=True)
     content = (report + "\nCore rules (already retrieved):\n"
                + json.dumps(core, ensure_ascii=False))
@@ -156,7 +211,7 @@ def investigate(deviation, llm=None):
             # accept it under the same checks rather than lose the whole run.
             text = message.get("content") or ""
             draft, result = check_draft(text[text.find("{"):text.rfind("}") + 1], seen,
-                                        version)
+                                        version, intake.get("date"))
             if draft:
                 meta["latency_s"] = round(time.perf_counter() - start, 1)
                 return draft, meta
@@ -164,7 +219,7 @@ def investigate(deviation, llm=None):
         for call in calls:
             name, arguments = call["function"]["name"], call["function"]["arguments"]
             if name == "submit_draft":
-                draft, result = check_draft(arguments, seen, version)
+                draft, result = check_draft(arguments, seen, version, intake.get("date"))
                 if draft:
                     meta["latency_s"] = round(time.perf_counter() - start, 1)
                     return draft, meta
