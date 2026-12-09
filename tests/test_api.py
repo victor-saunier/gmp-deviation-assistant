@@ -104,6 +104,30 @@ def test_edit_keeps_the_ai_proposal_next_to_the_human_decision(make):
     assert detail["decision"]["changed_fields"] == ["severity"]
 
 
+def test_reviewer_can_change_citations_to_existing_sections_only(make):
+    client, _ = make()
+    dev_id = drafted(client)
+    fixed = {**DRAFT, "root_cause_hypothesis": {"text": "Interval too long",
+                                                "citations": ["SOP-003 §5.3", "SOP-009 §5.3"]}}
+    bad = {**fixed, "proposed_capa": [{"type": "corrective", "action": "Reprint",
+                                       "citations": ["SOP-999 §1"]}]}
+    body = {"reviewer": "A. Martin", "action": "edit_approve", "reason": "Wrong source."}
+    r = client.post(f"/api/deviations/{dev_id}/decision", json={**body, "final": bad})
+    assert r.status_code == 422 and "SOP-999 §1" in r.json()["detail"]
+    r = client.post(f"/api/deviations/{dev_id}/decision", json={**body, "final": fixed})
+    assert r.status_code == 201
+    detail = client.get(f"/api/deviations/{dev_id}").json()
+    assert detail["decision"]["changed_fields"] == ["root_cause_hypothesis"]
+    assert "SOP-009 §5.3" in detail["passages"]  # the reviewer's sources are shown too
+    assert detail["draft"]["draft"]["root_cause_hypothesis"]["citations"] == ["SOP-002 §5.1"]
+
+
+def test_passage_index_lists_citable_sections(make):
+    client, _ = make()
+    ids = {p["id"] for p in client.get("/api/passages").json()}
+    assert {"SOP-003 §5.3", "DEV-2024-013 §4"} <= ids
+
+
 def test_reject_then_a_new_draft_can_be_started(make):
     client, _ = make()
     dev_id = drafted(client)

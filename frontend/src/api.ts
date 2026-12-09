@@ -76,6 +76,8 @@ export interface Decision {
   changed_fields?: string[]
 }
 
+export interface PassageRef { id: string; title: string; heading: string }
+
 export interface Passage { title: string; heading: string; version: string; text: string }
 
 export interface AuditEntry {
@@ -148,6 +150,7 @@ export const api = {
   decide: (id: string, body: { reviewer: string; action: Action; reason: string;
     final?: InvestigationDraft }) =>
     call<Decision>(`/api/deviations/${id}/decision`, { method: 'POST', body: JSON.stringify(body) }),
+  passageIndex: () => call<PassageRef[]>('/api/passages'),
   audit: () => call<AuditEntry[]>('/api/audit'),
   verify: () => call<VerifyResult>('/api/audit/verify'),
   evalResults: () => call<EvalRun[]>('/api/eval/results'),
