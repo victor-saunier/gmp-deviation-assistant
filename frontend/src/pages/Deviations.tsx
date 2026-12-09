@@ -16,6 +16,7 @@ export default function Deviations() {
       <ErrorBox>{error}</ErrorBox>
       <Card>
         {!rows ? <p className="text-sm text-slate-500">Loading…</p> : (
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200">
@@ -36,12 +37,15 @@ export default function Deviations() {
                   <td className="py-2 pr-3"><StatusBadge status={r.status} /></td>
                   <td className="py-2 pr-3">{r.ai_abstained ? <Badge color="amber">abstained</Badge> : <SeverityBadge severity={r.ai_severity} />}</td>
                   <td className="py-2 pr-3">{r.ai_root_cause ?? <span className="text-slate-400">–</span>}</td>
-                  <td className="py-2 whitespace-nowrap">{r.decision ? `${actionLabel[r.decision]} (${r.reviewer})` : <span className="text-slate-400">–</span>}</td>
+                  <td className="py-2">{r.decision
+                    ? <><div className="whitespace-nowrap">{actionLabel[r.decision]}</div><div className="text-xs text-slate-500">{r.reviewer}</div></>
+                    : <span className="text-slate-400">–</span>}</td>
                 </tr>
               ))}
               {!rows.length && <tr><td colSpan={8} className="py-4 text-slate-500">No deviations yet. <Link to="/new" className="text-blue-700 hover:underline">Record one</Link>.</td></tr>}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
     </div>
