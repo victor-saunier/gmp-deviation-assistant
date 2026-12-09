@@ -93,6 +93,13 @@ def _passages(*drafts):
         chunk = get_section(cid)
         if chunk:
             out[cid] = {k: chunk[k] for k in ("title", "heading", "version", "text")}
+    for d in drafts:  # a similar past deviation is cited by its ID alone: show what happened
+        for dev_id in (d or {}).get("similar_past_deviations", []):
+            parts = [get_section(f"{dev_id} §{n}") for n in (1, 4)]  # Description, Root cause
+            if dev_id not in out and all(parts):
+                out[dev_id] = {"title": parts[0]["title"], "heading": "Description and root cause",
+                               "version": parts[0]["version"],
+                               "text": "\n\n".join(f"**{p['heading']}**\n{p['text']}" for p in parts)}
     return out
 
 
