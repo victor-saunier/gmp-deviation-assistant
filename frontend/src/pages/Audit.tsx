@@ -14,9 +14,11 @@ function summary(e: AuditEntry): string {
       return `${what} · ${p.prompt_version} · ${(p.retrieved as string[] | undefined)?.length ?? 0} passages`
     }
     case 'ai_draft_failed': return String(p.error ?? '')
+    case 'decision_corrected':
     case 'review_decision': {
       const changed = (p.changed_fields as string[] | null)?.join(', ')
-      return [p.action, changed && `changed: ${changed}`, p.reason && `reason: ${p.reason}`]
+      return [p.corrects_decision_id && `corrects decision #${p.corrects_decision_id} (${p.previous_action})`,
+        p.action, changed && `changed: ${changed}`, p.reason && `reason: ${p.reason}`]
         .filter(Boolean).join(' · ')
     }
     default: return ''
