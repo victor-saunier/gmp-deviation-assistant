@@ -12,15 +12,18 @@ import time
 import yaml
 from pydantic import ValidationError
 
-from backend import case_file
+from backend import case_file, triage
 from backend.llm import LLM, ROOT
 from backend.schema import SUBMIT_DRAFT, InvestigationDraft
 from backend.tools import SPECS, get_document_section, run_tool
 
 PROMPT_VERSION = "investigation_v3"  # default; PROMPT_VERSION in .env picks another
-VERSIONS = ("investigation_v3", "investigation_v4", "investigation_v4_1")  # v4_1: abstention
+VERSIONS = ("investigation_v3", "investigation_v4", "investigation_v4_1",  # v4_1: abstention
+            "investigation_v4_2")
 # v4: code also reads the area's process SOP and the closest past deviations up front
 CASE_FILE_FROM = "investigation_v4"
+# v4.2: a separate "may I draft?" call comes first (backend/triage.py)
+TRIAGE_FROM = "investigation_v4_2"
 # v3: every case needs these, so they are given up front instead of costing search steps
 CORE_SECTIONS = ("SOP-002 §5.1", "SOP-002 §5.2", "SOP-003 §5.3")
 RULE_ID = re.compile(r"\b(C[1-4]|M[1-7]|m[1-7]|E[12])\b")  # SOP-002 §5.1 and §5.2 rule IDs
@@ -41,6 +44,10 @@ def prompt_version():
 
 def has_case_file(version):
     return VERSIONS.index(version) >= VERSIONS.index(CASE_FILE_FROM)
+
+
+def has_triage(version):
+    return VERSIONS.index(version) >= VERSIONS.index(TRIAGE_FROM)
 
 
 def prompt(version=PROMPT_VERSION):
@@ -94,7 +101,19 @@ def investigate(deviation, llm=None):
     llm = llm or LLM()
     version = prompt_version()
     intake = {k: deviation[k] for k in INTAKE_FIELDS if k in deviation}
-    core = [p for cid in CORE_SECTIONS for p in get_document_section(cid)]
+    start = time.perf_counter()
+    triage_meta = {}
+    if has_triage(version):
+        reasons, usage, cached, ids = triage.triage(intake, llm)
+        triage_meta = {"triage": "refused" if reasons else "investigate", "cached": cached,
+                       **{k: usage.get(k) or 0 for k in ("prompt_tokens", "completion_tokens")}}
+        if reasons:
+            meta = {"provider": llm.provider, "model": llm.model, "prompt_version": version,
+                    "retrieved": ids, "steps": 0, "error": None, **triage_meta,
+                    "latency_s": round(time.perf_counter() - start, 1)}
+            return InvestigationDraft(insufficient_evidence=True, missing_information=reasons,
+                                      confidence="low"), meta
+    core =[p for cid in CORE_SECTIONS for p in get_document_section(cid)]
     report = yaml.safe_dump(intake, sort_keys=False, allow_unicode=True)
     content = (report + "\nCore rules (already retrieved):\n"
                + json.dumps(core, ensure_ascii=False))
@@ -109,7 +128,11 @@ def investigate(deviation, llm=None):
     meta = {"provider": llm.provider, "model": llm.model, "prompt_version": version,
             "retrieved": given, "steps": 0, "prompt_tokens": 0, "completion_tokens": 0,
             "cached": True, "error": None}
-    seen, start = set(given), time.perf_counter()
+    if triage_meta:  # v4.2: the triage call counts in tokens and cache, not in steps
+        meta.update(triage=triage_meta["triage"], cached=triage_meta["cached"],
+                    prompt_tokens=triage_meta["prompt_tokens"],
+                    completion_tokens=triage_meta["completion_tokens"])
+    seen = set(given)
 
     for step in range(1, MAX_STEPS + 1):
         last = step == MAX_STEPS
