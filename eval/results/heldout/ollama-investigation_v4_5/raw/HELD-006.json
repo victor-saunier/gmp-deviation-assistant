@@ -1,0 +1,115 @@
+{
+  "case": "HELD-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Rule C3 (deliberate falsification of GMP data via pre-signing) applies, as the operator signed entries before performing the checks, violating ALCOA+ principles.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "Deliberate falsification of GMP data: recording a result for a test not performed, backdating, or pre-signing a step before it is done."
+        }
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Operator pre-signed in-process checks without performing them, violating ALCOA+ principles and SOP-005 §5.2.",
+      "citations": [
+        "SOP-005 §5.2",
+        "SOP-005 §5.7"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-005 §5.2",
+          "quote": "If an entry is made later, mark it 'late entry' with date, time, reason, and signature."
+        },
+        {
+          "citation": "SOP-005 §5.7",
+          "quote": "Pre-signing a step before it has been performed is a data integrity breach."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-002"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Cross out pre-signed entries, annotate with witness, and re-perform checks at correct times.",
+        "citations": [
+          "SOP-005 §5.7"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-005 §5.7",
+            "quote": "A suspected breach is reported immediately to QA as a deviation."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Reinforce training on ALCOA+ principles, late-entry protocols, and consequences of pre-signing. Add real-time checks for in-process entries.",
+        "citations": [
+          "SOP-005 §5.2",
+          "SOP-005 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-005 §5.2",
+            "quote": "If an entry is made later, mark it 'late entry' with date, time, reason, and signature."
+          },
+          {
+            "citation": "SOP-005 §5.1",
+            "quote": "GMP data must be attributable, legible, contemporaneous, original, accurate, complete, consistent, enduring, and available."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement automated alerts for discrepancies in in-process check timestamps.",
+        "citations": [
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "A GMP record or data item cannot be attributed to a person, is lost, or cannot be reconstructed; or a TOR budget or storage temperature limit was exceeded or not monitored."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-005 §5.2",
+      "SOP-005 §5.1",
+      "SOP-005 §5.7",
+      "DEV-2024-002 §1",
+      "DEV-2024-002 §4",
+      "DEV-2025-024 §1",
+      "DEV-2025-024 §4",
+      "DEV-2025-008 §1",
+      "DEV-2025-008 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7027,
+    "completion_tokens": 1824,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 104.4
+  }
+}

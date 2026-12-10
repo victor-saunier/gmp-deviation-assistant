@@ -1,0 +1,90 @@
+{
+  "case": "HELD-003",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The camera system (an in-process control) rejected all defective units before release, resulting in no product impact (rule m5).",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "m5: A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact."
+        }
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The label applicator's rubber pad wore through, causing label slippage and misalignment.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → Machine."
+        }
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the worn rubber pad on the label applicator and verify camera functionality post-repair.",
+        "citations": [
+          "SOP-009 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-009 §5.4",
+            "quote": "A camera must never be disabled, bypassed or switched to \"inspection off\" without written QA approval. If a camera cannot run, the line stops."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a scheduled maintenance check for the label applicator's rubber pad to prevent wear-related failures.",
+        "citations": [
+          "SOP-009 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-009 §5.2",
+            "quote": "At the end of a batch, all remaining printed materials of that batch are removed from the line..."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.4",
+      "SOP-009 §5.1",
+      "SOP-009 §5.2",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2025-003 §1",
+      "DEV-2025-003 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14234,
+    "completion_tokens": 1965,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 108.5
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "case": "HELD-004",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation meets rule M3 (EM action limit exceeded or missing data for critical location) and M6 (GMP data missing). Since the data is missing for a critical location, M3 applies.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "An EM action limit was exceeded, or EM data is invalid or missing for a critical location or for more than one sampling round."
+        }
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The technician failed to perform the required sampling at AR-S04 due to a procedural oversight and misplaced plate holder",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "An individual's performance (attention, slips, deliberate acts) or training/qualification status."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-014"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reposition the settle plate holder at AR-S04 and validate its placement with QA before resuming sampling",
+        "citations": [
+          "SOP-011 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.3",
+            "quote": "Samples are taken during routine operation. The technician follows the location list in the plan."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a daily check of critical EM equipment placement and add a visual confirmation step in the sampling plan",
+        "citations": [
+          "SOP-011 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.2",
+            "quote": "The sampling plan lists every location with its ID, its type (critical or non-critical), the methods and the frequency."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct refresher training on EM procedures for technicians, emphasizing critical location compliance",
+        "citations": [
+          "SOP-003 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-003 §5.3",
+            "quote": "An individual's performance (attention, slips, deliberate acts) or training/qualification status."
+          }
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.2",
+      "SOP-011 §5.3",
+      "SOP-011 §5.4",
+      "DEV-2024-022 §1",
+      "DEV-2024-022 §4",
+      "DEV-2024-014 §1",
+      "DEV-2024-014 §4",
+      "DEV-2025-005 §1",
+      "DEV-2025-005 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7230,
+    "completion_tokens": 1504,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 86.8
+  }
+}

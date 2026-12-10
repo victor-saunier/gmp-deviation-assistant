@@ -1,0 +1,93 @@
+{
+  "case": "HELD-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation falls under rule m7 (Line clearance failure) in SOP-002 §5.1: material of the previous batch was found after the next batch had started but was contained. No product impact occurred.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "Line clearance failure: material of a previous batch was found after the next batch had started, and was contained."
+        }
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The checklist for Line P1 (version 3) did not include the space under the label unwinder, creating a gap in the procedure for line clearance.",
+      "citations": [
+        "SOP-010 §5.2"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-010 §5.2",
+          "quote": "Each line has its own line checklist, listing every place where units or materials can remain."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-012",
+      "DEV-2025-006"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Add the space under the label unwinder to the Line P1 checklist (version 3) to ensure all potential hiding spots are included.",
+        "citations": [
+          "SOP-010 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-010 §5.2",
+            "quote": "Each line has its own line checklist, listing every place where units or materials can remain."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct a checklist audit across all lines to identify and fill gaps in the checklist scope, ensuring alignment with SOP-010 §5.2.",
+        "citations": [
+          "SOP-010 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-010 §5.2",
+            "quote": "Each line has its own line checklist, listing every place where units or materials can remain."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-010 §5.3",
+      "SOP-010 §5.2",
+      "SOP-010 §5.5",
+      "DEV-2024-012 §1",
+      "DEV-2024-012 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2025-006 §1",
+      "DEV-2025-006 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 6873,
+    "completion_tokens": 1309,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 73.7
+  }
+}

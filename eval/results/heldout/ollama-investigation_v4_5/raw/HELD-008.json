@@ -1,0 +1,105 @@
+{
+  "case": "HELD-008",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "M1: In-process defect rate above action limit found and contained before release",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "An in-process defect rate above the action limit — found and contained before release."
+        }
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's mould cavity 7 had a defect causing removers to be 0.2 mm too narrow",
+      "citations": [
+        "DEV-2024-001 §4"
+      ],
+      "evidence": [
+        {
+          "citation": "DEV-2024-001 §4",
+          "quote": "a worn parting line on cavity 3 of the supplier's mould, caused by mould maintenance postponed at the supplier"
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Block the non-conforming lot and initiate supplier complaint",
+        "citations": [
+          "SOP-006 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.6",
+            "quote": "A lot that fails inspection is booked to blocked status, labelled \"REJECTED\" and moved to the reject area."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Increase inspection frequency for supplier's mould cavity 7",
+        "citations": [
+          "SOP-006 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.2",
+            "quote": "Sample sizes depend on the lot size: ... 1,201 – 3,200 | 125"
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review supplier qualification and maintenance protocols",
+        "citations": [
+          "SOP-006 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.3",
+            "quote": "A supplier is listed in the approved supplier list with one of three statuses: approved – reduced inspection, approved – full inspection, or blocked"
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.3",
+      "SOP-006 §5.2",
+      "SOP-006 §5.6",
+      "DEV-2024-017 §1",
+      "DEV-2024-017 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2025-023 §1",
+      "DEV-2025-023 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 15450,
+    "completion_tokens": 3207,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 200.5
+  }
+}
