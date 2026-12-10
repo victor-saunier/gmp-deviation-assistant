@@ -122,6 +122,30 @@ def test_reviewer_can_change_citations_to_existing_sections_only(make):
     assert detail["draft"]["draft"]["root_cause_hypothesis"]["citations"] == ["SOP-002 §5.1"]
 
 
+def test_quotes_and_report_citations_are_kept_and_shown_with_their_check(make):
+    evidence = [{"citation": "SOP-002 §5.1", "quote": "Apply the table from the bottom up."}]
+    quoted = {**DRAFT, "severity_justification": {**DRAFT["severity_justification"],
+                                              "evidence": evidence}}
+    client, _ = make(lambda: ScriptedLLM(call("submit_draft", quoted)))
+    dev_id = drafted(client)
+    detail = client.get(f"/api/deviations/{dev_id}").json()
+    assert detail["draft"]["draft"]["severity_justification"]["evidence"] == evidence
+    # not in the passage: marked unchecked, with the closest real sentence as a hint
+    check = detail["quote_checks"]["SOP-002 §5.1|Apply the table from the bottom up."]
+    assert check["verified"] is False and check["hint"]
+    fact = {"text": "Cartons smeared", "citations": ["REPORT"],
+            "evidence": [{"citation": "REPORT", "quote": INTAKE["description"]}]}
+    final = {**quoted, "root_cause_hypothesis": fact}
+    r = client.post(f"/api/deviations/{dev_id}/decision", json={
+        "reviewer": "A. Martin", "action": "edit_approve", "final": final,
+        "reason": "The fact comes from the report."})
+    assert r.status_code == 201  # REPORT is not an SOP section, but it is a valid citation
+    detail = client.get(f"/api/deviations/{dev_id}").json()
+    assert detail["decision"]["final"]["root_cause_hypothesis"] == fact
+    assert INTAKE["description"] in detail["passages"]["REPORT"]["text"]
+    assert detail["quote_checks"][f"REPORT|{INTAKE['description']}"]["verified"] is True
+
+
 def test_passage_index_lists_citable_sections(make):
     client, _ = make()
     ids = {p["id"] for p in client.get("/api/passages").json()}

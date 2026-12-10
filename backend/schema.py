@@ -8,16 +8,30 @@ from pydantic import BaseModel, Field, model_validator
 SIX_M = Literal["Man", "Machine", "Method", "Material", "Measurement", "Environment"]
 
 
+REPORT = "REPORT"  # v4.5: citation ID for the deviation report itself
+
+
+class Evidence(BaseModel):
+    """The exact sentence a citation relies on (v4.5; code checks it against the passage)."""
+    citation: str
+    quote: str = Field(description="A sentence copied word for word from that passage "
+                       "(from the deviation report for REPORT)")
+
+
 class Claim(BaseModel):
     text: str
     citations: list[str] = Field(min_length=1, description="Citation IDs like 'SOP-007 §5.3' "
                                  "returned by a search tool in this investigation")
+    evidence: list[Evidence] = Field(default=[], description="One quote per citation",
+                                    exclude_if=lambda v: not v)  # older drafts dump as before
 
 
 class Capa(BaseModel):
     type: Literal["corrective", "preventive"]
     action: str
     citations: list[str] = Field(min_length=1, description="Citation IDs supporting this action")
+    evidence: list[Evidence] = Field(default=[], description="One quote per citation",
+                                    exclude_if=lambda v: not v)  # older drafts dump as before
 
 
 class InvestigationDraft(BaseModel):
@@ -77,11 +91,21 @@ def flat_schema(model):
     return clean(schema)
 
 
-SUBMIT_DRAFT = {
-    "type": "function",
-    "function": {
+def _without_evidence(node):
+    """The schema before v4.5: older versions keep the exact tool JSON (and so their cache)."""
+    if isinstance(node, list):
+        return [_without_evidence(n) for n in node]
+    if not isinstance(node, dict):
+        return node
+    return {k: _without_evidence(v) for k, v in node.items() if k != "evidence"}
+
+
+def _tool(parameters):
+    return {"type": "function", "function": {
         "name": "submit_draft",
         "description": "Hand in the final investigation draft. Call it once, at the end.",
-        "parameters": flat_schema(InvestigationDraft),
-    },
-}
+        "parameters": parameters}}
+
+
+SUBMIT_DRAFT_QUOTES = _tool(flat_schema(InvestigationDraft))
+SUBMIT_DRAFT = _tool(_without_evidence(flat_schema(InvestigationDraft)))

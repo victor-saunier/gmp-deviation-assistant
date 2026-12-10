@@ -20,6 +20,7 @@ from pathlib import Path
 
 from backend.chunks import get_section
 from backend.llm import CACHE_DIR, LLM, PROVIDERS, ROOT, QuotaError
+from backend.schema import REPORT
 
 JUDGE_PROMPT = "judge_v1"
 MAX_CHARS = 6000  # passage text per request: keeps it under Groq's 8K-token request limit
@@ -57,8 +58,9 @@ def _ask(llm, case, batch):
 def judge_draft(case, draft, llm):
     """One row per citation: claim, citation, verdict (None if the judge failed), reason."""
     rows, batch, size = [], [], 0
+    report = f"{case['description'].strip()}\n{case.get('immediate_actions', '').strip()}"
     for claim, cid in claim_pairs(draft):
-        section = get_section(cid)
+        section = {"text": report} if cid == REPORT else get_section(cid)  # v4.5: the report
         if section is None:  # the agent's grounding check makes this rare
             rows.append({"claim": claim, "citation": cid, "verdict": "unsupported",
                          "reason": "citation ID does not exist"})
@@ -97,16 +99,23 @@ def judge_run(run_dir, llm):
     return result
 
 
-def support_summary(pairs):
+def support_summary(pairs, split=True):
     judged = [p for p in pairs if p["verdict"]]
     counts = {v: sum(p["verdict"] == v for p in judged) for v in VERDICTS}
-    return {**counts, "n": len(judged), "judge_failed": len(pairs) - len(judged),
-            "rate": round(counts["supported"] / len(judged), 3) if judged else None}
+    out = {**counts, "n": len(judged), "judge_failed": len(pairs) - len(judged),
+           "rate": round(counts["supported"] / len(judged), 3) if judged else None}
+    if split and any(p["citation"] == REPORT for p in pairs):
+        # v4.5: facts quoted from the report are easy to support; the rate on documents alone
+        # is the one to compare with earlier versions
+        out["documents_only"] = support_summary([p for p in pairs if p["citation"] != REPORT],
+                                                split=False)
+    return out
 
 
 def write_sheet(run_dir, n, seed=0):
     """A blind sheet of n random pairs for the manual spot-check (no judge verdicts in it)."""
-    pairs = json.loads((Path(run_dir) / "judge.json").read_text(encoding="utf-8"))["pairs"]
+    pairs = [p for p in json.loads((Path(run_dir) / "judge.json").read_text(encoding="utf-8"))
+             ["pairs"] if p["citation"] != REPORT]  # the sheet checks document passages
     sample = sorted(random.Random(seed).sample(pairs, min(n, len(pairs))), key=lambda p: p["id"])
     path = Path(run_dir) / SHEET
     with path.open("w", newline="", encoding="utf-8-sig") as f:  # utf-8-sig: Excel shows '§'

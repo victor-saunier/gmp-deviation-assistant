@@ -13,22 +13,28 @@ import yaml
 from pydantic import ValidationError
 
 from backend import case_file, triage
+from backend.chunks import get_section
 from backend.corpus import load
 from backend.llm import LLM, ROOT
-from backend.schema import SUBMIT_DRAFT, InvestigationDraft
+from backend.schema import REPORT, SUBMIT_DRAFT, SUBMIT_DRAFT_QUOTES, InvestigationDraft
 from backend.tools import SPECS, get_document_section, run_tool
 
 PROMPT_VERSION = "investigation_v4_4"  # default; PROMPT_VERSION in .env picks another
 VERSIONS = ("investigation_v3", "investigation_v4", "investigation_v4_1",  # v4_1: abstention
-            "investigation_v4_2", "investigation_v4_3", "investigation_v4_4")
+            "investigation_v4_2", "investigation_v4_3", "investigation_v4_4", "investigation_v4_5")
 # v4: code also reads the area's process SOP and the closest past deviations up front
 CASE_FILE_FROM = "investigation_v4"
 # v4.2: a separate "may I draft?" call comes first (backend/triage.py); v4.3 narrows it
 TRIAGE = {"investigation_v4_2": "triage_v1", "investigation_v4_3": "triage_v2",
-          "investigation_v4_4": "triage_v2"}
+          "investigation_v4_4": "triage_v2", "investigation_v4_5": "triage_v2"}
 # v4.4: code checks what a documented rule decides: the E1 repeat window and cause, the
 # product scope of SOP-001 §2
 CODE_CHECKS_FROM = "investigation_v4_4"
+# v4.5: every citation carries a quote; after the draft is in, code looks for it in the
+# passage (or in the report for REPORT) and shows the reviewer which quotes it found. A quote
+# it cannot find never sends the draft back (v5 did: 2.4x slower, labels no better).
+QUOTES_FROM = "investigation_v4_5"
+MIN_QUOTE_WORDS = 5
 DEV_ID = re.compile(r"\bDEV-\d{4}-\d{3}\b")
 # v3: every case needs these, so they are given up front instead of costing search steps
 CORE_SECTIONS = ("SOP-002 §5.1", "SOP-002 §5.2", "SOP-003 §5.3")
@@ -54,6 +60,64 @@ def has_case_file(version):
 
 def has_code_checks(version):
     return VERSIONS.index(version) >= VERSIONS.index(CODE_CHECKS_FROM)
+
+
+def has_quotes(version):
+    return VERSIONS.index(version) >= VERSIONS.index(QUOTES_FROM)
+
+
+def _words(text):
+    """Quotes are compared on words only: case, punctuation, Markdown marks, table pipes and
+    symbols (arrows, dashes, degrees) do not count."""
+    return re.findall(r"[a-z0-9]+", (text or "").lower())
+
+
+GAP = re.compile(r"\.\.\.|…|\[\.\.\.\]")  # a quote may skip words with "..."
+
+
+def quote_found(quote, source):
+    """Every piece of the quote between "..." gaps is in the source, in order."""
+    text, pos = " " + " ".join(_words(source)) + " ", 0
+    for piece in filter(None, (" ".join(_words(p)) for p in GAP.split(quote))):
+        pos = text.find(f" {piece} ", pos)
+        if pos < 0:
+            return False
+        pos += len(piece) + 1
+    return True
+
+
+def closest_sentence(quote, source):
+    """The source sentence sharing most words with the quote, to show the model what to copy."""
+    wanted = set(_words(quote))
+    parts = [p.strip(" -|*") for p in re.split(r"(?<=[.!?])\s+|\n+", source or "")]
+    best = max(parts, key=lambda p: len(wanted & set(_words(p))), default="")
+    return re.sub(r"\*+|\s*\|\s*", " ", best).strip()[:220]
+
+
+def report_text(intake):
+    """What a REPORT citation points to: the report's description and immediate actions."""
+    return f"{intake.get('description') or ''}\n{intake.get('immediate_actions') or ''}"
+
+
+def quote_checks(draft, report):
+    """v4.5: one entry per (field, citation): verified when its quote is in the passage, else
+    unchecked, with the passage sentence closest to the quote as a hint for the reviewer."""
+    if draft.insufficient_evidence:
+        return []
+    claims = [("severity_justification", draft.severity_justification),
+              ("root_cause_hypothesis", draft.root_cause_hypothesis),
+              *((f"proposed_capa[{i}]", c) for i, c in enumerate(draft.proposed_capa))]
+    out = []
+    for name, claim in claims:
+        quotes = {e.citation: e.quote for e in claim.evidence}
+        for cid in claim.citations:
+            quote = quotes.get(cid, "")
+            source = report if cid == REPORT else (get_section(cid) or {}).get("text", "")
+            verified = (len(_words(GAP.sub(" ", quote))) >= MIN_QUOTE_WORDS
+                        and quote_found(quote, source))
+            out.append({"field": name, "citation": cid, "quote": quote, "verified": verified,
+                        "hint": "" if verified else closest_sentence(quote or getattr(claim, "text", None) or claim.action, source)})
+    return out
 
 
 def out_of_scope(intake):
@@ -118,7 +182,8 @@ def severity_mismatch(draft):
 
 
 def check_draft(arguments, seen, version=PROMPT_VERSION, reported=None):
-    """Return (draft, None) if the submitted JSON is valid and grounded, else (None, error)."""
+    """Return (draft, None) if the submitted JSON is valid and grounded, else (None, error).
+    reported is the report date (E1 check)."""
     try:
         draft = InvestigationDraft.model_validate_json(arguments)
     except ValidationError as e:
@@ -128,7 +193,8 @@ def check_draft(arguments, seen, version=PROMPT_VERSION, reported=None):
         return None, ("severity_justification must name the SOP-002 rule that decides the "
                       "severity (for example 'rule M1'). Fix it and call submit_draft again.")
     seen_docs = {i.split(" §")[0] for i in seen}
-    ungrounded = ([c for c in draft.citations() if c not in seen]
+    grounded = seen | ({REPORT} if has_quotes(version) else set())
+    ungrounded = ([c for c in draft.citations() if c not in grounded]
                   + [d for d in draft.similar_past_deviations if d not in seen_docs])
     if ungrounded:
         return None, ("These IDs were not returned by any tool in this investigation: "
@@ -178,12 +244,13 @@ def investigate(deviation, llm=None):
                 {"role": "user", "content": content}]
     meta = {"provider": llm.provider, "model": llm.model, "prompt_version": version,
             "retrieved": given, "steps": 0, "prompt_tokens": 0, "completion_tokens": 0,
-            "cached": True, "error": None}
+            "cached": True, "error": None, "sent_back": 0}  # sent_back: drafts refused by code
     if triage_meta:  # v4.2: the triage call counts in tokens and cache, not in steps
         meta.update(triage=triage_meta["triage"], cached=triage_meta["cached"],
                     prompt_tokens=triage_meta["prompt_tokens"],
                     completion_tokens=triage_meta["completion_tokens"])
     seen = set(given)
+    submit = SUBMIT_DRAFT_QUOTES if has_quotes(version) else SUBMIT_DRAFT
 
     for step in range(1, MAX_STEPS + 1):
         last = step == MAX_STEPS
@@ -193,7 +260,7 @@ def investigate(deviation, llm=None):
                 "rejected draft.")})
         if last:
             messages.append({"role": "user", "content": "Last step: call submit_draft now."})
-        tools = [SUBMIT_DRAFT] if last else [*SPECS, SUBMIT_DRAFT]
+        tools = [submit] if last else [*SPECS, submit]
         # Last step: force submit_draft. Without it, a model that still calls a search tool
         # gets a 400 from Groq ("tool not in request.tools") and the case is lost.
         force = {"type": "function", "function": {"name": "submit_draft"}} if last else None
@@ -215,6 +282,7 @@ def investigate(deviation, llm=None):
             if draft:
                 meta["latency_s"] = round(time.perf_counter() - start, 1)
                 return draft, meta
+            meta["sent_back"] += "{" in text  # a plain-text draft that failed the checks
             messages.append({"role": "user", "content": "Answer only by calling a tool."})
         for call in calls:
             name, arguments = call["function"]["name"], call["function"]["arguments"]
@@ -223,6 +291,7 @@ def investigate(deviation, llm=None):
                 if draft:
                     meta["latency_s"] = round(time.perf_counter() - start, 1)
                     return draft, meta
+                meta["sent_back"] += 1
             else:
                 result, ids = run_tool(name, arguments)
                 seen.update(ids)

@@ -19,6 +19,8 @@ from pathlib import Path
 
 import yaml
 
+from backend.agent import quote_checks, report_text
+from backend.schema import InvestigationDraft
 from eval.judge import agreement, support_summary
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,7 +93,19 @@ def summarise(rows):
         if live else None,
         "prompt_tokens_mean": _mean(rows, "prompt_tokens"),
         "completion_tokens_mean": _mean(rows, "completion_tokens"),
+        "quotes_verified": {"hits": sum(r.get("quotes_verified", 0) for r in rows),
+                            "n": sum(r.get("quotes", 0) for r in rows)},
     }
+
+
+def _quote_counts(case, draft):
+    """v4.5: how many citations carry a quote that code found in the cited passage."""
+    if not draft:
+        return {}
+    checks = quote_checks(InvestigationDraft.model_validate(draft), report_text(case))
+    if not any(c["quote"] for c in checks):  # versions before v4.5 write no quotes
+        return {}
+    return {"quotes": len(checks), "quotes_verified": sum(c["verified"] for c in checks)}
 
 
 def score_run(run_dir):
@@ -107,7 +121,8 @@ def score_run(run_dir):
                      "expected_severity": case["expected"]["severity"],
                      "expected_cause": case["expected"]["root_cause_category"],
                      **{k: run.get(k) for k in ("steps", "latency_s", "prompt_tokens",
-                                                "completion_tokens", "cached", "error")}})
+                                                "completion_tokens", "cached", "error")},
+                     **_quote_counts(case, raw["draft"])})
     first = next(iter(raws.values()))["run"]
     summary = summarise(rows)
     if (run_dir / "judge.json").exists():
@@ -130,9 +145,18 @@ def _support_lines(s):
     rate = f"{c['supported']}/{c['n']} ({c['rate']:.0%})" if c["n"] else "n/a"
     lines = [f"| Citation support rate (judge: `{j['model']}`, `{j['prompt_version']}`) | "
              + f"{rate}; partial {c['partial']}, unsupported {c['unsupported']} |"]
+    if d := c.get("documents_only"):
+        lines.append("| Citation support, documents only (without REPORT) | "
+                     + (f"{d['supported']}/{d['n']} ({d['rate']:.0%})" if d["n"] else "n/a") + " |")
     if spot:
         lines.append(f"| Judge vs spot-check sheet | {spot['agree']}/{spot['n']} agree |")
     return lines
+
+
+def _quote_line(s):
+    q = s.get("quotes_verified") or {}
+    return [(f"| Quotes found in the cited passage (code check) | {q['hits']}/{q['n']} "
+             f"({q['hits'] / q['n']:.0%}) |")] if q.get("n") else []
 
 
 def markdown(result):
@@ -149,7 +173,7 @@ def markdown(result):
              f"| Median latency, live runs (s) | {s['latency_s_median']} |",
              f"| Mean tokens per draft (prompt / completion) | {s['prompt_tokens_mean']} / "
              + f"{s['completion_tokens_mean']} |",
-             *_support_lines(s),
+             *_support_lines(s), *_quote_line(s),
              "", f"{s['cases']} cases. One case is about 3 points: small gaps are noise.", "",
              "| Case | Expected | Draft | Sev | 6M | Docs | Steps | Error |",
              "|---|---|---|---|---|---|---|---|"]

@@ -18,10 +18,10 @@ from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field, field_validator
 
 from backend import audit, db
-from backend.agent import investigate
+from backend.agent import investigate, quote_checks, report_text
 from backend.chunks import build_chunks, get_section
 from backend.llm import LLM, ROOT
-from backend.schema import InvestigationDraft
+from backend.schema import REPORT, InvestigationDraft
 
 log = logging.getLogger(__name__)
 RESULTS_DIR = ROOT / "eval" / "results"
@@ -86,14 +86,34 @@ def _changed_fields(ai, final):
     return [k for k in final if ai.get(k) != final.get(k)]
 
 
-def _passages(*drafts):
-    """Full text of every passage cited in the given drafts, for the side-by-side view."""
+def _quote_checks(deviation, *drafts):
+    """v4.5: for each quote in the drafts, whether code found it in the cited passage, keyed
+    'citation|quote' so the page can look it up under the quote it shows."""
+    out = {}
+    for d in drafts:
+        if d:
+            for c in quote_checks(InvestigationDraft.model_validate(d), report_text(deviation)):
+                if c["quote"]:
+                    out[f"{c['citation']}|{c['quote']}"] = {"verified": c["verified"],
+                                                            "hint": c["hint"]}
+    return out
+
+
+def _passages(*drafts, deviation=None):
+    """Full text of every passage cited in the given drafts, for the side-by-side view.
+    v4.5's REPORT citation shows the deviation report itself."""
     ids = []
     for d in drafts:
         if d:
             ids += InvestigationDraft.model_validate(d).citations()
     out = {}
     for cid in dict.fromkeys(ids):
+        if cid == REPORT and deviation:
+            out[cid] = {"title": "Deviation report", "heading": deviation.get("id") or "",
+                        "version": "", "text": (f"{deviation.get('description') or ''}\n\n"
+                                                  "**Immediate actions**\n"
+                                                  f"{deviation.get('immediate_actions') or ''}")}
+            continue
         chunk = get_section(cid)
         if chunk:
             out[cid] = {k: chunk[k] for k in ("title", "heading", "version", "text")}
@@ -193,7 +213,8 @@ def create_app(db_path=None, llm_factory=LLM):
             if decision and ai and final:
                 decision["changed_fields"] = _changed_fields(ai, final)
             return {"deviation": d, "draft": draft, "decision": decision,
-                    "passages": _passages(ai, final),
+                    "passages": _passages(ai, final, deviation=d),
+                    "quote_checks": _quote_checks(d, ai, final),
                     "audit": audit.entries(con, deviation_id)}
 
     def run_investigation(deviation_id, intake):
@@ -240,7 +261,8 @@ def create_app(db_path=None, llm_factory=LLM):
         if body.action == "edit_approve" and body.final is None:
             raise HTTPException(422, "edit_approve needs the edited draft in 'final'")
         if body.final:  # the reviewer may change citations, but only to sections that exist
-            unknown = [c for c in body.final.citations() if get_section(c) is None]
+            unknown = [c for c in body.final.citations()
+                       if c != REPORT and get_section(c) is None]
             unknown += [d for d in body.final.similar_past_deviations
                         if get_section(f"{d} §1") is None]
             if unknown:
