@@ -16,7 +16,7 @@ on a laptop RTX 4060. One case is about 3 points, so small gaps are noise.
 <!-- RESULTS-HEADLINE -->
 Both columns use the same rules (SOP-002 version 3.2) and the same 30 cases.
 
-| What is measured | Prompt v3 | Prompt v4.4 (current) |
+| What is measured | Prompt v3 | Prompt v4.4 |
 |---|---|---|
 | Severity right | 14/24 (58 %) | **19/24 (79 %)** |
 | Root cause (6M) right | 20/24 (83 %) | 19/24 (79 %) |
@@ -34,6 +34,23 @@ drafting, asks a short "may I draft this?" question first, and code checks that 
 42 % root cause. The local model is not fully repeatable: two identical runs differ on about
 7 of 24 answers, so gaps of 1 or 2 cases are noise. The gains on severity and on finding the
 right documents and past cases are well beyond that. All versions are in [Evaluation](#evaluation).
+
+**Current version: v4.5** is v4.4 plus a short quote under each citation, checked by code:
+✓ when the quote is found in the cited passage, ⚠ when it is not (the app then shows the
+closest real sentence). A ✓ proves the quote exists, not that it proves the claim. Both
+versions were also run on 10 fresh cases written after tuning ended (`eval/heldout/`):
+
+| What is measured (10 fresh cases) | v4.4 | v4.5 |
+|---|---|---|
+| Severity right | 6/8 | 7/8 |
+| Root cause (6M) right | 7/8 | 7/8 |
+| Refused when it should | 2/2 | 2/2 |
+| Refused a good case | 1/8 | 1/8 |
+| Required documents cited (recall) | 0.79 | 0.75 |
+| Quotes found in the cited passage | – | 79 % |
+| Median time per case | 57 s | 85 s |
+
+Ten cases are very few: this confirms the direction, it does not measure it precisely.
 
 **What this means:** the drafts are useful as a starting point but are wrong often enough
 that a person must check every one. That is the design: the AI drafts, a human decides.
@@ -68,7 +85,8 @@ flowchart LR
    past deviations, and submits a structured draft.
 3. Code, not the model, checks the draft: it must match the schema, every citation must be a
    passage the search really returned in this run, and the severity must name its rule.
-   If not, the draft goes back to the model to fix.
+   If not, the draft goes back to the model to fix. Each citation's quote is checked against
+   the passage and marked ✓ or ⚠.
 4. The reviewer sees the report, the draft and the full text of every cited passage side by
    side, then approves, edits or rejects with a reason.
 5. Every step is an audit entry linked to the previous one by a hash, so any later change to
@@ -76,7 +94,7 @@ flowchart LR
 
 ## Status
 M0 (data), M1 (retrieval), M2 (agent), M3 (evaluation) and M4 (review UI and audit trail)
-are done. M5 (validation notes, polish) is in progress. Prompt v4.4 is the current version.
+are done. M5 (validation notes, polish) is in progress. Prompt v4.5 is the current version.
 
 ## Run it (Windows, PowerShell)
 Needs Python 3.11, Node.js LTS (`winget install OpenJS.NodeJS.LTS`) and
@@ -96,7 +114,8 @@ Started with `.\scripts\start.ps1` (see [Run it](#run-it-windows-powershell)). F
 - **Deviations**: every recorded deviation with its status, the AI proposal and the decision.
 - **New deviation**: the intake form; saving can start the AI draft straight away.
 - **Review**: the report, the AI draft and the full text of every cited passage side by side
-  (click a citation to highlight its source; the SOP-002 rule line the draft names is marked).
+  (click a citation to highlight its source; each citation shows its quote with ✓ (found in
+  the passage) or ⚠ (not found); the SOP-002 rule line the draft names is marked).
   The reviewer types their name and approves, edits then approves, or rejects with a reason;
   the page then shows "AI proposed / Human decided" field by field.
 - **Audit trail**: every entry with its hash, a **Verify chain** button and CSV/JSON export.
@@ -193,6 +212,7 @@ person decides. The cloud comparison
 |---|---|
 | `data/` | Fictional SOPs, regulation summaries, past deviations (indexed for search) |
 | `eval/cases/` | 30 held-out evaluation cases, **never indexed** |
+| `eval/heldout/` | 10 fresh held-out cases written after tuning, never indexed |
 | `backend/` | Corpus, hybrid search, LLM client, agent, API, audit trail |
 | `prompts/` | Versioned prompts |
 | `eval/` | Evaluation runner, scorer, citation judge, results |
