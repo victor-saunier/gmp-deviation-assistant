@@ -1,0 +1,106 @@
+{
+  "case": "PRACTICE-004",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "C1: A defect (out-of-tolerance balance) may have reached released product (batches HV27A-0062/HV27A-0071), which were released using its results.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "C1: A defect that can harm a patient... has reached, or may have reached, released product."
+        }
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "BAL-04's accuracy drifted out of tolerance due to undetected long-term drift in its load cell.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "A measuring instrument itself was inaccurate (drift, wear, out of tolerance as found) → Measurement."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-011",
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Recalibrate BAL-04 and verify accuracy ratio meets 4:1",
+        "citations": [
+          "SOP-012 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-012 §5.4",
+            "quote": "The accuracy ratio must be at least 4:1."
+          }
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Conduct immediate impact assessment for batches HV27A-0062/HV27A-0071",
+        "citations": [
+          "SOP-012 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-012 §5.6",
+            "quote": "For an OOT result, the metrology lead and the user department identify all results obtained since the last good calibration..."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement daily spot checks for critical balances",
+        "citations": [
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "M2: A measuring instrument was out of tolerance as found, and its results were used for a GMP decision..."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-012 §5.6",
+      "SOP-012 §5.4",
+      "SOP-012 §5.3",
+      "DEV-2024-011 §1",
+      "DEV-2024-011 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4",
+      "DEV-2024-006 §1",
+      "DEV-2024-006 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 15597,
+    "completion_tokens": 3684,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 146.5
+  }
+}

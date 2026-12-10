@@ -1,0 +1,107 @@
+{
+  "case": "PRACTICE-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M6 applies: a GMP record (temperature data) was lost, and the temperature excursion exceeded the validated limits (2–8 °C).",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "A GMP record or data item cannot be attributed to a person, is lost, or cannot be reconstructed; or a TOR budget or storage temperature limit was exceeded or not monitored."
+        }
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The compressor's spare part delay caused the temperature excursion, with the data logger failing to alert due to a firmware fault.",
+      "citations": [
+        "DEV-2025-019 §4",
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "DEV-2025-019 §4",
+          "quote": "the data logger's battery died before its replacement date, and a firmware fault suppressed the low-battery warning, so the logger stopped without notice."
+        },
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → Machine."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-019"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the compressor spare part immediately and implement a spare-part availability checklist for critical equipment.",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-012 §5.7"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.3",
+            "quote": "If the 4-hour allowance or the total budget is exceeded, the affected units are put on hold, and a deviation is opened (SOP-001)."
+          },
+          {
+            "citation": "SOP-012 §5.7",
+            "quote": "A gap in temperature data is a deviation (SOP-001)."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Validate data logger calibration and battery life, and install redundant logging systems for critical cold rooms.",
+        "citations": [
+          "SOP-002 §5.1",
+          "SOP-012 §5.7"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "Loss of batch traceability in released product, e.g. units of one batch packed in another batch's cases."
+          },
+          {
+            "citation": "SOP-012 §5.7",
+            "quote": "A gap in temperature data is a deviation (SOP-001)."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-009 §5.6",
+      "SOP-012 §5.7",
+      "DEV-2025-019 §1",
+      "DEV-2025-019 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 15231,
+    "completion_tokens": 2832,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 111.9
+  }
+}
