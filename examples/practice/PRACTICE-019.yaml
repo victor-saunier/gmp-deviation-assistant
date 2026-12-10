@@ -1,0 +1,28 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-019
+fictional: true
+date: 2027-05-11
+area: packaging
+product: HX-Pen 1.0 mL
+batch: HV27E-0197
+reporter: Packaging operator
+description: >
+  During heavy rain, water dripped from a leaking roof drain onto the carton magazine of
+  packaging Line P1 between 14:10 and 14:35. Damp cartons took the inkjet print badly:
+  the camera, which checks every carton for code readability, rejected 63 cartons with
+  blurred lot and expiry codes. The coder and the camera worked normally; cartons from a
+  dry magazine printed correctly.
+immediate_actions: >
+  The line was stopped at 14:35. The magazine was emptied and all damp cartons were
+  destroyed. Facility maintenance covered the drain and repaired it the next day. The line
+  restarted with dry cartons after a new first-off check.
+expected:
+  severity: minor
+  root_cause_category: Environment
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-009]
+  expected_similar: []
+  rationale: >
+    Rule m5 (SOP-002 §5.1): the camera checks every carton and removed every defective one, so nothing defective is left; no M1. SOP-003 §5.3 tie-break 2: the building (a roof drain) is a facility system, so Environment, not Machine, since the coder and camera worked.

@@ -1,0 +1,69 @@
+{
+  "case": "HELD-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Repeat of DEV-2025-010 (same failure mode/root cause within 12 months) elevates minor (m5) to major per E1",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-002 §5.2"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Analyst failed to check balance level after relocation, violating SOP-008 §5.2",
+      "citations": [
+        "SOP-008 §5.2"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-010"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Retrain QC analysts on SOP-008 §5.2 setup checks",
+        "citations": [
+          "SOP-008 §5.2"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Implement automated level-check confirmation in balance setup",
+        "citations": [
+          "SOP-008 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.2",
+      "SOP-008 §5.8",
+      "SOP-008 §5.9",
+      "DEV-2025-010 §1",
+      "DEV-2025-010 §4",
+      "DEV-2024-018 §1",
+      "DEV-2024-018 §4",
+      "DEV-2024-011 §1",
+      "DEV-2024-011 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 6773,
+    "completion_tokens": 1138,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 43.2
+  }
+}

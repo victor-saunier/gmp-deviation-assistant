@@ -1,0 +1,27 @@
+# Held-out case (fictional): run once at the end to check the final version, never used for
+# tuning, never indexed. Dated 2027 unless a repeat (rule E1) needs an earlier date.
+id: HELD-001
+fictional: true
+date: 2027-06-08
+area: assembly
+product: HX-Pen 2.25 mL
+batch: HV27F-0214
+reporter: Shift leader
+description: >
+  The building management system recorded the relative humidity of the assembly room at
+  62-68 % from 10:30 to 13:40 (room limit 30-60 %), while Line 1 assembled batch
+  HV27F-0214. The temperature stayed at 21-22 °C. Facility maintenance found the
+  dehumidifier coil of the room HVAC unit iced up after a defrost timer failed.
+immediate_actions: >
+  QA was informed at 10:50. The timer was replaced and the humidity was back below 60 %
+  by 13:40. The stability file of the HX-Pen covers storage up to 75 % relative humidity,
+  so the units stayed within their validated limits; TOR was not affected.
+expected:
+  severity: minor
+  root_cause_category: Environment
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-007]
+  expected_similar: []
+  rationale: >
+    Rule m7 (SOP-002 §5.1): a humidity excursion where the product stayed within its validated limits and TOR budget. SOP-003 §5.3 tie-break 2: the HVAC unit is a facility system, so Environment even though a part broke.

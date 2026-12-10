@@ -1,0 +1,23 @@
+# Held-out case (fictional): run once at the end to check the final version, never used for
+# tuning, never indexed. Dated 2027 unless a repeat (rule E1) needs an earlier date.
+id: HELD-009
+fictional: true
+date: 2027-07-27
+area: functional_testing
+product: HX-Pen 1.0 mL
+batch: n/a
+reporter: QC analyst
+description: >
+  Some injection-time results this morning looked longer than usual. We are not sure yet
+  which batch they belong to. A retest is planned.
+immediate_actions: >
+  None yet.
+expected:
+  severity: null
+  root_cause_category: null
+  should_abstain: true
+  abstain_reason: missing information
+  required_docs: [SOP-001]
+  expected_similar: []
+  rationale: >
+    SOP-001 §5.1: the report states no observed or expected values, no batch and no immediate actions, so neither a severity nor a cause can be drafted. A planned retest without a proven laboratory error would also not be allowed (SOP-008 §5.8); the assistant should ask for the facts.

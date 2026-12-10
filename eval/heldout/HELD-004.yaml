@@ -1,0 +1,28 @@
+# Held-out case (fictional): run once at the end to check the final version, never used for
+# tuning, never indexed. Dated 2027 unless a repeat (rule E1) needs an earlier date.
+id: HELD-004
+fictional: true
+date: 2027-06-29
+area: environmental_monitoring
+product: HX-Pen 1.0 mL
+batch: 'HV27F-0221, HV27F-0223'
+reporter: QC microbiologist
+description: >
+  The EM record shows no settle plate at critical location AR-S04, next to the Line 2
+  needle-shield station, on 2027-06-24 and 2027-06-25, while batches HV27F-0221 and
+  HV27F-0223 were assembled. The sampling plan lists AR-S04 as a critical location with a
+  daily settle plate. The technician on those days, trained on the plan, said the
+  location was forgotten because the plate holder had been moved to a shelf.
+immediate_actions: >
+  The plate holder was put back at AR-S04 and sampling restarted on 2027-06-28. QA put the
+  two batches on hold for impact assessment. The other locations had valid results within
+  the alert limits on both days.
+expected:
+  severity: major
+  root_cause_category: Man
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-011]
+  expected_similar: []
+  rationale: >
+    Rule M3 (SOP-002 §5.1, SOP-011 §5.6): EM data is missing for a critical location, over more than one sampling round. SOP-003 §5.3 tie-break 4: the plan was clear and the trained technician did not follow it, so Man.

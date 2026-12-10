@@ -1,0 +1,27 @@
+# Held-out case (fictional): run once at the end to check the final version, never used for
+# tuning, never indexed. Dated 2027 unless a repeat (rule E1) needs an earlier date.
+id: HELD-003
+fictional: true
+date: 2027-06-22
+area: packaging
+product: HX-Pen 2.25 mL
+batch: HV27F-0219
+reporter: Packaging operator
+description: >
+  On packaging Line P2, the label applicator placed labels crooked on pens from 08:40 to
+  09:05. The camera, which checks label presence and position on every unit, rejected
+  52 pens to the locked reject bin. Maintenance found the rubber pad of the applicator
+  worn through at one edge, so the label slipped as it was pressed on.
+immediate_actions: >
+  The line was stopped at 09:05, the pad was replaced and the first units after the repair
+  were checked. The 52 rejected pens were counted at reconciliation and destroyed. No
+  crooked label was found on the packed pens checked by QA.
+expected:
+  severity: minor
+  root_cause_category: Machine
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-009]
+  expected_similar: []
+  rationale: >
+    Rule m5 (SOP-002 §5.1): the camera checks every unit and removed every defective one, so nothing defective is left and M1 does not apply. SOP-003 §5.3 tie-break 1: a worn part of production equipment, Machine.

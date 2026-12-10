@@ -1,0 +1,28 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-017
+fictional: true
+date: 2027-04-27
+area: incoming_inspection
+product: HX-Pen 1.0 mL
+batch: 'Rear cap lot RC-2704-02'
+reporter: QA reviewer
+description: >
+  At QA review of the inspection record, the rear cap lot RC-2704-02 (3,000 units) had
+  been inspected on a sample of 80 units. SOP-006 §5.2 requires 125 units for a lot of
+  1,201-3,200 units. The inspector followed the inspection plan of the material, which
+  states a fixed sample of 80 units for every lot size; the plan had not been updated
+  when the sampling table changed. No defect was found in the 80 units.
+immediate_actions: >
+  The lot stayed in quarantine. 45 more units were inspected the same day, for a total
+  sample of 125: no defect. QA then released the lot. The inspection plans of all
+  materials were checked for the same error.
+expected:
+  severity: minor
+  root_cause_category: Method
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-006]
+  expected_similar: []
+  rationale: >
+    Rule m1 (SOP-002 §5.1): a procedural error with no impact on product or data integrity, since the lot was still in quarantine and the full sample showed no defect. SOP-003 §5.3 tie-break 4: the inspector followed the written inspection plan, which was wrong, so the procedure allowed the error: Method.

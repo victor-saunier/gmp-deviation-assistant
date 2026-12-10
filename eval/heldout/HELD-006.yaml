@@ -1,0 +1,27 @@
+# Held-out case (fictional): run once at the end to check the final version, never used for
+# tuning, never indexed. Dated 2027 unless a repeat (rule E1) needs an earlier date.
+id: HELD-006
+fictional: true
+date: 2027-07-06
+area: documentation
+product: HX-Pen 2.25 mL
+batch: HV27G-0230
+reporter: Shift leader
+description: >
+  At 07:10 the shift leader found that the batch record of HV27G-0230 already had the
+  operator signature and the time 08:00 for the hourly in-process check of 08:00, which had
+  not yet been performed. The operator said they signed the 08:00 and 09:00 entries in
+  advance to save time during the morning start.
+immediate_actions: >
+  The shift leader informed QA at once. QA secured the batch record, and the pre-signed
+  entries were crossed out, annotated and witnessed. The 08:00 and 09:00 checks were
+  performed and recorded at the right time by another operator.
+expected:
+  severity: critical
+  root_cause_category: Man
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-005]
+  expected_similar: []
+  rationale: >
+    Rule C3 (SOP-002 §5.1, SOP-005 §5.7): pre-signing a step before it is done is deliberate falsification of GMP data, critical. SOP-003 §5.3: a deliberate act by an individual, Man.

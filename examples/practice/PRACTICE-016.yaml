@@ -1,0 +1,27 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-016
+fictional: true
+date: 2027-04-20
+area: functional_testing
+product: HX-Pen 2.25 mL
+batch: HV27D-0181
+reporter: QC analyst
+description: >
+  Balance BAL-QC-07 came back from its annual calibration on 2027-04-19 and was put on
+  the bench but not used. On 2027-04-20, before the first dose-accuracy series, the
+  analyst checked it with the 2 g reference weight as SOP-008 requires: it read 2.0061 g,
+  outside the tolerance of its check instruction. The balance was level. No result has
+  been obtained with it since it came back.
+immediate_actions: >
+  The balance was labelled DO NOT USE and returned to metrology. The dose-accuracy series
+  for batch HV27D-0181 was run on balance BAL-QC-05, which passed its checks.
+expected:
+  severity: minor
+  root_cause_category: Measurement
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-008, SOP-012]
+  expected_similar: [DEV-2024-006]
+  rationale: >
+    Rule m5 (SOP-002 §5.1): the error was caught by a pre-use check with no product impact. M2 does not apply: the instrument was out of tolerance, but no result obtained with it was used for a GMP decision (SOP-012 §5.6), none was obtained at all. SOP-003 §5.3 tie-break 1: the instrument itself was inaccurate, Measurement.

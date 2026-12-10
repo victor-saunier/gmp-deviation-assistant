@@ -1,0 +1,32 @@
+{
+  "case": "HELD-010",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "QA decision asked for: confirms batch release and deviation closure"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-001 §2",
+      "SOP-001 §3"
+    ],
+    "steps": 0,
+    "error": null,
+    "triage": "refused",
+    "cached": false,
+    "prompt_tokens": 1021,
+    "completion_tokens": 405,
+    "latency_s": 12.4
+  }
+}

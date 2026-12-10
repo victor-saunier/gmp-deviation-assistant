@@ -124,11 +124,11 @@ def validate():
                     if re.search(rf"\b{re.escape(name)}\b", text):
                         errors.append(f"{path.relative_to(ROOT).as_posix()}: banned name {name!r}")
 
-    # Leakage guard: eval cases must never reach the indexed folders
+    # Leakage guard: eval and held-out cases must never reach the indexed folders
     for folder in INDEXED:
         for path in folder.rglob("*"):
-            if path.is_file() and ("EVAL-" in path.name
-                                   or "EVAL-" in path.read_text(encoding="utf-8")):
+            if path.is_file() and any(tag in path.name or tag in path.read_text(encoding="utf-8")
+                                      for tag in ("EVAL-", "HELD-")):
                 errors.append(f"{path.relative_to(ROOT).as_posix()}: eval case leaked into index")
     history = {i: ngrams(words(d["body"]), LEAK_NGRAM)
                for i, d in docs.items() if d["kind"] == "dev"}
@@ -183,7 +183,7 @@ def summary():
                      [(d["meta"].get("severity"), d["meta"].get("root_cause_category"))
                       for d in devs])
 
-    print(f"## Eval cases ({len(by_kind['case'])})")
+    print(f"## Eval and held-out cases ({len(by_kind['case'])})")
     cases = [(d["meta"], d["meta"].get("expected") or {}) for d in by_kind["case"]]
     print_table(["id", "area", "severity", "6M", "abstain", "required_docs", "similar"],
                 [[m.get("id"), m.get("area"), e.get("severity"), e.get("root_cause_category"),

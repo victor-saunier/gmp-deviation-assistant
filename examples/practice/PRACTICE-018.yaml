@@ -1,0 +1,28 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-018
+fictional: true
+date: 2027-05-04
+area: packaging
+product: HX-Pen 2.25 mL
+batch: HV27E-0190
+reporter: QA reviewer
+description: >
+  At batch record review, the first-off check of the carton coder for batch HV27E-0190
+  (packaging Line P2, 2027-05-03) was signed by the operator only. The field for the
+  second-person verification was empty. SOP-009 §5.3 requires a second person to verify
+  and sign. The operator, trained on SOP-009, said the shift leader was busy and the line
+  was started without waiting.
+immediate_actions: >
+  QA checked the first-off samples attached to the batch record and the retained cartons:
+  lot number and expiry date were correct and legible. The camera records showed no
+  rejects for code readability. The operator and the shift were reminded of SOP-009 §5.3.
+expected:
+  severity: minor
+  root_cause_category: Man
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-009]
+  expected_similar: []
+  rationale: >
+    Rule m1 (SOP-002 §5.1): a GDP or procedural error with no impact on product or data integrity, as the codes were checked afterwards and found correct. SOP-003 §5.3 tie-break 4: the procedure was clear and the trained operator did not follow it, so Man.
