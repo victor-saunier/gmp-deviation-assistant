@@ -1,0 +1,74 @@
+{
+  "case": "EVAL-013",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The defect rate exceeded the action limit (2.9% > 2%), detected by the vision system, and the line was stopped before release (rule M1).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The press insert's contact face wore through its hard coating due to gradual mechanical stress, leading to insufficient press force.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-017"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the worn press insert and schedule immediate recalibration of the press tool.",
+        "citations": [
+          "SOP-007 §5.6"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional hourly press-force monitoring to detect gradual wear.",
+        "citations": [
+          "SOP-007 §5.4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review and update the preventive maintenance schedule for press tools to include more frequent wear inspections.",
+        "citations": [
+          "SOP-007 §5.6"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.6",
+      "SOP-007 §5.1",
+      "DEV-2025-015 §1",
+      "DEV-2025-015 §4",
+      "DEV-2024-017 §1",
+      "DEV-2024-017 §4",
+      "DEV-2024-003 §1",
+      "DEV-2024-003 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13697,
+    "completion_tokens": 1988,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 95.8
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "case": "EVAL-019",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation meets rule M7 (line clearance failure: previous batch material found after next batch started and contained) from SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The line clearance checklist did not include a step to verify the diverter flap's full movement and hinge spring integrity, leading to undetected material from the previous batch.",
+      "citations": [
+        "SOP-010 §5.2",
+        "DEV-2024-021 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-021"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Update the line clearance checklist to include a step for inspecting the diverter flap's full movement and hinge spring integrity.",
+        "citations": [
+          "SOP-010 §5.2",
+          "DEV-2024-021 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a preventive maintenance schedule for all reject chute mechanisms to prevent hinge spring failures.",
+        "citations": [
+          "SOP-003 §5.3",
+          "SOP-010 §5.5"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Conduct a root cause analysis for the hinge spring failure to determine if it's a design or wear-related issue.",
+        "citations": [
+          "SOP-003 §5.3",
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-010 §5.5",
+      "SOP-010 §5.3",
+      "SOP-010 §5.2",
+      "DEV-2024-021 §1",
+      "DEV-2024-021 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2025-006 §1",
+      "DEV-2025-006 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14489,
+    "completion_tokens": 2551,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 129.8
+  }
+}

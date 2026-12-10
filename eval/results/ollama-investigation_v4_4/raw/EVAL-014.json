@@ -1,0 +1,68 @@
+{
+  "case": "EVAL-014",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "The deviation meets rule M2 (measuring instrument out of tolerance used for GMP decisions) and is a repeat of DEV-2025-013 (same root cause/category), triggering E1 escalation to critical.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-002 §5.2"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The internal flow sensor drifted out of tolerance, leading to inaccurate air volume measurement.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-013"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement daily flow verification for active air samplers instead of annual checks",
+        "citations": [
+          "SOP-011 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Revalidate all environmental monitoring data collected since 2025-09-08",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.3",
+      "SOP-011 §5.4",
+      "SOP-011 §5.6",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4",
+      "DEV-2025-005 §1",
+      "DEV-2025-005 §4",
+      "DEV-2024-024 §1",
+      "DEV-2024-024 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13952,
+    "completion_tokens": 1937,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 98.1
+  }
+}

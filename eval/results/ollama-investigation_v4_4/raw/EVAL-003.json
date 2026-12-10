@@ -1,0 +1,75 @@
+{
+  "case": "EVAL-003",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Defect caught by QA in-process control (m5) with no product impact",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Operator bypassed SOP-009 §5.1 requirements by not scanning the pallet or obtaining second-person verification",
+      "citations": [
+        "SOP-009 §5.1"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-013",
+      "DEV-2025-012"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Reinforce second-person verification for pallet loading",
+        "citations": [
+          "SOP-009 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement automated pallet scanning before loading",
+        "citations": [
+          "SOP-009 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Retrain operators on SOP-009 §5.1 material verification",
+        "citations": [
+          "SOP-009 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.3",
+      "SOP-009 §5.2",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14180,
+    "completion_tokens": 2198,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 110.6
+  }
+}

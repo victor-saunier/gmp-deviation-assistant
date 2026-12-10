@@ -1,0 +1,74 @@
+{
+  "case": "EVAL-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "C1: Defect (needle extension error) may have reached released product, risking dose failure",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "DG-02's measuring rack wear caused systematic error growth across its range",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace DG-02's worn measuring rack and recalibrate",
+        "citations": [
+          "SOP-012 §5.6"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement quarterly calibration checks for critical gauges",
+        "citations": [
+          "SOP-012 §5.2"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Retest affected batches HV25J-0302, HV25J-0306, HV25K-0309 with a validated gauge",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-012 §5.6",
+      "SOP-012 §5.3",
+      "SOP-012 §5.2",
+      "DEV-2025-016 §1",
+      "DEV-2025-016 §4",
+      "DEV-2025-009 §1",
+      "DEV-2025-009 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14508,
+    "completion_tokens": 2388,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 125.4
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-011",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "The deviation meets **C2** (mix-up of labelling in released product) as the cartons with incorrect expiry dates were already shipped. The first-off check failed to catch the error, indicating a breakdown in the in-process control.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The carton coder's expiry date settings were incorrectly configured, leading to the wrong date being printed on cartons despite the first-off check passing.",
+      "citations": [
+        "SOP-009 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-012"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Revalidate all coder settings and recalibrate the carton coder immediately.",
+        "citations": [
+          "SOP-009 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional verification steps for expiry date entry, including a second person double-checking the coder settings before line start.",
+        "citations": [
+          "SOP-009 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.7",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 23771,
+    "completion_tokens": 3924,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 237.0
+  }
+}

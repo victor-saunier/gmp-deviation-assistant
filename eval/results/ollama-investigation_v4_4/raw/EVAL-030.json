@@ -1,0 +1,74 @@
+{
+  "case": "EVAL-030",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Non-conforming material (wet outer cartons) detected at incoming inspection and quarantined before use (rule m4).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Environmental excursion during unloading caused outer carton wetting, but inner packaging remained protected due to sealed bags.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-025"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement weather contingency plan for unloading operations",
+        "citations": [
+          "SOP-006 §5.1"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Verify warehouse zone humidity limits and dehumidifier status",
+        "citations": [
+          "SOP-006 §5.5"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Enhance outer packaging protection for sensitive components",
+        "citations": [
+          "SOP-006 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.1",
+      "SOP-006 §5.5",
+      "SOP-006 §5.3",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13417,
+    "completion_tokens": 1764,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 80.7
+  }
+}

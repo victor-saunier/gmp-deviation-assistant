@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-012",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The force tester was not used during calibration, so no released product was affected. The accuracy ratio gap constitutes a calibration paperwork gap with no impact on results (m3).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The reference load cell used during calibration had an insufficient accuracy ratio (0.12 N uncertainty) compared to FT-01's tolerance (+/-0.30 N), violating SOP-012 §5.4's 4:1 requirement.",
+      "citations": [
+        "SOP-012 §5.4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Verify all external calibration certificates include reference standards with an accuracy ratio of at least 4:1",
+        "citations": [
+          "SOP-012 §5.4"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Re-validate the calibration procedure for force testers to ensure reference load cells meet required accuracy ratios",
+        "citations": [
+          "SOP-012 §5.4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-012 §5.4",
+      "SOP-012 §5.3",
+      "SOP-012 §5.5",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4",
+      "DEV-2025-011 §1",
+      "DEV-2025-011 §4",
+      "DEV-2024-019 §1",
+      "DEV-2024-019 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 19294,
+    "completion_tokens": 6116,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 344.0
+  }
+}

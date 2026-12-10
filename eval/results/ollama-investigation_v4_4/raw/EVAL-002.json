@@ -1,0 +1,76 @@
+{
+  "case": "EVAL-002",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "M1: Major defect found in sample (3/200 units) and contained before release",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's mould tooling defect caused incomplete moulding of grip ribs",
+      "citations": [
+        "DEV-2025-007 §4",
+        "DEV-2024-001 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-007",
+      "DEV-2024-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reject the non-conforming lot NSR-2510-108 and initiate supplier investigation",
+        "citations": [
+          "SOP-006 §5.6"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review supplier's mould maintenance procedures and enforce stricter quality checks",
+        "citations": [
+          "SOP-006 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Verify all active supplier lots for similar defects using 100% inspection",
+        "citations": [
+          "SOP-006 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.2",
+      "SOP-006 §5.3",
+      "SOP-006 §5.6",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4",
+      "DEV-2024-015 §1",
+      "DEV-2024-015 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14367,
+    "completion_tokens": 2404,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 118.5
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "case": "EVAL-020",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The defect was caught by the camera in-process control (SOP-009 §5.4) and no product was released. The root cause is a material defect (SOP-003 §5.3), fitting rule m5.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-003 §5.3"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The carton's glued side seam failed due to insufficient adhesive bonding, likely caused by a defect in the supplier's material or manufacturing process.",
+      "citations": [
+        "SOP-003 §5.3",
+        "DEV-2025-007 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-007"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Inspect supplier's material quality and verify glue formulation compliance",
+        "citations": [
+          "SOP-009 §5.1",
+          "DEV-2025-007 §4"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Implement additional visual inspection of carton seams before loading",
+        "citations": [
+          "SOP-009 §5.4",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review and update material acceptance criteria for carton adhesives",
+        "citations": [
+          "SOP-009 §5.1",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13763,
+    "completion_tokens": 2172,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 101.5
+  }
+}
