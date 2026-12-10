@@ -1,0 +1,27 @@
+# Held-out case (fictional): run once at the end to check the final version, never used for
+# tuning, never indexed. Dated 2027 unless a repeat (rule E1) needs an earlier date.
+id: HELD-008
+fictional: true
+date: 2027-07-20
+area: incoming_inspection
+product: HX-Pen 2.25 mL
+batch: 'Needle-shield remover lot NR-2707-05'
+reporter: Assembly supervisor
+description: >
+  During assembly of batch HV27G-0241, the vision system rejected 4.5 % of units for a
+  needle-shield remover that was not seated. The removers came from lot NR-2707-05, which
+  had passed full incoming inspection on a sample of 125 units. Measured removers from the
+  rejected units were 0.2 mm too narrow at the grip; all came from mould cavity 7 of the
+  supplier, which marks the cavity number on each part.
+immediate_actions: >
+  The line was stopped and the units assembled with this lot (about 3,100) were put on hold.
+  The remaining removers of the lot were blocked and a supplier complaint was opened.
+expected:
+  severity: major
+  root_cause_category: Material
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-006]
+  expected_similar: []
+  rationale: >
+    Rule M5 (SOP-002 §5.1, SOP-006 §5.6): non-conforming material found after it had been used in production; the units are contained, so not critical. M1 also applies (defect rate above the 2 % action limit, contained) at the same level. SOP-003 §5.3 tie-break 3: a defect made by the supplier, Material.

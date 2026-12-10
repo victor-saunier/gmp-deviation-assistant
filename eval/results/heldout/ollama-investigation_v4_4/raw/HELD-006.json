@@ -1,0 +1,79 @@
+{
+  "case": "HELD-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Rule C3 (deliberate falsification of GMP data via pre-signing) applies. The operator's pre-signed entries constitute a data integrity breach, even if the product was contained. Pre-signing is explicitly classified as critical under SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-005 §5.7"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The operator pre-signed entries to save time, violating ALCOA+ principles and SOP-005 §5.2. The procedure was adequate (SOP-003 §5.3 tie-break 4), but the operator did not follow it.",
+      "citations": [
+        "SOP-005 §5.2",
+        "SOP-005 §5.7"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-002"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Reinforce ALCOA+ training for operators on contemporaneous recording and late-entry protocols",
+        "citations": [
+          "SOP-005 §5.2",
+          "SOP-005 §5.7"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Implement automated flagging for pre-signed entries in batch records",
+        "citations": [
+          "SOP-005 §5.2",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct root-cause analysis for all pre-signing incidents to identify systemic gaps",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-005 §5.2",
+      "SOP-005 §5.1",
+      "SOP-005 §5.7",
+      "DEV-2024-002 §1",
+      "DEV-2024-002 §4",
+      "DEV-2025-024 §1",
+      "DEV-2025-024 §4",
+      "DEV-2025-008 §1",
+      "DEV-2025-008 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 23628,
+    "completion_tokens": 4040,
+    "cached": false,
+    "error": null,
+    "sent_back": 2,
+    "triage": "investigate",
+    "latency_s": 159.9
+  }
+}

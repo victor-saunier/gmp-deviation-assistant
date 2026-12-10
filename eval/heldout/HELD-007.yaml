@@ -1,0 +1,27 @@
+# Held-out case (fictional): run once at the end to check the final version, never used for
+# tuning, never indexed. Dated 2027 unless a repeat (rule E1) needs an earlier date.
+id: HELD-007
+fictional: true
+date: 2027-07-13
+area: line_clearance
+product: HX-Pen 1.0 mL
+batch: HV27G-0236
+reporter: QA specialist
+description: >
+  At QA verification of the line clearance of packaging Line P1 before batch HV27G-0236,
+  QA found one leaflet of the previous batch caught under the label unwinder. The operator
+  had cleared every place on the line checklist and signed. The checklist of Line P1,
+  version 3, lists the unwinder reel but not the space under it.
+immediate_actions: >
+  The leaflet was removed and recorded on the checklist. QA repeated the verification and
+  signed; the line then started. The line owner was asked to add the space under the
+  unwinder to the checklist.
+expected:
+  severity: minor
+  root_cause_category: Method
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-010]
+  expected_similar: []
+  rationale: >
+    Rule m5 (SOP-002 §5.1): the material was caught by the QA verification before the start, with no product impact; M7 does not apply because the next batch had not started. SOP-003 §5.3 tie-break 4: the operator followed the checklist, which missed that place (SOP-010 §5.2), so the procedure allowed the error: Method.

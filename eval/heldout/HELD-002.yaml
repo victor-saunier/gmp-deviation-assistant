@@ -1,0 +1,27 @@
+# Held-out case (fictional): run once at the end to check the final version, never used for
+# tuning, never indexed. Dated 2027 unless a repeat (rule E1) needs an earlier date.
+id: HELD-002
+fictional: true
+date: 2027-06-15
+area: calibration
+product: HX-Pen 1.0 mL
+batch: 'HV27E-0201, HV27E-0204, HV27F-0209'
+reporter: Metrology technician
+description: >
+  At its 6-monthly calibration, depth gauge DG-QC-03 read 0.4 mm too short against the
+  reference standard (as found; tolerance ±0.05 mm). Since its last good calibration it
+  was used for the needle-extension release test of three batches, HV27E-0201, HV27E-0204
+  and HV27F-0209, all released to the market. Corrected by 0.4 mm, several results of
+  HV27E-0204 would be above the 7.0 mm upper limit.
+immediate_actions: >
+  The gauge was withdrawn. QA blocked the stock of the three batches still on site and
+  informed the Head of QA. Retained samples of HV27E-0204 were tested on a calibrated gauge.
+expected:
+  severity: critical
+  root_cause_category: Measurement
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-012]
+  expected_similar: []
+  rationale: >
+    Rule C1 (SOP-002 §5.1, SOP-012 §5.6): released batches have results from an instrument later found out of tolerance, and an impact on needle extension cannot be excluded. SOP-003 §5.3 tie-break 1: the instrument itself was out of tolerance as found, Measurement.

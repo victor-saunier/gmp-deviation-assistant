@@ -1,4 +1,4 @@
-"""Load the data corpora (SOPs, regulations, past deviations, eval cases) from disk."""
+"""Load the data corpora (SOPs, regulations, past deviations, eval and held-out cases)."""
 
 import re
 from pathlib import Path
@@ -11,6 +11,7 @@ REGS = ROOT / "data" / "regulations"
 DEVS = ROOT / "data" / "deviations_history"
 INDEXED = (SOPS, REGS, DEVS)  # the only folders retrieval will ever index
 CASES = ROOT / "eval" / "cases"
+HELDOUT = ROOT / "eval" / "heldout"  # final check set: run once at the end, never tuned on
 
 REF_RE = re.compile(
     r"\b(SOP-\d{3}|DEV-\d{4}-\d{3}|REG-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?: §(\d+(?:\.\d+)*))?"
@@ -31,7 +32,7 @@ def load():
     """Load every corpus. Returns (docs, errors); docs maps id -> record."""
     docs, errors = {}, []
     sources = [(SOPS, "sop", "*.md"), (REGS, "reg", "*.md"), (DEVS, "dev", "*.md"),
-               (CASES, "case", "*.yaml")]
+               (CASES, "case", "*.yaml"), (HELDOUT, "case", "*.yaml")]
     for folder, kind, pattern in sources:
         for path in sorted(folder.glob(pattern)):
             rel = path.relative_to(ROOT).as_posix()

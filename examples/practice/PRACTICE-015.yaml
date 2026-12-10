@@ -1,0 +1,28 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-015
+fictional: true
+date: 2027-04-13
+area: environmental_monitoring
+product: HX-Pen 2.25 mL
+batch: HV27D-0175
+reporter: EM technician
+description: >
+  The weekly non-viable particle round in the assembly room gave, for particles of 0.5 um
+  and larger, 2,050,000 per m3 at location AR-P02 and 3,900,000 per m3 at location AR-P06,
+  next to Line 2, during assembly of batch HV27D-0175. All other locations were below the
+  alert limit. Facility maintenance found that the seal of the ceiling air diffuser above
+  AR-P06 had come loose, so unfiltered air from the ceiling void entered the room.
+immediate_actions: >
+  QA was informed the same day. The diffuser seal was refitted and the room was cleaned.
+  AR-P02 and AR-P06 were resampled after the repair: both below the alert limit. Batch
+  HV27D-0175 was put on hold for impact assessment.
+expected:
+  severity: major
+  root_cause_category: Environment
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-011]
+  expected_similar: []
+  rationale: >
+    Against the SOP-011 §5.4 limits, AR-P02 exceeded only the alert limit (rule m2) and AR-P06 exceeded the action limit (rule M3). Both rules apply; the highest decides (SOP-002 §5.1): major, rule M3. SOP-003 §5.3 tie-break 2: the HVAC air diffuser is a facility system, Environment.

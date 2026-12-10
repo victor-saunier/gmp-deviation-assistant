@@ -1,0 +1,27 @@
+# Held-out case (fictional): run once at the end to check the final version, never used for
+# tuning, never indexed. Dated 2027 unless a repeat (rule E1) needs an earlier date.
+id: HELD-005
+fictional: true
+date: 2026-03-04
+area: functional_testing
+product: HX-Pen 1.0 mL
+batch: HV26C-0118
+reporter: QC reviewer
+description: >
+  At review of the dose-accuracy series of batch HV26C-0118 (32 units, run on 2026-03-03 on
+  balance BAL-QC-04), the level field of the preparation record was empty. The bench had
+  been cleaned at noon and the balance lifted and put back; the analyst, qualified for the
+  test, did not check the level indicator before the series, as SOP-008 §5.2 requires.
+  All 32 results were within 0.95-1.05 mL.
+immediate_actions: >
+  The series was declared invalid. The balance was levelled, checked with the reference
+  weight, and the test was repeated on 32 test reserve units: all within specification.
+expected:
+  severity: major
+  root_cause_category: Man
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-008]
+  expected_similar: [DEV-2025-010]
+  rationale: >
+    Base rule m5 (SOP-002 §5.1): an error caught by an in-process control (the review and the retest) with no product impact, minor. But DEV-2025-010 (2025-05-16, under 10 months before) had the same failure mode (balance BAL-QC-04 not levelled after being moved for bench cleaning) and the same root cause (Man): a repeat, so rule E1 (SOP-002 §5.2) raises it one level to major. SOP-003 §5.3 tie-break 1: setting up an instrument wrongly is Man.

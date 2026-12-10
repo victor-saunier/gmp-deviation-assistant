@@ -1,0 +1,69 @@
+{
+  "case": "HELD-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation falls under rule M7 (Line clearance failure) in SOP-002 §5.1, as material from the previous batch was found after the next batch had started but was contained. No released product was affected.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The checklist for Line P1 did not include the space under the unwinder reel, creating a procedural gap that allowed the leaflet to remain undetected.",
+      "citations": [
+        "SOP-010 §5.2"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-012",
+      "DEV-2025-006"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Update the Line P1 checklist to include the space under the unwinder reel",
+        "citations": [
+          "SOP-010 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct training on checklist completeness for all line operators",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-010 §5.3",
+      "SOP-010 §5.2",
+      "SOP-010 §5.5",
+      "DEV-2024-012 §1",
+      "DEV-2024-012 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2025-006 §1",
+      "DEV-2025-006 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12747,
+    "completion_tokens": 1505,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 57.0
+  }
+}

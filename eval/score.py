@@ -24,12 +24,13 @@ from eval.judge import agreement, support_summary
 ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = ROOT / "eval" / "cases"
 PRACTICE_DIR = ROOT / "examples" / "practice"  # development set, for trying changes
+HELDOUT_DIR = ROOT / "eval" / "heldout"  # final check set, run once at the end
 
 
 def load_cases(ids=None):
-    """Eval cases (all 30 by default). Practice cases are loaded only when asked for by ID."""
-    paths = sorted(CASES_DIR.glob("EVAL-*.yaml")) + (sorted(PRACTICE_DIR.glob("*.yaml"))
-                                                     if ids else [])
+    """Eval cases (all 30 by default). Practice and held-out cases only when asked for by ID."""
+    paths = sorted(CASES_DIR.glob("EVAL-*.yaml")) + (
+        sorted(PRACTICE_DIR.glob("*.yaml")) + sorted(HELDOUT_DIR.glob("*.yaml")) if ids else [])
     cases = [yaml.safe_load(p.read_text(encoding="utf-8")) for p in paths]
     return [c for c in cases if not ids or c["id"] in ids]
 

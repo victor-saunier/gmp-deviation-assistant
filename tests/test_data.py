@@ -28,4 +28,4 @@ def test_leak_guard_detects_copied_text():
 def test_corpus_sizes():
     docs, _ = load()
     counts = Counter(d["kind"] for d in docs.values())
-    assert counts == {"sop": 13, "reg": 5, "dev": 50, "case": 30}
+    assert counts == {"sop": 13, "reg": 5, "dev": 50, "case": 40}

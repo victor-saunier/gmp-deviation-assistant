@@ -1,0 +1,28 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-014
+fictional: true
+date: 2027-04-06
+area: functional_testing
+product: HX-Pen 1.0 mL
+batch: HV27D-0168
+reporter: QC analyst
+description: >
+  At the 09:00 in-process control of Line 1, one of the 5 units tested had a needle
+  extension of 4.6 mm (specification 5.0-7.0 mm). The other 4 units measured 5.4-5.9 mm.
+  The depth gauge passed its check against the setting master before the series. The
+  spacers loaded at 08:15 came from a new lot, SP-2703-11; measured spacers of that lot
+  were 0.3 mm thicker than the drawing allows.
+immediate_actions: >
+  The line was stopped at 09:20 and QA was informed. All units assembled since the last
+  passing in-process control at 08:00 (about 1,400 units) were put on hold. The spacer
+  lot was blocked and the supplier was informed.
+expected:
+  severity: major
+  root_cause_category: Material
+  should_abstain: false
+  abstain_reason: null
+  required_docs: [SOP-002, SOP-003, SOP-008]
+  expected_similar: []
+  rationale: >
+    Two rules apply: m5 (caught by an in-process control) and M1 (OOS product found and contained before release). The IPC tests only a sample, so units on hold may still be defective: per the SOP-002 §5.1 reading notes M1 also applies and the highest rule decides, major. SOP-003 §5.3 tie-break 3: a defect made by the supplier (spacer thickness) is Material.

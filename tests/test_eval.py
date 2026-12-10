@@ -58,6 +58,16 @@ def test_all_30_cases_have_labels_the_scorer_needs():
         assert score_case(c["expected"], None)["failed"]
 
 
+def test_held_out_cases_load_only_by_id_and_are_never_indexed():
+    from backend.chunks import build_chunks
+    from backend.corpus import HELDOUT, INDEXED
+    assert not [c for c in load_cases() if c["id"].startswith("HELD-")]
+    ids = {f"HELD-{i:03d}" for i in range(1, 11)}
+    assert {c["id"] for c in load_cases(ids)} == ids
+    assert HELDOUT not in INDEXED
+    assert not [c["id"] for c in build_chunks() if "HELD-" in c["id"] + c["text"]]
+
+
 class FakeLLM:
     provider, model = "fake", "m"
 
