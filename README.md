@@ -1,65 +1,120 @@
 # GMP Deviation Assistant
 
-A GenAI **decision-support** tool that drafts deviation investigations for a fictional
-autoinjector (combination product) manufacturing site. The AI only drafts: it suggests
-severity, root-cause category, similar past deviations and CAPA, each claim backed by a
-citation. A qualified human reviewer always decides, and every step is recorded in an
-audit trail. The project's core is a measured evaluation on a held-out test set.
+When something goes wrong on a pharmaceutical production line, someone must open a
+**deviation**, rate how serious it is, find the root cause and propose corrective actions,
+all by digging through SOPs and past cases. This project is a GenAI **decision-support**
+tool that writes that first draft for a fictional autoinjector site: severity, 6M root
+cause, similar past deviations and CAPA, **every claim backed by a citation**. A qualified
+person always decides, and every step is kept in a tamper-evident audit trail.
+It runs on free tools only, with a local model on a laptop GPU.
+
+## Results
+Measured on **30 held-out cases** that the system never saw while it was built
+(24 that should be drafted, 6 that should be refused). Local model `qwen3:8b` via Ollama
+on a laptop RTX 4060. One case is about 3 points, so small gaps are noise.
+
+<!-- RESULTS-HEADLINE: v3 vs v4 table is updated when the v4 run ends -->
+| What is measured | Prompt v1 (start) | Prompt v3 (current) |
+|---|---|---|
+| Severity right | 7/24 (29 %) | 15/24 (62 %) |
+| Root cause (6M) right | 10/24 (42 %) | 19/24 (79 %) |
+| Refused when it should (missing facts, out of scope…) | 6/6 | 5/6 |
+| Runs with no valid draft | 8/30 | 0/30 |
+| Citations that really support their claim (judge model) | 10 % | 22 % |
+
+Prompt v4 (it reads the matching process SOPs and the closest past deviations before
+drafting) is being evaluated; its column is added here when the run ends. All versions and
+more metrics are in [Evaluation](#evaluation).
+
+**What this means:** the drafts are useful as a starting point but are wrong often enough
+that a person must check every one. That is the design: the AI drafts, a human decides.
+
+![Review page: AI proposal next to the cited passages](docs/img/m4-review.png)
 
 > **Data disclaimer:** everything in this repository is fictional or public.
 > "Helvion Injectables AG" is a **fictional** site. No real company's data is used.
 >
 > **Regulatory positioning:** this project is *inspired by GAMP 5 and EU GMP draft Annex 22*.
-> It is **not** a validated system and makes no compliance claim.
+> It is **not** a validated system and makes no compliance claim. See
+> [VALIDATION.md](VALIDATION.md) for the risk assessment, the requirement-to-test table and
+> the known gaps.
+
+## How it works
+```mermaid
+flowchart LR
+    R["Deviation report<br/>(intake form)"] --> A["AI agent<br/>qwen3:8b, local"]
+    A -- "search tools" --> S["Hybrid search<br/>BM25 + embeddings"]
+    S --> C[("Corpus<br/>13 SOPs, 5 regulation summaries,<br/>50 past deviations")]
+    A --> K{"Code checks<br/>valid schema, cited passage<br/>was really retrieved, rule named"}
+    K -- "sent back to fix" --> A
+    K --> D["Draft with citations<br/>or refusal with missing facts"]
+    D --> U["Review UI (React)"]
+    U --> H["Human reviewer<br/>approve / edit / reject + reason"]
+    H --> L[("SQLite audit trail<br/>append-only, SHA-256 hash chain")]
+    D --> L
+    E["30 held-out eval cases<br/>never indexed"] -. "evaluation only" .-> A
+```
+1. A deviation is recorded through the intake form (or the API).
+2. The agent reads the severity and root-cause rules, searches the SOPs, regulations and
+   past deviations, and submits a structured draft.
+3. Code, not the model, checks the draft: it must match the schema, every citation must be a
+   passage the search really returned in this run, and the severity must name its rule.
+   If not, the draft goes back to the model to fix.
+4. The reviewer sees the report, the draft and the full text of every cited passage side by
+   side, then approves, edits or rejects with a reason.
+5. Every step is an audit entry linked to the previous one by a hash, so any later change to
+   the record is detected.
 
 ## Status
 M0 (data), M1 (retrieval), M2 (agent), M3 (evaluation) and M4 (review UI and audit trail)
-are done. Next: improving draft quality (prompt v4) and a second model run.
+are done. M5 (validation notes, polish) is in progress; prompt v4 is being evaluated.
 
-## Repository layout
-| Path | Content | Milestone |
-|---|---|---|
-| `data/` | Fictional SOPs, regulation summaries, past deviations (indexed for retrieval) | M0 |
-| `eval/cases/` | 30 held-out evaluation cases — **never indexed** | M0 |
-| `scripts/check_data.py` | Data validation + review summary tables | M0 |
-| `backend/` | Corpus loader, section chunks, hybrid search (BM25 + embeddings, RRF), LLM client, agent; later API | M1–M2 |
-| `prompts/` | Versioned prompts | M2 |
-| `eval/run.py` | Evaluation runner | M3 |
-| `frontend/` | React review UI (Vite, TypeScript, Tailwind) | M4 |
-
-## Setup (Windows, PowerShell)
+## Run it (Windows, PowerShell)
+Needs Python 3.11, Node.js LTS (`winget install OpenJS.NodeJS.LTS`) and
+[Ollama](https://ollama.com) with `ollama pull qwen3:8b` (or a free Groq or Gemini key).
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -e ".[dev]"
-.\.venv\Scripts\python -m pytest
-.\.venv\Scripts\python scripts\check_data.py
-```
-
-## Search the corpus (M1)
-```powershell
 .\.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python -m backend.search "pens left too long outside the cold room" --k 3
+.\.venv\Scripts\python -m pip install -e ".[dev]"
+copy .env.example .env          # choose the provider and model
+.\.venv\Scripts\python -m pytest
+.\scripts\start.ps1             # API in a second window, UI at http://localhost:5173
 ```
-Each result carries a citation ID such as `SOP-007 §5.3`. Options: `--kind sop|reg|dev`
-(repeatable) and `--mode hybrid|bm25|dense`. The first run downloads the embedding model
-(`BAAI/bge-small-en-v1.5`, about 130 MB) and builds the index in `.chroma/` (about 30 s).
-Tests that need the model are marked; `pytest -m "not model"` skips them.
 
-## Draft an investigation (M2)
-Copy `.env.example` to `.env` and fill in a free key and model ID (Gemini, Groq) or a local
-Ollama model. No paid API is needed.
+## Review app
+Started with `.\scripts\start.ps1` (see [Run it](#run-it-windows-powershell)). Five pages:
+
+- **Deviations**: every recorded deviation with its status, the AI proposal and the decision.
+- **New deviation**: the intake form; saving can start the AI draft straight away.
+- **Review**: the report, the AI draft and the full text of every cited passage side by side
+  (click a citation to highlight its source; the SOP-002 rule line the draft names is marked).
+  The reviewer types their name and approves, edits then approves, or rejects with a reason;
+  the page then shows "AI proposed / Human decided" field by field.
+- **Audit trail**: every entry with its hash, a **Verify chain** button and CSV/JSON export.
+- **Evaluation**: the v1 / v2 / v3 results table from `eval/results/`.
+
+When editing, the reviewer can also change the citations (only existing corpus sections are
+accepted). A recorded decision is never overwritten: **Correct this decision** adds a new,
+reasoned decision that supersedes it, and both stay on record and in the audit trail.
+
+| Deviations | Review: AI proposed / Human decided |
+|---|---|
+| ![Deviations list](docs/img/m4-list.png) | ![Review page](docs/img/m4-review.png) |
+| **Audit trail: chain verified** | **Evaluation results** |
+| ![Audit trail](docs/img/m4-audit.png) | ![Evaluation](docs/img/m4-results.png) |
+
+### Prepare a demo
+Stop the API first (the database file is in use while it runs), then:
 ```powershell
-.\.venv\Scripts\python -m backend.draft examples\DEMO-001.yaml --provider groq
+.\.venv\Scripts\python -m backend.demo --fresh --provider ollama
 ```
-The agent searches the SOPs, past deviations and regulations, then returns a validated
-`InvestigationDraft` as JSON: severity, 6M root cause, similar past deviations and CAPA, each
-claim with its own citation IDs, plus run details (model, prompt version, retrieved passages,
-steps, tokens, time). Every citation must be a passage a tool returned in that run. When the
-report lacks facts, the draft abstains and lists what is missing (`examples\DEMO-003.yaml`).
-LLM answers are cached in `.llm_cache/`, so a re-run costs no quota. The draft is decision
-support only: a qualified person reviews and decides.
+This keeps the old database as a backup, records the 3 demo deviations (`examples/DEMO-*.yaml`)
+through the API and drafts them (about 3 minutes the first time, instant afterwards because
+answers are cached). They wait in the list for a reviewer. To show that tampering is caught,
+`python -m backend.demo --tamper 3` rewrites audit entry #3 directly in the database, as someone
+with access to the file could; **Verify chain** then turns red and names entry #3.
 
-## Evaluate (M3)
+## Evaluation
 ```powershell
 .\.venv\Scripts\python -m eval.run --provider ollama
 ```
@@ -78,7 +133,7 @@ Citation support is checked by a second model, the judge (`JUDGE_MODEL` in `.env
 The second command writes a blind spot-check sheet (`spot_check.csv`) to fill in by hand;
 the third compares it with the judge. `python -m eval.score <run folder>` rebuilds the tables.
 
-### Results (local model)
+### All prompt versions (local model)
 Ollama `qwen3:8b` (thinking on, 12k context) on a laptop RTX 4060, all 30 held-out cases.
 Citation support judged by `openai/gpt-oss-20b`. With 30 cases, one case is about 3 points.
 
@@ -115,50 +170,54 @@ support the claim they are attached to. That is why the tool only drafts and a q
 person decides. The cloud comparison
 (Groq `openai/gpt-oss-120b`) is running within the free quota and will be added here.
 
-## Review app (M4)
-Needs Python (above) and Node.js LTS (`winget install OpenJS.NodeJS.LTS`).
-```powershell
-.\scripts\start.ps1
-```
-This starts the API in a second window and the UI at http://localhost:5173.
+## Limitations
+- Not validated; no login or electronic signatures (the reviewer types a name).
+- 30 home-made test cases: results are indicative, not proof. Prompts were tuned on
+  separate practice cases, never on the test cases.
+- One small local model; citation support is measured by another model, not yet by a person.
+- Many citations still point to a real passage that does not fully support the claim.
+- Full list and what a real validation would add: [VALIDATION.md](VALIDATION.md#5-known-gaps-what-a-real-validation-would-still-need).
 
-- **Deviations**: every recorded deviation with its status, the AI proposal and the decision.
-- **New deviation**: the intake form; saving can start the AI draft straight away.
-- **Review**: the report, the AI draft and the full text of every cited passage side by side
-  (click a citation to highlight its source; the SOP-002 rule line the draft names is marked).
-  The reviewer types their name and approves, edits then approves, or rejects with a reason;
-  the page then shows "AI proposed / Human decided" field by field.
-- **Audit trail**: every entry with its hash, a **Verify chain** button and CSV/JSON export.
-- **Evaluation**: the v1 / v2 / v3 results table from `eval/results/`.
-
-When editing, the reviewer can also change the citations (only existing corpus sections are
-accepted). A recorded decision is never overwritten: **Correct this decision** adds a new,
-reasoned decision that supersedes it, and both stay on record and in the audit trail.
-
-| Deviations | Review: AI proposed / Human decided |
+## Repository layout
+| Path | Content |
 |---|---|
-| ![Deviations list](docs/img/m4-list.png) | ![Review page](docs/img/m4-review.png) |
-| **Audit trail: chain verified** | **Evaluation results** |
-| ![Audit trail](docs/img/m4-audit.png) | ![Evaluation](docs/img/m4-results.png) |
+| `data/` | Fictional SOPs, regulation summaries, past deviations (indexed for search) |
+| `eval/cases/` | 30 held-out evaluation cases, **never indexed** |
+| `backend/` | Corpus, hybrid search, LLM client, agent, API, audit trail |
+| `prompts/` | Versioned prompts |
+| `eval/` | Evaluation runner, scorer, citation judge, results |
+| `frontend/` | React review UI (Vite, TypeScript, Tailwind) |
+| `scripts/` | Data checks, app start script |
+| `VALIDATION.md` | Intended use, risks, requirement-to-test table, data integrity, gaps |
 
-### Prepare a demo
-Stop the API first (the database file is in use while it runs), then:
+## Command-line tools
+### Search the corpus
 ```powershell
-.\.venv\Scripts\python -m backend.demo --fresh --provider ollama
+.\.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python -m backend.search "pens left too long outside the cold room" --k 3
 ```
-This keeps the old database as a backup, records the 3 demo deviations (`examples/DEMO-*.yaml`)
-through the API and drafts them (about 3 minutes the first time, instant afterwards because
-answers are cached). They wait in the list for a reviewer. To show that tampering is caught,
-`python -m backend.demo --tamper 3` rewrites audit entry #3 directly in the database, as someone
-with access to the file could; **Verify chain** then turns red and names entry #3.
+Each result carries a citation ID such as `SOP-007 §5.3`. Options: `--kind sop|reg|dev`
+(repeatable) and `--mode hybrid|bm25|dense`. The first run downloads the embedding model
+(`BAAI/bge-small-en-v1.5`, about 130 MB) and builds the index in `.chroma/` (about 30 s).
+Tests that need the model are marked; `pytest -m "not model"` skips them.
+
+### Draft one investigation
+Copy `.env.example` to `.env` and fill in a free key and model ID (Gemini, Groq) or a local
+Ollama model. No paid API is needed.
+```powershell
+.\.venv\Scripts\python -m backend.draft examples\DEMO-001.yaml --provider groq
+```
+The agent searches the SOPs, past deviations and regulations, then returns a validated
+`InvestigationDraft` as JSON: severity, 6M root cause, similar past deviations and CAPA, each
+claim with its own citation IDs, plus run details (model, prompt version, retrieved passages,
+steps, tokens, time). Every citation must be a passage a tool returned in that run. When the
+report lacks facts, the draft abstains and lists what is missing (`examples\DEMO-003.yaml`).
+LLM answers are cached in `.llm_cache/`, so a re-run costs no quota. The draft is decision
+support only: a qualified person reviews and decides.
 
 ### API
 To start only the API:
 ```powershell
-.\.venv\Scripts\python -m uvicorn backend.api:create_app --factory --port 8000
-```
-```powershell
-.\.venv\Scripts\python -m pip install -e ".[dev]"
 .\.venv\Scripts\python -m uvicorn backend.api:create_app --factory --port 8000
 ```
 Open http://localhost:8000/docs to try every endpoint in the browser. Data goes to `app.db`
