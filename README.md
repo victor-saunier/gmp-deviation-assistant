@@ -13,18 +13,27 @@ Measured on **30 held-out cases** that the system never saw while it was built
 (24 that should be drafted, 6 that should be refused). Local model `qwen3:8b` via Ollama
 on a laptop RTX 4060. One case is about 3 points, so small gaps are noise.
 
-<!-- RESULTS-HEADLINE: v3 vs v4 table is updated when the v4 run ends -->
-| What is measured | Prompt v1 (start) | Prompt v3 (current) |
-|---|---|---|
-| Severity right | 7/24 (29 %) | 15/24 (62 %) |
-| Root cause (6M) right | 10/24 (42 %) | 19/24 (79 %) |
-| Refused when it should (missing facts, out of scope…) | 6/6 | 5/6 |
-| Runs with no valid draft | 8/30 | 0/30 |
-| Citations that really support their claim (judge model) | 10 % | 22 % |
+<!-- RESULTS-HEADLINE -->
+Both columns use the same rules (SOP-002 version 3.2) and the same 30 cases.
 
-Prompt v4 (it reads the matching process SOPs and the closest past deviations before
-drafting) is being evaluated; its column is added here when the run ends. All versions and
-more metrics are in [Evaluation](#evaluation).
+| What is measured | Prompt v3 | Prompt v4.4 (current) |
+|---|---|---|
+| Severity right | 14/24 (58 %) | **19/24 (79 %)** |
+| Root cause (6M) right | 20/24 (83 %) | 19/24 (79 %) |
+| Refused when it should (missing facts, out of scope…) | 6/6 | 5/6 |
+| Drafted a case it should have refused / refused a good case | 0 / 1 | 1 / 1 |
+| Runs with no valid draft | 0/30 | 0/30 |
+| Required documents cited (recall) | 0.55 | **0.77** |
+| Similar past deviations found (recall) | 0.10 | **0.57** |
+| Citations that really support their claim (judge model) | 18 % | pending |
+| Median time per case | 72 s | 107 s |
+
+v4.4 reads the matching process-SOP sections and the 3 closest past deviations before
+drafting, asks a short "may I draft this?" question first, and code checks that a repeat
+(rule E1) really is a repeat. The first version (v1, older rules) was at 29 % severity and
+42 % root cause. The local model is not fully repeatable: two identical runs differ on about
+7 of 24 answers, so gaps of 1 or 2 cases are noise. The gains on severity and on finding the
+right documents and past cases are well beyond that. All versions are in [Evaluation](#evaluation).
 
 **What this means:** the drafts are useful as a starting point but are wrong often enough
 that a person must check every one. That is the design: the AI drafts, a human decides.
@@ -67,7 +76,7 @@ flowchart LR
 
 ## Status
 M0 (data), M1 (retrieval), M2 (agent), M3 (evaluation) and M4 (review UI and audit trail)
-are done. M5 (validation notes, polish) is in progress; prompt v4 is being evaluated.
+are done. M5 (validation notes, polish) is in progress. Prompt v4.4 is the current version.
 
 ## Run it (Windows, PowerShell)
 Needs Python 3.11, Node.js LTS (`winget install OpenJS.NodeJS.LTS`) and
@@ -134,6 +143,7 @@ The second command writes a blind spot-check sheet (`spot_check.csv`) to fill in
 the third compares it with the judge. `python -m eval.score <run folder>` rebuilds the tables.
 
 ### All prompt versions (local model)
+These runs (v1 to v3) used SOP-002 version 3.1. Version 3.2 added "Reading the table" notes; the v3 vs v4.4 comparison at the top uses 3.2.
 Ollama `qwen3:8b` (thinking on, 12k context) on a laptop RTX 4060, all 30 held-out cases.
 Citation support judged by `openai/gpt-oss-20b`. With 30 cases, one case is about 3 points.
 
