@@ -1,0 +1,107 @@
+{
+  "case": "PRACTICE-013",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "m7: Environmental excursion where product stayed within validated limits and TOR budget.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "m7: Environmental excursion... product stayed within its validated limits and TOR budget."
+        }
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "HVAC compressor start capacitor failure caused the temperature excursion.",
+      "citations": [
+        "SOP-003 §5.3",
+        "DEV-2025-001 §4"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "Facility and utility systems (HVAC...) → Environment..."
+        },
+        {
+          "citation": "DEV-2025-001 §4",
+          "quote": "Root cause (Environment): a failed start capacitor... category is Environment"
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace HVAC compressor start capacitor and verify HVAC system functionality.",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-003 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.3",
+            "quote": "The assembly room is kept at 18–25 °C... Room temperature is monitored continuously, with an alarm at 25 °C."
+          },
+          {
+            "citation": "SOP-003 §5.3",
+            "quote": "Facility and utilities (HVAC...) → Environment..."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement quarterly HVAC system maintenance checks and real-time temperature logging.",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.3",
+            "quote": "Room temperature is monitored continuously..."
+          },
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "m7: Environmental excursion... product stayed within validated limits..."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.1",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4",
+      "DEV-2024-018 §1",
+      "DEV-2024-018 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7237,
+    "completion_tokens": 1410,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 54.2
+  }
+}

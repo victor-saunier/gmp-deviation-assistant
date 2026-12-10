@@ -1,0 +1,45 @@
+{
+  "case": "HELD-009",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "batch number",
+      "how the deviation was detected",
+      "immediate actions taken beyond planning a retest"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.1",
+      "SOP-008 §5.4",
+      "SOP-008 §5.2",
+      "DEV-2024-023 §1",
+      "DEV-2024-023 §4",
+      "DEV-2025-002 §1",
+      "DEV-2025-002 §4",
+      "DEV-2025-016 §1",
+      "DEV-2025-016 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13091,
+    "completion_tokens": 1100,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 71.5
+  }
+}

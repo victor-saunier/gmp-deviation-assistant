@@ -1,0 +1,90 @@
+{
+  "case": "PRACTICE-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation falls under rule m6: Missed or invalid EM samples at non-critical locations, within a single sampling round. The sample was promptly corrected and did not affect product integrity.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "Missed or invalid EM samples at non-critical locations, within a single sampling round."
+        }
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "A human error in following the sampling plan, where the technician skipped a non-critical location due to a procedural oversight.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "An individual's performance (attention, slips, deliberate acts) or training/qualification status."
+        }
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Retrain the EM technician on sampling plan adherence and skipped-location verification procedures.",
+        "citations": [
+          "SOP-011 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.2",
+            "quote": "Samples are taken during routine operation. The technician follows the location list in the plan."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a digital checklist with mandatory confirmation of all locations sampled, including non-critical ones.",
+        "citations": [
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "Missed or invalid EM samples at non-critical locations, within a single sampling round."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.2",
+      "SOP-011 §5.3",
+      "SOP-011 §5.6",
+      "DEV-2024-014 §1",
+      "DEV-2024-014 §4",
+      "DEV-2024-022 §1",
+      "DEV-2024-022 §4",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7026,
+    "completion_tokens": 1273,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 48.9
+  }
+}

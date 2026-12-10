@@ -1,0 +1,92 @@
+{
+  "case": "PRACTICE-012",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Escalated from minor (m7) to major under E1 due to repeat of the same failure mode and root cause within 12 months.",
+      "citations": [
+        "SOP-002 §5.2"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.2",
+          "quote": "E1 Repeat. If the deviation is a repeat [...] raise the classification one level: minor → major."
+        }
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The HVAC unit's start capacitor failure caused the temperature excursion, classified as an Environment issue per tie-break rule 2.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "Facility and utility systems (HVAC, lighting, building) → Environment, even when the cause is a breakdown."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the failed start capacitor and schedule preventive maintenance checks for HVAC units.",
+        "citations": [
+          "SOP-007 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.6",
+            "quote": "Every stoppage longer than 10 minutes is recorded in the line logbook with its cause."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a spare parts inventory for HVAC compressor components.",
+        "citations": [
+          "SOP-007 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.6",
+            "quote": "After a repair or a change of machine settings, the first 10 units are checked as at line start (§5.1)."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.6",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4",
+      "DEV-2024-018 §1",
+      "DEV-2024-018 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 16356,
+    "completion_tokens": 3756,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 151.2
+  }
+}

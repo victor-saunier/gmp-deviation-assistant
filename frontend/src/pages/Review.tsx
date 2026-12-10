@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import {
   api, ApiError, localTime, SEVERITIES, SIX_M,
-  type Action, type AuditEntry, type DeviationDetail, type InvestigationDraft, type Passage,
+  type Action, type AuditEntry, type DeviationDetail, type Evidence, type InvestigationDraft, type Passage, type QuoteChecks,
   type PassageRef,
 } from '../api'
 import {
@@ -61,7 +61,7 @@ export default function Review() {
       {ai && draft && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
           <Card title="AI draft" right={<Badge color="blue">AI proposal · {draft.run.prompt_version}</Badge>}>
-            <DraftView draft={ai} selected={selected} onCite={setSelected} />
+            <DraftView draft={ai} checks={data.quote_checks} selected={selected} onCite={setSelected} />
             <RunDetails draft={draft} />
           </Card>
           <PassagePanel passages={passages} selected={selected} onSelect={setSelected}
@@ -131,6 +131,35 @@ function Cites({ ids, selected, onCite }: { ids: string[]; selected: string | nu
   )
 }
 
+// v4.5: the quoted sentence under each citation. ✓ = code found it in the passage;
+// ⚠ = not found, so the reviewer checks this citation (closest real sentence shown)
+function Quotes({ evidence, checks }: { evidence?: Evidence[]; checks?: QuoteChecks }) {
+  if (!evidence?.length) return null
+  return (
+    <span className="mt-1 block space-y-0.5">
+      {evidence.map((e, i) => {
+        const c = checks?.[`${e.citation}|${e.quote}`]
+        return (
+          <span key={i} className="block text-xs text-slate-500">
+            {c && (c.verified
+              ? <span className="text-emerald-600" title="Quote found in the cited passage">✓ </span>
+              : <span className="text-amber-600" title="Quote not found in the cited passage: check it">⚠ </span>)}
+            <span className="font-mono">{e.citation}</span>: “{e.quote}”
+            {c && !c.verified && c.hint && (
+              <span className="block pl-4 text-amber-700">Not found there. Closest sentence: “{c.hint}”</span>
+            )}
+          </span>
+        )
+      })}
+    </span>
+  )
+}
+
+// Removing a citation in the editor also removes its quote
+function withCitations<T extends { citations: string[]; evidence?: Evidence[] }>(x: T, ids: string[]): T {
+  return { ...x, citations: ids, evidence: x.evidence?.filter((e) => ids.includes(e.citation)) }
+}
+
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="py-2.5 border-b border-slate-100 last:border-0">
@@ -140,8 +169,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
-export function DraftView({ draft, selected, onCite }:
-  { draft: InvestigationDraft; selected: string | null; onCite: (id: string) => void }) {
+export function DraftView({ draft, checks, selected, onCite }:
+  { draft: InvestigationDraft; checks?: QuoteChecks; selected: string | null; onCite: (id: string) => void }) {
   if (draft.insufficient_evidence) {
     return (
       <div>
@@ -161,14 +190,16 @@ export function DraftView({ draft, selected, onCite }:
         <SeverityBadge severity={draft.severity} />
         {draft.severity_justification && (
           <p className="mt-1">{draft.severity_justification.text}
-            <Cites ids={draft.severity_justification.citations} selected={selected} onCite={onCite} /></p>
+            <Cites ids={draft.severity_justification.citations} selected={selected} onCite={onCite} />
+            <Quotes evidence={draft.severity_justification.evidence} checks={checks} /></p>
         )}
       </Row>
       <Row label="Root cause (6M)">
         <Badge>{draft.root_cause_category}</Badge>
         {draft.root_cause_hypothesis && (
           <p className="mt-1">{draft.root_cause_hypothesis.text}
-            <Cites ids={draft.root_cause_hypothesis.citations} selected={selected} onCite={onCite} /></p>
+            <Cites ids={draft.root_cause_hypothesis.citations} selected={selected} onCite={onCite} />
+            <Quotes evidence={draft.root_cause_hypothesis.evidence} checks={checks} /></p>
         )}
       </Row>
       <Row label="Similar past deviations">
@@ -182,6 +213,7 @@ export function DraftView({ draft, selected, onCite }:
             <li key={i}>
               <Badge color={c.type === 'corrective' ? 'amber' : 'blue'}>{c.type}</Badge>{' '}
               {c.action}<Cites ids={c.citations} selected={selected} onCite={onCite} />
+              <Quotes evidence={c.evidence} checks={checks} />
             </li>
           ))}
         </ul>
@@ -367,7 +399,7 @@ function EditDraft({ value, onChange, retrieved }:
               onChange={(e) => set({ severity_justification: { ...value.severity_justification!, text: e.target.value } })} />
           </Field>
           <CitationEditor {...cite} value={value.severity_justification.citations}
-            onChange={(c) => set({ severity_justification: { ...value.severity_justification!, citations: c } })} />
+            onChange={(c) => set({ severity_justification: withCitations(value.severity_justification!, c) })} />
         </div>
       )}
       {value.root_cause_hypothesis && (
@@ -377,7 +409,7 @@ function EditDraft({ value, onChange, retrieved }:
               onChange={(e) => set({ root_cause_hypothesis: { ...value.root_cause_hypothesis!, text: e.target.value } })} />
           </Field>
           <CitationEditor {...cite} value={value.root_cause_hypothesis.citations}
-            onChange={(c) => set({ root_cause_hypothesis: { ...value.root_cause_hypothesis!, citations: c } })} />
+            onChange={(c) => set({ root_cause_hypothesis: withCitations(value.root_cause_hypothesis!, c) })} />
         </div>
       )}
       {value.proposed_capa.map((c, i) => {
@@ -388,7 +420,7 @@ function EditDraft({ value, onChange, retrieved }:
             <Field label={`CAPA ${i + 1} (${c.type})`}>
               <textarea rows={2} className={inputCls} value={c.action} onChange={(e) => setCapa({ action: e.target.value })} />
             </Field>
-            <CitationEditor {...cite} value={c.citations} onChange={(ids) => setCapa({ citations: ids })} />
+            <CitationEditor {...cite} value={c.citations} onChange={(ids) => setCapa(withCitations(c, ids))} />
           </div>
         )
       })}

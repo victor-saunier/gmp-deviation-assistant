@@ -1,0 +1,92 @@
+{
+  "case": "HELD-001",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The environmental excursion (humidity) did not affect the product's validated limits or TOR, fitting minor severity under rule m7.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "Environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget."
+        }
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The defrost timer failure in the HVAC unit caused the coil to ice up, leading to elevated humidity in the assembly room.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "Facility and utilities (HVAC, lighting, building) → Environment, even when the cause is a breakdown."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the defrost timer in the HVAC unit and verify the defrost cycle functionality.",
+        "citations": [
+          "SOP-007 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.6",
+            "quote": "Every stoppage longer than 10 minutes is recorded in the line logbook with its cause."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a quarterly maintenance check for HVAC defrost timers and install a redundant defrost system.",
+        "citations": [
+          "SOP-007 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.6",
+            "quote": "Press tools, crimping tools and guide parts are checked for wear during preventive maintenance at the intervals in the maintenance plan."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-007 §5.6",
+      "SOP-007 §5.4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7238,
+    "completion_tokens": 2000,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 120.3
+  }
+}

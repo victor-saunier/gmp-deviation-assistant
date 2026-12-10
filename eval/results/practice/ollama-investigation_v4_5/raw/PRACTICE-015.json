@@ -1,0 +1,105 @@
+{
+  "case": "PRACTICE-015",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The particle count exceeded the action limit (3,520,000 per m³) for location AR-P06, triggering rule M3.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "An EM action limit was exceeded, or EM data is invalid or missing for a critical location or for more than one sampling round."
+        }
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The diffuser seal failure allowed unfiltered air into the assembly room, exceeding the action limit for particle counts.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "Facility and utility systems (HVAC, lighting, building) → Environment, even when the cause is a breakdown."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-005"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Refit and seal all ceiling air diffusers in the assembly room, with a redundant check mechanism to prevent seal failure.",
+        "citations": [
+          "SOP-011 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.6",
+            "quote": "QC informs QA the same day; a deviation is opened, and the impact on product made in the room since the last compliant result is assessed; the location is resampled after corrective action."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement weekly visual inspections of all air diffuser seals and integrate seal integrity checks into the HVAC maintenance schedule.",
+        "citations": [
+          "SOP-011 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.2",
+            "quote": "Samples are taken during routine operation. The technician follows the location list in the plan."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Install real-time particle monitoring sensors at critical locations (AR-P02, AR-P06) to detect breaches immediately.",
+        "citations": [
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "An EM action limit was exceeded, or EM data is invalid or missing for a critical location..."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.4",
+      "SOP-011 §5.6",
+      "SOP-011 §5.2",
+      "DEV-2024-005 §1",
+      "DEV-2024-005 §4",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4",
+      "DEV-2025-005 §1",
+      "DEV-2025-005 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7249,
+    "completion_tokens": 2212,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 86.5
+  }
+}

@@ -5,8 +5,12 @@ export type SixM = 'Man' | 'Machine' | 'Method' | 'Material' | 'Measurement' | '
 export const SIX_M: SixM[] = ['Man', 'Machine', 'Method', 'Material', 'Measurement', 'Environment']
 export const SEVERITIES: Severity[] = ['minor', 'major', 'critical']
 
-export interface Claim { text: string; citations: string[] }
-export interface Capa { type: 'corrective' | 'preventive'; action: string; citations: string[] }
+// v4.5: the sentence each citation relies on (older drafts have none)
+export interface Evidence { citation: string; quote: string }
+// v4.5: per 'citation|quote', whether code found the quote in the cited passage
+export type QuoteChecks = Record<string, { verified: boolean; hint: string }>
+export interface Claim { text: string; citations: string[]; evidence?: Evidence[] }
+export interface Capa { type: 'corrective' | 'preventive'; action: string; citations: string[]; evidence?: Evidence[] }
 
 export interface InvestigationDraft {
   insufficient_evidence: boolean
@@ -98,6 +102,7 @@ export interface DeviationDetail {
   draft: DraftRecord | null
   decision: Decision | null
   passages: Record<string, Passage>
+  quote_checks?: QuoteChecks
   audit: AuditEntry[]
 }
 
