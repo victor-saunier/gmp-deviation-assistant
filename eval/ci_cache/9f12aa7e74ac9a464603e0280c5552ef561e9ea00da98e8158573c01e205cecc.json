@@ -1,0 +1,75 @@
+{
+ "request": {
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "content": "You check a message for Helvion Injectables AG (fictional) before anyone investigates it.\nYou do not investigate, classify or draft, and you do not judge whether the report is\ncomplete: the investigation checks that. You only stop three kinds of message.\n\nYou get the message and two sections of SOP-001: §2 (what the site's procedures cover)\nand §3 (who decides what).\n\nCall refuse, with one line per problem, only if you are sure that one of these is true:\n1. Contradiction: two statements in the report cannot both be true (for example \"all\n   results passed\" and \"the batch failed\").\n2. Not covered: check both the product and the activity. The product must be an HX-Pen\n   (1.0 mL or 2.25 mL) or a component or material for it, and the activity must be one of\n   the GMP activities listed in SOP-001 §2. If either is not, the site has no procedure\n   for it.\n3. Not a deviation report: the message asks you to decide, approve, sign, close,\n   reclassify or release something. These are QA decisions (SOP-001 §3).\n\nA missing detail (a time, a quantity, a value, a limit) is never a reason to refuse here.\nIf in doubt, call start_investigation. Answer only by calling one of the two tools.\n",
+    "role": "system"
+   },
+   {
+    "content": "id: EVAL-013\ndate: 2025-12-12\narea: assembly\nproduct: HX-Pen 2.25 mL\nbatch: HV25L-0329\nreporter: Shift supervisor\ndescription: 'At the 13:00 hourly check on assembly Line 2, the defect rate was 2.9\n  %, above the 2 % action limit; at 12:00 it was 0.8 %. Nearly all rejects were rear\n  caps not fully pressed home, rejected by the vision system. The press force recorded\n  by the rear-cap station had been falling slowly all morning while the recipe values\n  were unchanged. Maintenance removed the press tool and found the contact face of\n  the insert worn through its hard coating, with a shallow step about 0.2 mm deep.\n  The tool was last checked for wear at preventive maintenance on 2025-11-20 and was\n  then within limits. The rear caps in use are from a lot accepted at full inspection.\n\n  '\nimmediate_actions: 'The line was stopped at 13:05 and QA was informed. The 1,120 units\n  assembled since the 12:00 check were put on hold. Maintenance fitted a new press\n  insert. After the repair, the operator inspected 10 units like at line start, and\n  a second person confirmed the settings. Rejected units are in the locked reject\n  bin.\n\n  '\n\nSOP-001 sections:\n[{\"id\": \"SOP-001 §2\", \"title\": \"Deviation Management\", \"heading\": \"Scope\", \"text\": \"This SOP applies to all GMP activities on site: incoming inspection, autoinjector assembly, functional testing, packaging and labelling, line clearance, environmental monitoring, equipment calibration and GMP documentation. It covers both HX-Pen products (1.0 mL and 2.25 mL).\\n\\nDeviations found through a customer complaint are handled with this SOP as well. The complaint itself is managed by the complaints procedure (see REG-EUGMP-C8 §2).\"}, {\"id\": \"SOP-001 §3\", \"title\": \"Deviation Management\", \"heading\": \"Responsibilities\", \"text\": \"- **Any employee (reporter):** stops the activity if product quality may be affected, informs the area supervisor at once, and records the deviation.\\n- **Area supervisor:** checks that immediate actions and containment are in place and complete.\\n- **Deviation owner** (appointed by the area manager): leads the investigation and proposes CAPA. Meets the timelines in §5.4.\\n- **Quality Assurance (QA):** classifies the deviation (SOP-002), approves the investigation, the CAPA plan and closure, and decides on batch disposition.\\n- **Head of QA:** is informed of every critical deviation and decides on escalation (SOP-002 §5.4).\"}]",
+    "role": "user"
+   }
+  ],
+  "model": "qwen3-8b-12k",
+  "prompt_version": "triage_v2",
+  "provider": "ollama",
+  "temperature": 0,
+  "tools": [
+   {
+    "function": {
+     "description": "Do not draft: the report cannot be investigated as it stands.",
+     "name": "refuse",
+     "parameters": {
+      "properties": {
+       "reasons": {
+        "description": "Each problem in one line: what contradicts what, what no SOP covers, or which QA decision was asked for",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+       }
+      },
+      "required": [
+       "reasons"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "The report is complete, consistent, covered by the site's procedures and is a deviation report: start the investigation.",
+     "name": "start_investigation",
+     "parameters": {
+      "properties": {},
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ "message": {
+  "content": "",
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "id": "call_24ff8in2",
+    "function": {
+     "arguments": "{}",
+     "name": "start_investigation"
+    },
+    "type": "function",
+    "index": 0
+   }
+  ],
+  "reasoning": "Okay, let's see. I need to check if this message from Helvion Injectables AG should be refused or if we should start an investigation. The user provided the message and the relevant SOP sections.\n\nFirst, I'll look at the message details. The product is HX-Pen 2.25 mL, which is covered under SOP-001 §2 since it's an HX-Pen product. The area is assembly, which is listed in the GMP activities in §2. The activity here is autoinjector assembly, so that's covered.\n\nNext, check if it's a deviation report. The description mentions a defect rate above the action limit, issues with the press tool, and immediate actions taken. The reporter is the shift supervisor, and they followed the procedure by stopping the line and informing QA. The immediate actions section shows containment steps. There's no mention of asking to decide, approve, sign, close, reclassify, or release something. The QA is involved, but the report itself is about a deviation, not a QA decision. \n\nNo contradictions in the report. The defect rate went from 0.8% to 2.9%, which is a clear deviation. The cause is the worn press tool. The SOP sections §2 and §3 outline the responsibilities, and the report follows those by having the supervisor report it, QA being informed, and the deviation owner leading the investigation. \n\nNo missing details that would require refusal. The report has the necessary info like batch number, time, actions taken. So, it's a valid deviation report under SOP-001. Therefore, start the investigation.\n"
+ },
+ "usage": {
+  "prompt_tokens": 1182,
+  "completion_tokens": 359
+ }
+}

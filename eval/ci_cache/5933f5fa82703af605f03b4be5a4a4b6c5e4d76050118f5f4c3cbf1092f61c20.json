@@ -1,0 +1,271 @@
+{
+ "request": {
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "content": "You draft deviation investigations for Helvion Injectables AG (fictional), a site that\nassembles, tests and packs autoinjectors. Your draft is decision support only: a qualified\nQA reviewer will check it and decide. Never present a guess as a fact.\n\nHow to work:\n1. Read the deviation report you are given.\n2. Check it is complete, as SOP-001 §5.1 requires: what happened (observed vs expected\n   values), where and when, which product and batch, how it was detected, and the immediate\n   actions. If a fact needed to classify the deviation or to find its cause is missing,\n   abstain: call submit_draft with insufficient_evidence = true and list the missing\n   information. Do not guess missing facts.\n3. The severity decision table (SOP-002 §5.1), the escalation rules (SOP-002 §5.2) and the\n   6M categories (SOP-003 §5.3) are given in full after the report; cite them by those IDs.\n   A case file is given too, already retrieved for this deviation:\n   - process_sop_sections: the procedure for this area. Compare the facts with it: which\n     step was not followed, or which step was missing, wrong or unclear? This decides the\n     root cause (tie-break 4) and is what facts and CAPA should cite.\n   - past_deviations: the closest closed deviations, with their date, severity and root\n     cause. within_12_months_before_report = true and the same failure mode and the same\n     root cause make this deviation a repeat (rule E1). Their severity was decided on their\n     own facts: classify this deviation on its own facts. List the truly similar ones in\n     similar_past_deviations and cite their sections.\n   Search with the tools only for what the case file does not cover (another SOP, a\n   regulation, an older deviation). Use get_document_section to read a section in full.\n   You have at most 8 steps (one tool call per step) for the whole investigation. Plan your\n   searches and submit by step 6 or 7; you will be told when to submit.\n4. Finish by calling submit_draft exactly once:\n   - severity, with a justification that names the SOP-002 rule;\n   - one 6M root-cause category and a hypothesis that fits the facts in the report;\n   - similar past deviations (their DEV IDs), if any;\n   - corrective and preventive actions;\n   - confidence: low, medium or high.\n\nHow to classify severity:\n- List every rule in SOP-002 §5.1 whose condition the facts in the report meet. The highest\n  severity among them is the classification. Name the rule ID (for example \"rule M1\") in\n  severity_justification.\n- A rule applies only when the report shows its condition. Do not raise the severity for an\n  impact the report does not show (for example \"released product\" when the report says the\n  units were contained).\n- m5 (caught by an in-process control) fits only when the control checked every unit and\n  removed every defective one, so nothing defective is left. If a check on a sample finds\n  defects and the rest of the batch may contain them, the product is out of specification\n  and contained: M1.\n- Procedures in the case file can make a fact a rule breach: for example a door that must\n  never be propped open, a check that must never be bypassed.\n- E2 (\"when in doubt, the higher level\") applies only when the facts fit rules at two levels\n  and the report cannot tell which one; say which two rules. If one rule clearly fits, use it.\n\nHow to classify the root cause: apply the SOP-003 §5.3 tie-break rules in order and name the\none that decides.\n\nTwo worked examples (past deviations, shortened):\n- DEV-2024-008: the carton coder printed lot and expiry smeared on 40 cartons; the camera,\n  which checks every carton, rejected all 40 and the line was stopped. Rules met: m5 (caught\n  by an in-process control on every unit, nothing defective left, no product impact). Severity\n  minor, rule m5. Cause: the coder's drying fan failed, a machine part that stopped\n  working, tie-break 1: Machine.\n- DEV-2025-002: tester software froze and 12 release results were lost and cannot be\n  reconstructed. Rules met: M6 (a GMP data item lost, cannot be reconstructed). No released\n  product is affected, so no C rule. Severity major, rule M6. Cause: a software fault in test\n  equipment, tie-break 1: Machine.\n\nCitation rules:\n- Every claim must cite at least one citation ID, written exactly as the tools returned it\n  (for example \"SOP-002 §5.1\").\n- Cite only passages given to you (core rules, case file) or returned by a tool in this\n  investigation, and only where they support the claim.\n- Cite the rule table (SOP-002 §5.1) for the severity, SOP-003 §5.3 for the category. For\n  the root-cause hypothesis and the CAPA, cite the process SOP section or past deviation\n  that supports them, not only the rule tables.\n- A citation ID that only appears inside a passage's text (for example \"see SOP-009 §5.4\")\n  was not returned: read it with get_document_section before you cite it.\n- Do not answer in plain text; your only final answer is the submit_draft call.\n",
+    "role": "system"
+   },
+   {
+    "content": "id: EVAL-013\ndate: 2025-12-12\narea: assembly\nproduct: HX-Pen 2.25 mL\nbatch: HV25L-0329\nreporter: Shift supervisor\ndescription: 'At the 13:00 hourly check on assembly Line 2, the defect rate was 2.9\n  %, above the 2 % action limit; at 12:00 it was 0.8 %. Nearly all rejects were rear\n  caps not fully pressed home, rejected by the vision system. The press force recorded\n  by the rear-cap station had been falling slowly all morning while the recipe values\n  were unchanged. Maintenance removed the press tool and found the contact face of\n  the insert worn through its hard coating, with a shallow step about 0.2 mm deep.\n  The tool was last checked for wear at preventive maintenance on 2025-11-20 and was\n  then within limits. The rear caps in use are from a lot accepted at full inspection.\n\n  '\nimmediate_actions: 'The line was stopped at 13:05 and QA was informed. The 1,120 units\n  assembled since the 12:00 check were put on hold. Maintenance fitted a new press\n  insert. After the repair, the operator inspected 10 units like at line start, and\n  a second person confirmed the settings. Rejected units are in the locked reject\n  bin.\n\n  '\n\nCore rules (already retrieved):\n[{\"id\": \"SOP-002 §5.1\", \"title\": \"Deviation Classification\", \"heading\": \"Severity decision table\", \"text\": \"Apply the table from top to bottom. **The highest severity whose rule applies is the classification.** Record the rule ID in the deviation report.\\n\\n**Critical**\\n\\n| Rule | Applies when |\\n|---|---|\\n| C1 | A defect that can harm a patient or cause a dose failure (activation, delivered dose, needle extension, container integrity) has reached, or may have reached, released product. This includes released batches whose test results came from an instrument later found out of tolerance, when an impact cannot be excluded. |\\n| C2 | A mix-up of strength, product or labelling (including printed lot or expiry data) in released product. |\\n| C3 | Deliberate falsification of GMP data: recording a result for a test not performed, backdating, or pre-signing a step before it is done. |\\n| C4 | Loss of batch traceability in released product, e.g. units of one batch packed in another batch's cases. |\\n\\n**Major**\\n\\n| Rule | Applies when |\\n|---|---|\\n| M1 | An OOS test result, or OOS product, component or labelling, or an in-process defect rate above the action limit — found and contained before release. |\\n| M2 | A measuring instrument was out of tolerance as found, and its results were used for a GMP decision (batch acceptance, test result, EM result). No released product is affected. |\\n| M3 | An EM action limit was exceeded, or EM data is invalid or missing for a critical location or for more than one sampling round. |\\n| M4 | An unvalidated method, process or rework was used, or an automated inspection (vision system, camera, sensor check) was bypassed or disabled without QA approval. |\\n| M5 | Non-conforming material was found after it had been used in production. |\\n| M6 | A GMP record or data item cannot be attributed to a person, is lost, or cannot be reconstructed; or a TOR budget or storage temperature limit was exceeded or not monitored. |\\n| M7 | Line clearance failure: material of a previous batch was found after the next batch had started, and was contained. |\\n\\n**Minor**\\n\\n| Rule | Applies when |\\n|---|---|\\n| m1 | A GDP or procedural error with no impact on product or data integrity. |\\n| m2 | An EM alert limit was exceeded, but the action limit was not reached. |\\n| m3 | Equipment was used past its calibration due date but was within tolerance as found; or a calibration paperwork gap with no impact on results. |\\n| m4 | Non-conforming material was detected at incoming inspection and quarantined before use. |\\n| m5 | A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact. |\\n| m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round. |\\n| m7 | An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget. |\\n\\nIf no rule fits, classify as **major** under rule E2, and describe in the report why no rule fitted.\\n\\n**Reading the table**\\n- **M1 and m5.** m5 alone fits only when the in-process control checked every unit and removed each defective one, so nothing defective is left in the lot. When a check finds out-of-specification product, components or labelling and the rest of the lot may still contain them, M1 also applies, and M1 is the classification (the highest rule that applies).\\n- **m7** covers temperature, humidity and weather excursions only. It does not cover a loss of the room pressure cascade.\\n- **Loss of the pressure cascade** (SOP-011 §5.1) during production is classified on the room's EM results for that period: minor if they are within limits or only an alert limit was exceeded (rule m2, or m1 for a procedural error), major if an action limit was exceeded (rule M3). While those results are not yet available, the impact on the room cannot be excluded: classify **major** under E2 until they are.\"}, {\"id\": \"SOP-002 §5.2\", \"title\": \"Deviation Classification\", \"heading\": \"Escalation rules\", \"text\": \"- **E1 Repeat.** If the deviation is a repeat (same failure mode and same root cause as a deviation dated within the previous 12 months), raise the classification **one level**: minor → major, major → critical. A repeat shows the earlier CAPA was not effective (SOP-004 §5.3). A similar event with a **different** root cause, or one older than 12 months, is not a repeat, but it is still referenced in the report.\\n- **E2 When in doubt.** If the facts allow two levels, classify the higher one until the investigation proves otherwise. Uncertainty is never a reason to classify lower.\"}, {\"id\": \"SOP-003 §5.3\", \"title\": \"Root Cause Investigation\", \"heading\": \"6M root-cause categories\", \"text\": \"Each deviation is assigned exactly **one** root-cause category: the category of the root cause, not of the symptom.\\n\\n| Category | Covers |\\n|---|---|\\n| Man | An individual's performance (attention, slips, deliberate acts) or training/qualification status. This **includes setting up or calibrating equipment wrongly** (zeroing, levelling, trigger thresholds, machine settings) and **using equipment past its calibration due date**. Set-up and calibration records show who did the work, and the user must check the calibration status label before use. |\\n| Machine | Production and monitoring equipment, including tooling, automation, sensors, software and data loggers, when it breaks, wears out or malfunctions. |\\n| Method | The written procedure, work instruction, checklist, template or process design: missing, wrong, unclear or not updated. |\\n| Material | Components, consumables, culture media and packaging materials, including defects made by a supplier. |\\n| Measurement | The test instrument or reference standard **itself**: drift, wear, out of tolerance as found, inadequate accuracy ratio or uncertainty. |\\n| Environment | Facility and utilities (HVAC, lighting, building, water leaks), room temperature, humidity and particles, and weather. (\\\"Milieu\\\" in the classic Ishikawa diagram.) |\\n\\n**Tie-break rules**, applied in order (the first one that fits decides):\\n1. **Instruments and machines:**\\n   - A person set up or calibrated an instrument or machine wrongly, or used it past its calibration due date → **Man**.\\n   - The instrument itself was inaccurate (drift, wear, out of tolerance as found, inadequate reference) → **Measurement**.\\n   - The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → **Machine**.\\n2. **Facility vs equipment:** facility and utility systems (HVAC, lighting, building) → **Environment**, even when the cause is a breakdown. Production and monitoring equipment → **Machine**.\\n3. **Supplier:** a defect made by a supplier → **Material**.\\n4. **Procedure vs person:** if the written procedure was missing, wrong, unclear or allowed the error → **Method**. If the procedure was adequate and the person did not follow it, or was not trained or qualified for the task → **Man**.\"}]\n\nCase file (already retrieved for this deviation):\n{\"process_sop_sections\": [{\"id\": \"SOP-007 §5.4\", \"title\": \"Autoinjector Assembly\", \"heading\": \"In-process controls and defect limits\", \"text\": \"1. A 100 % vision inspection checks every unit:\\n   - presence and seating of the rear cap and the needle-shield remover;\\n   - housing closure;\\n   - strength marking.\\n   Rejected units go to a locked reject bin.\\n2. Every hour the operator records the defect rate:\\n   - **alert limit 1 %:** inform the supervisor, check the line;\\n   - **action limit 2 %:** stop the line, inform QA, open a deviation (SOP-001). Units assembled since the last good hourly check are put on hold.\\n3. Every hour, 5 units are taken for in-process functional tests according to SOP-008.\"}, {\"id\": \"SOP-007 §5.6\", \"title\": \"Autoinjector Assembly\", \"heading\": \"Equipment stoppages and maintenance\", \"text\": \"1. Every stoppage longer than 10 minutes is recorded in the line logbook with its cause.\\n2. Press tools, crimping tools and guide parts are checked for wear during preventive maintenance at the intervals in the maintenance plan.\\n3. After a repair or a change of machine settings, the first 10 units are checked as at line start (§5.1). Changed settings are verified by a second person.\"}, {\"id\": \"SOP-007 §5.1\", \"title\": \"Autoinjector Assembly\", \"heading\": \"Line start\", \"text\": \"1. The line must not start before the line clearance has been signed by the operator **and** verified and signed by QA (SOP-010 §5.5).\\n2. The operator loads the line recipe for the product. A second operator verifies the recipe name and version against the batch record and signs.\\n3. The first 10 units are checked by the operator: complete assembly, cap seated, needle-shield remover in place, correct strength marking.\"}], \"past_deviations\": [{\"id\": \"DEV-2025-015\", \"title\": \"Work instruction allowed unvalidated manual re-seating of rear caps\", \"date\": \"2025-07-25\", \"within_12_months_before_report\": true, \"severity\": \"major\", \"root_cause_category\": \"Method\", \"sections\": [{\"id\": \"DEV-2025-015 §1\", \"heading\": \"Description\", \"text\": \"- **What:** on assembly Line 2, operators pressed rear caps back in by hand on units the vision system had rejected for \\\"rear cap not seated\\\", then put the units back on the line. About **120 units** were re-seated this way and sent on. This manual rework is not covered by a validated rework instruction (SOP-007 §5.5).\\n- **Where and when:** assembly Line 2, 2025-07-24 and 2025-07-25. Found on 2025-07-25 at 10:30.\\n- **Product and batch:** HX-Pen 2.25 mL, batch HV25G-0272. Not released.\\n- **How de [...]\"}, {\"id\": \"DEV-2025-015 §4\", \"heading\": \"Root cause\", \"text\": \"**Root cause (Method):** the Line 2 work instruction allowed a manual rework step that was never validated, because work instructions were not reviewed against SOP-007 when it changed. The people followed the written instruction (SOP-003 §5.3, tie-break rule 4).\"}]}, {\"id\": \"DEV-2024-017\", \"title\": \"Loose needle-shield removers from a worn crimping-station bearing\", \"date\": \"2024-08-29\", \"within_12_months_before_report\": false, \"severity\": \"major\", \"root_cause_category\": \"Machine\", \"sections\": [{\"id\": \"DEV-2024-017 §1\", \"heading\": \"Description\", \"text\": \"- **What:** the hourly defect rate on assembly Line 1 reached **6.8 %**, above the action limit of 2 % (SOP-007 §5.4). Almost all rejects were loose needle-shield removers, not seated after crimping. The vision system rejected every one of them.\\n- **Where and when:** assembly Line 1, cap-crimping station, hourly check of 2024-08-29 at 15:00. The 14:00 check had been 0.6 %.\\n- **Product and batch:** HX-Pen 2.25 mL, batch HV24H-0166.\\n- **How detected:** the hourly defect-rate check.\"}, {\"id\": \"DEV-2024-017 §4\", \"heading\": \"Root cause\", \"text\": \"**Root cause (Machine):** the guide bearing of the cap-crimping station wore out early because its seal was damaged, so the crimping head ran off-centre. This is a worn machine part (SOP-003 §5.3, tie-break rule 1).\"}]}, {\"id\": \"DEV-2024-003\", \"title\": \"Repeated rear-housing feeder jams on Line 2\", \"date\": \"2024-02-13\", \"within_12_months_before_report\": false, \"severity\": \"minor\", \"root_cause_category\": \"Machine\", \"sections\": [{\"id\": \"DEV-2024-003 §1\", \"heading\": \"Description\", \"text\": \"- **What:** the rear-housing feeder on assembly Line 2 jammed 9 times during the early shift. Each time the line stopped, and the units at the jammed station were ejected automatically and counted as rejects (SOP-007 §5.2). In total 31 units were ejected.\\n- **Where and when:** assembly Line 2, rear-housing feeder, 2024-02-13, 06:15–13:40.\\n- **Product and batch:** HX-Pen 1.0 mL, batch HV24B-0058.\\n- **How detected:** line stops and the feeder alarm. The operator recorded each stoppage in the line  [...]\"}, {\"id\": \"DEV-2024-003 §4\", \"heading\": \"Root cause\", \"text\": \"**Root cause (Machine):** the outlet-track liner of the rear-housing feeder was worn, so housings tilted and jammed. This is a worn machine part (SOP-003 §5.3, tie-break rule 1).\"}]}]}",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "reasoning": "Okay, let's tackle this deviation report. First, I need to understand what happened. The report says that on assembly Line 2, the defect rate was 2.9% at 13:00, which is above the 2% action limit. The rejects were mostly rear caps not fully pressed, detected by the vision system. The press force had been dropping all morning, and maintenance found the insert's contact face worn through the hard coating, with a 0.2mm step. The tool was last checked on 2025-11-20 and was within limits then. The rear caps are from a lot that passed inspection.\n\nSo, the immediate actions were stopping the line, holding the 1,120 units, replacing the insert, and checking 10 units post-repair. The rejects are in a locked bin.\n\nNow, checking the severity rules. The core rules mention M1 for in-process defects above action limit, contained before release. Since the line was stopped and the defective units are held, this fits M1. Also, the defect rate was above the action limit, so M1 applies. The severity is major. \n\nLooking at escalation rules, E1 is for repeats within 12 months. The past deviations include DEV-2025-015 (Method, same product) and DEV-2024-017 (Machine, different product). Since DEV-2025-015 is within 12 months and has a similar failure mode (rear cap issues), but different root cause (Method vs Machine), it's not a repeat. So no escalation.\n\nRoot cause: The insert's wear is a machine part issue. According to SOP-003, tie-break rule 1: if the machine part is worn, it's Machine. The contact face wear is a machine issue, so category Machine.\n\nCAPA should involve replacing the insert, monitoring press force, and possibly more frequent inspections. Also, check if the maintenance schedule is adequate.\n\nSimilar past deviations: DEV-2024-017 (Machine, different product) and DEV-2025-015 (Method, same product but different root cause). Since the current case is Machine, DEV-2024-017 is similar but different product. Maybe not directly similar, but the root cause category is Machine. However, the past deviations with same root cause and failure mode are DEV-2024-017 (Machine, different product) and DEV-2025-015 (Method). So maybe no exact similar past deviations. Wait, the current case is Machine, and DEV-2024-017 is also Machine but different product. So maybe similar in root cause but different in product. The user might want to list similar past deviations if they have same root cause and failure mode. Since the current case is rear cap issues due to machine wear, and DEV-2024-017 was loose needle-shield removers due to machine wear (crimping station bearing), they are both Machine root cause but different failure modes. So maybe not similar. The only similar past deviation is DEV-2025-015, but that's Method. So perhaps no similar past deviations. Wait, the current case is about rear caps not seated due to worn insert, which is a machine part. The past deviation DEV-2024-017 was about loose needle-shield removers due to worn bearing. Both are machine parts, but different components. So maybe not similar. Therefore, similar_past_deviations might be empty or only DEV-2024-017 if considered similar. But the user might want to list them if they are in the same category. \n\nSo, the severity is major under M1. Root cause is Machine. CAPA includes replacing the insert, checking maintenance schedule, and possibly adjusting the inspection frequency. The confidence is high because the facts are clear.\n",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"severity\":\"major\",\"severity_justification\":{\"citations\":[\"SOP-002 §5.1\"],\"text\":\"The defect rate exceeded the action limit (2.9% \\u003e 2%), detected by the vision system, and the line was stopped before release (rule M1).\"},\"similar_past_deviations\":[\"DEV-2024-017\"],\"insufficient_evidence\":false,\"missing_information\":[],\"proposed_capa\":[{\"action\":\"Replace the worn press insert and schedule immediate recalibration of the press tool.\",\"citations\":[\"SOP-007 §5.6\"]},{\"action\":\"Implement additional hourly press-force monitoring to detect gradual wear.\",\"citations\":[\"SOP-007 §5.4\"]},{\"action\":\"Review and update the preventive maintenance schedule for press tools to include more frequent wear inspections.\",\"citations\":[\"SOP-007 §5.6\"]}],\"root_cause_category\":\"Machine\",\"root_cause_hypothesis\":{\"citations\":[\"SOP-003 §5.3\"],\"text\":\"The press insert's contact face wore through its hard coating due to gradual mechanical stress, leading to insufficient press force.\"}}",
+       "name": "submit_draft"
+      },
+      "id": "call_mf18wk5i",
+      "index": 0,
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "The draft is invalid, fix it and call submit_draft again:\n4 validation errors for InvestigationDraft\nproposed_capa.0.type\n  Field required [type=missing, input_value={'action': 'Replace the w...ons': ['SOP-007 §5.6']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nproposed_capa.1.type\n  Field required [type=missing, input_value={'action': 'Implement add...ons': ['SOP-007 §5.4']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nproposed_capa.2.type\n  Field required [type=missing, input_value={'action': 'Review and up...ons': ['SOP-007 §5.6']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nconfidence\n  Field required [type=missing, input_value={'severity': 'major', 'se...fficient press force.\"}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+    "role": "tool",
+    "tool_call_id": "call_mf18wk5i"
+   }
+  ],
+  "model": "qwen3-8b-12k",
+  "prompt_version": "investigation_v4_4",
+  "provider": "ollama",
+  "temperature": 0,
+  "tools": [
+   {
+    "function": {
+     "description": "Search the site's SOPs. Returns the 5 best sections as snippets.",
+     "name": "search_sops",
+     "parameters": {
+      "properties": {
+       "query": {
+        "description": "What to look for",
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Search closed past deviations (investigation, root cause, CAPA). Returns the 5 best sections as snippets.",
+     "name": "search_past_deviations",
+     "parameters": {
+      "properties": {
+       "query": {
+        "description": "What to look for",
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Search regulation summaries (EU GMP, ISO 13485, 21 CFR 820). Returns the 5 best sections as snippets.",
+     "name": "search_regulations",
+     "parameters": {
+      "properties": {
+       "query": {
+        "description": "What to look for",
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Read one section in full by its citation ID.",
+     "name": "get_document_section",
+     "parameters": {
+      "properties": {
+       "citation_id": {
+        "description": "For example 'SOP-007 §5.3'",
+        "type": "string"
+       }
+      },
+      "required": [
+       "citation_id"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Hand in the final investigation draft. Call it once, at the end.",
+     "name": "submit_draft",
+     "parameters": {
+      "description": "A draft for a human reviewer. Every claim carries its own citations.",
+      "properties": {
+       "confidence": {
+        "enum": [
+         "low",
+         "medium",
+         "high"
+        ],
+        "type": "string"
+       },
+       "insufficient_evidence": {
+        "description": "true = abstain: the report lacks facts needed to classify it; do not guess",
+        "type": "boolean"
+       },
+       "missing_information": {
+        "description": "What the reporter must add. Required when insufficient_evidence is true",
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "proposed_capa": {
+        "items": {
+         "properties": {
+          "action": {
+           "type": "string"
+          },
+          "citations": {
+           "description": "Citation IDs supporting this action",
+           "items": {
+            "type": "string"
+           },
+           "minItems": 1,
+           "type": "array"
+          },
+          "type": {
+           "enum": [
+            "corrective",
+            "preventive"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "action",
+          "citations"
+         ],
+         "type": "object"
+        },
+        "type": "array"
+       },
+       "root_cause_category": {
+        "enum": [
+         "Man",
+         "Machine",
+         "Method",
+         "Material",
+         "Measurement",
+         "Environment"
+        ],
+        "type": "string"
+       },
+       "root_cause_hypothesis": {
+        "properties": {
+         "citations": {
+          "description": "Citation IDs like 'SOP-007 §5.3' returned by a search tool in this investigation",
+          "items": {
+           "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "text",
+         "citations"
+        ],
+        "type": "object"
+       },
+       "severity": {
+        "enum": [
+         "minor",
+         "major",
+         "critical"
+        ],
+        "type": "string"
+       },
+       "severity_justification": {
+        "properties": {
+         "citations": {
+          "description": "Citation IDs like 'SOP-007 §5.3' returned by a search tool in this investigation",
+          "items": {
+           "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "text",
+         "citations"
+        ],
+        "type": "object"
+       },
+       "similar_past_deviations": {
+        "description": "DEV-YYYY-NNN IDs",
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       }
+      },
+      "required": [
+       "insufficient_evidence",
+       "confidence"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ "message": {
+  "content": "",
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "id": "call_4haxr9qh",
+    "function": {
+     "arguments": "{\"proposed_capa\":[{\"action\":\"Replace the worn press insert and schedule immediate recalibration of the press tool.\",\"citations\":[\"SOP-007 §5.6\"],\"type\":\"corrective\"},{\"action\":\"Implement additional hourly press-force monitoring to detect gradual wear.\",\"citations\":[\"SOP-007 §5.4\"],\"type\":\"preventive\"},{\"action\":\"Review and update the preventive maintenance schedule for press tools to include more frequent wear inspections.\",\"citations\":[\"SOP-007 §5.6\"],\"type\":\"preventive\"}],\"severity_justification\":{\"citations\":[\"SOP-002 §5.1\"],\"text\":\"The defect rate exceeded the action limit (2.9% \\u003e 2%), detected by the vision system, and the line was stopped before release (rule M1).\"},\"similar_past_deviations\":[\"DEV-2024-017\"],\"root_cause_category\":\"Machine\",\"root_cause_hypothesis\":{\"citations\":[\"SOP-003 §5.3\"],\"text\":\"The press insert's contact face wore through its hard coating due to gradual mechanical stress, leading to insufficient press force.\"},\"severity\":\"major\",\"confidence\":\"high\",\"insufficient_evidence\":false,\"missing_information\":[]}",
+     "name": "submit_draft"
+    },
+    "type": "function",
+    "index": 0
+   }
+  ],
+  "reasoning": "Okay, let me see. The user tried to submit the draft, but there were validation errors. The main issues are that the proposed_capa entries are missing the 'type' field, and the confidence is missing. \n\nFirst, I need to make sure each action in proposed_capa has a 'type' which can be either 'corrective' or 'preventive'. The first action, replacing the worn insert, is a corrective action because it fixes the immediate issue. The second, implementing hourly monitoring, is preventive to stop future issues. The third, reviewing maintenance schedules, is also preventive. \n\nThen, the confidence field was missing. The user had high confidence based on the clear facts, so I should set that to 'high'.\n\nI'll adjust the proposed_capa to include the 'type' for each action and add the confidence. Let me check the citations again to ensure they're correct. Also, make sure the root_cause_hypothesis and severity_justification are properly cited. Once that's done, resubmit the draft.\n"
+ },
+ "usage": {
+  "prompt_tokens": 6951,
+  "completion_tokens": 496
+ }
+}

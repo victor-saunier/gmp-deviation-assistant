@@ -18,7 +18,7 @@ from backend.llm import LLM, ROOT
 from backend.schema import SUBMIT_DRAFT, InvestigationDraft
 from backend.tools import SPECS, get_document_section, run_tool
 
-PROMPT_VERSION = "investigation_v3"  # default; PROMPT_VERSION in .env picks another
+PROMPT_VERSION = "investigation_v4_4"  # default; PROMPT_VERSION in .env picks another
 VERSIONS = ("investigation_v3", "investigation_v4", "investigation_v4_1",  # v4_1: abstention
             "investigation_v4_2", "investigation_v4_3", "investigation_v4_4")
 # v4: code also reads the area's process SOP and the closest past deviations up front
