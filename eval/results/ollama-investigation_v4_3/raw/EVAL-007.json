@@ -1,0 +1,71 @@
+{
+  "case": "EVAL-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation is a repeat of the same root cause (Environmental system failure) within 12 months, raising severity from minor (m2) to major (M3) per E1 escalation.",
+      "citations": [
+        "SOP-002 §5.2",
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The ventilation rebalancing caused a temporary loss of the pressure cascade, leading to particle count exceedance and pressure alarm.",
+      "citations": [
+        "SOP-011 §5.1",
+        "DEV-2025-005 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-005"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Verify HVAC system calibration and maintenance schedules to prevent pressure cascade loss during facility adjustments.",
+        "citations": [
+          "SOP-011 §5.1",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Implement real-time pressure monitoring alerts during ventilation adjustments to detect cascade loss immediately.",
+        "citations": [
+          "SOP-011 §5.1",
+          "SOP-002 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.4",
+      "SOP-011 §5.1",
+      "SOP-011 §5.6",
+      "DEV-2024-005 §1",
+      "DEV-2024-005 §4",
+      "DEV-2025-005 §1",
+      "DEV-2025-005 §4",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14707,
+    "completion_tokens": 2645,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 160.5
+  }
+}

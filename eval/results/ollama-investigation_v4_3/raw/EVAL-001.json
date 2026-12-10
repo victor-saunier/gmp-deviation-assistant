@@ -1,0 +1,79 @@
+{
+  "case": "EVAL-001",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M1 applies: an OOS test result (6.9 N) was found and contained before release. The force tester was validated, ruling out Measurement issues.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-008 §5.2"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The new low-friction coating on trigger-sleeve lot TS-2510-022 reduced activation force below specification.",
+      "citations": [
+        "SOP-003 §5.3",
+        "DEV-2024-009 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-009"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate trigger-sleeve lot TS-2510-022 for coating uniformity and retest with a sample of 50 units.",
+        "citations": [
+          "SOP-008 §5.3",
+          "DEV-2025-004 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update incoming inspection to include tactile testing of trigger-sleeve lots with new coatings.",
+        "citations": [
+          "SOP-008 §5.2",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Validate the force-tester calibration protocol to include monthly reference-force checks.",
+        "citations": [
+          "SOP-008 §5.2",
+          "DEV-2025-004 §4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.3",
+      "SOP-008 §5.4",
+      "SOP-008 §5.2",
+      "DEV-2024-004 §1",
+      "DEV-2024-004 §4",
+      "DEV-2024-009 §1",
+      "DEV-2024-009 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 21571,
+    "completion_tokens": 2755,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 208.4
+  }
+}

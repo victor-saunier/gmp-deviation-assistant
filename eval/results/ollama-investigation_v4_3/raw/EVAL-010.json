@@ -1,0 +1,74 @@
+{
+  "case": "EVAL-010",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The temperature excursion exceeded the room's 25 °C limit but remained within the product's validated TOR budget (no time above 30 °C). The units were contained and not released, fitting minor severity under rule m7.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The chiller was undersized for three concurrent lines, leading to temperature excursion despite full capacity operation.",
+      "citations": [
+        "SOP-007 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Review chiller capacity for three concurrent lines and upgrade if necessary",
+        "citations": [
+          "SOP-007 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional temperature monitoring during high-load periods",
+        "citations": [
+          "SOP-007 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update line start procedure to include chiller status checks",
+        "citations": [
+          "SOP-007 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.1",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2025-021 §1",
+      "DEV-2025-021 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 15079,
+    "completion_tokens": 3017,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 186.4
+  }
+}

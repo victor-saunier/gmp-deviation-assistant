@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-030",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation falls under rule m4 (non-conforming material detected at incoming inspection and quarantined) with no product impact. No released product was affected, and the issue was contained.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "External weather conditions (heavy rain) combined with facility maintenance (canopy down) caused outer carton wetting, classified under Environment per SOP-003 §5.3 tie-break rule 2.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-025"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Install temporary waterproof covers for loading docks during maintenance.",
+        "citations": [
+          "SOP-006 §5.1"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Enhance incoming inspection checks for outer packaging moisture, even if inner packaging appears intact.",
+        "citations": [
+          "SOP-006 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.1",
+      "SOP-006 §5.5",
+      "SOP-006 §5.3",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13935,
+    "completion_tokens": 2289,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 128.1
+  }
+}

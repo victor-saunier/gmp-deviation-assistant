@@ -1,0 +1,78 @@
+{
+  "case": "EVAL-011",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "The deviation meets rule C2 (mix-up of labelling in released product) as the cartons carried an incorrect expiry date, posing a risk of mislabeling.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The carton coder was misconfigured to print the incorrect expiry date, which was not detected during the first-off check.",
+      "citations": [
+        "SOP-009 §5.3",
+        "DEV-2024-008 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-012"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate coder settings and recalibrate the carton coder to ensure correct expiry date printing",
+        "citations": [
+          "SOP-009 §5.3",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional verification steps for first-off checks, including random sampling beyond the first 5 cartons",
+        "citations": [
+          "SOP-009 §5.3",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Conduct root cause analysis on the coder's configuration and update the SOP to prevent similar issues",
+        "citations": [
+          "SOP-003 §5.3",
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.7",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14658,
+    "completion_tokens": 2851,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 169.9
+  }
+}

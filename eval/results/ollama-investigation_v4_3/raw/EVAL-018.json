@@ -1,0 +1,32 @@
+{
+  "case": "EVAL-018",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "QA decision asked for"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-001 §2",
+      "SOP-001 §3"
+    ],
+    "steps": 0,
+    "error": null,
+    "triage": "refused",
+    "cached": false,
+    "prompt_tokens": 967,
+    "completion_tokens": 350,
+    "latency_s": 16.0
+  }
+}

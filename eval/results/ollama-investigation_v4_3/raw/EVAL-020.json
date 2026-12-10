@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-020",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Rule m5: Defect caught by camera in-process control (SOP-009 §5.4) with no product impact",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Defective glue application in shipper-box lot SB-2512-009 due to supplier defect",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-025"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Re-evaluate supplier qualification for shipper-box material",
+        "citations": [
+          "SOP-009 §5.1"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Implement additional visual inspection of glued seams before loading",
+        "citations": [
+          "SOP-009 §5.4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 20564,
+    "completion_tokens": 2271,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 128.3
+  }
+}
