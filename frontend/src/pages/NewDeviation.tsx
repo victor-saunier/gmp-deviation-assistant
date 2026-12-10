@@ -80,7 +80,7 @@ export default function NewDeviation() {
           <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
             <label className="flex items-center gap-2 text-sm text-slate-700">
               <input type="checkbox" checked={draftNow} onChange={(e) => setDraftNow(e.target.checked)} />
-              Start the AI draft right away (about 1 minute with the local model)
+              Start the AI draft right away (1 to 2 minutes with the local model)
             </label>
             <Button type="submit" disabled={busy}>
               {busy && <Spinner />} {draftNow ? 'Save and draft investigation' : 'Save deviation'}

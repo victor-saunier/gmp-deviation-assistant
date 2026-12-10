@@ -60,7 +60,7 @@ export default function Review() {
 
       {ai && draft && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-          <Card title="AI draft" right={<Badge color="blue">AI proposal · {draft.run.prompt_version}</Badge>}>
+          <Card title="AI draft" right={<Badge color="blue">AI proposal · prompt {draft.run.prompt_version?.replace('investigation_', '').replace('_', '.')}</Badge>}>
             <DraftView draft={ai} checks={data.quote_checks} selected={selected} onCite={setSelected} />
             <RunDetails draft={draft} />
           </Card>
@@ -97,7 +97,7 @@ function DraftControls({ data, onChange }: { data: DeviationDetail; onChange: ()
     return (
       <div className="flex items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
         <Spinner /> The AI is searching the SOPs, past deviations and regulations and writing a draft.
-        This takes about a minute with the local model; the page updates by itself.
+        This takes 1 to 2 minutes with the local model, longer if the GPU is busy; the page updates by itself.
       </div>
     )
   }
@@ -175,7 +175,7 @@ export function DraftView({ draft, checks, selected, onCite }:
     return (
       <div>
         <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 mb-3">
-          The AI <strong>abstained</strong>: the report lacks facts needed to classify it, so it did not guess.
+          The AI <strong>abstained</strong>: the report lacks facts needed to classify it (or is out of scope), so it did not guess.
         </div>
         <Row label="Missing information">
           <ul className="list-disc pl-5 space-y-1">{draft.missing_information.map((m, i) => <li key={i}>{m}</li>)}</ul>
