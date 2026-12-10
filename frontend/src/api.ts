@@ -73,7 +73,9 @@ export interface Decision {
   reason: string | null
   final: InvestigationDraft | null
   created_at: string
+  corrects_id: number | null
   changed_fields?: string[]
+  history?: Decision[]
 }
 
 export interface PassageRef { id: string; title: string; heading: string }
@@ -148,7 +150,7 @@ export const api = {
   investigate: (id: string) =>
     call<{ id: string; status: Status }>(`/api/deviations/${id}/investigate`, { method: 'POST' }),
   decide: (id: string, body: { reviewer: string; action: Action; reason: string;
-    final?: InvestigationDraft }) =>
+    final?: InvestigationDraft; corrects?: number }) =>
     call<Decision>(`/api/deviations/${id}/decision`, { method: 'POST', body: JSON.stringify(body) }),
   passageIndex: () => call<PassageRef[]>('/api/passages'),
   audit: () => call<AuditEntry[]>('/api/audit'),
@@ -158,7 +160,7 @@ export const api = {
 
 /** ISO time from the API (UTC) shown in the browser's local time. */
 export function localTime(iso: string) {
-  return new Date(iso).toLocaleString(undefined, {
+  return new Date(iso).toLocaleString('en-GB', { // fixed English format, whatever the browser language
     year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit',
   })
 }

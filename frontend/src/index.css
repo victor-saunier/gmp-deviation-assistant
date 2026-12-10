@@ -1,7 +1,31 @@
 @import "tailwindcss";
 
+/* One brand colour for the whole app: utilities like bg-brand, text-brand-700 come from here. */
+@theme {
+  --color-brand: #1e3a5f;
+  --color-brand-600: #2a4d7a;
+  --color-brand-50: #eef3f9;
+}
+
 @layer base {
   body {
-    @apply text-slate-800 antialiased;
+    @apply bg-slate-100/70 text-slate-800 antialiased;
+  }
+}
+
+/* Shared look for every data table (Deviations, Audit trail, Evaluation, decision comparison). */
+@layer components {
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table thead th {
+    @apply bg-slate-50 px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap
+      text-slate-500 border-b border-slate-200;
+  }
+  .data-table tbody td {
+    @apply px-4 py-3 align-top border-b border-slate-100;
+  }
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
   }
 }

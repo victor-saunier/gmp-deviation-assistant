@@ -149,6 +149,40 @@ def test_no_second_decision_and_no_draft_while_approved(make):
     assert client.post(f"/api/deviations/{dev_id}/investigate").status_code == 409
 
 
+def test_a_recorded_decision_is_corrected_by_a_new_one_never_changed(make):
+    client, _ = make()
+    dev_id = drafted(client)
+    first = client.post(f"/api/deviations/{dev_id}/decision", json={
+        "reviewer": "A. Martin", "action": "edit_approve", "reason": "Wrong category.",
+        "final": {**DRAFT, "root_cause_category": "Environment"}}).json()
+    fix = {"reviewer": "A. Martin", "action": "edit_approve", "corrects": first["id"],
+           "final": {**DRAFT, "root_cause_category": "Man"}}
+    url = f"/api/deviations/{dev_id}/decision"
+    assert client.post(url, json=fix).status_code == 422  # a correction needs a reason
+    assert client.post(url, json={**fix, "corrects": first["id"] + 5,
+                                  "reason": "x"}).status_code == 409
+    r = client.post(url, json={**fix, "reason": "Typo: Man, not Environment."})
+    assert r.status_code == 201
+    detail = client.get(f"/api/deviations/{dev_id}").json()
+    assert detail["decision"]["final"]["root_cause_category"] == "Man"
+    assert detail["decision"]["corrects_id"] == first["id"]
+    assert [d["id"] for d in detail["decision"]["history"]] == [first["id"]]
+    assert detail["decision"]["history"][0]["final"]["root_cause_category"] == "Environment"
+    events = [e["event"] for e in detail["audit"]]
+    assert events[-2:] == ["review_decision", "decision_corrected"]
+    assert client.get("/api/audit/verify").json()["ok"]
+
+
+def test_old_database_gets_the_correction_column(tmp_path):
+    path = str(tmp_path / "old.db")
+    with db.connect(path) as con:
+        con.executescript(db.SCHEMA.replace(
+            ",\n    corrects_id INTEGER REFERENCES decisions(id)", ""))
+    db.init(path)
+    with db.connect(path) as con:
+        assert "corrects_id" in {r["name"] for r in con.execute("PRAGMA table_info(decisions)")}
+
+
 def test_failed_ai_run_is_recorded_and_can_be_retried(make):
     def broken():
         raise RuntimeError("Ollama is not running")

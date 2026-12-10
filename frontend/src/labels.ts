@@ -13,6 +13,7 @@ export const EVENT_LABELS: Record<string, string> = {
   ai_draft_created: 'AI draft created',
   ai_draft_failed: 'AI draft failed',
   review_decision: 'Reviewer decision',
+  decision_corrected: 'Decision corrected',
 }
 
 /** Rule IDs (SOP-002 §5.1/§5.2, e.g. M3, C2, m5, E1) named in a piece of text. */
