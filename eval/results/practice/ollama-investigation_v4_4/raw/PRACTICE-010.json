@@ -1,0 +1,31 @@
+{
+  "case": "PRACTICE-010",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "Product 'Clinical trial kits, study HX-CT-07' is not covered by the site's procedures (SOP-001 §2 covers HX-Pen 1.0 mL and 2.25 mL only)."
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-001 §2"
+    ],
+    "steps": 0,
+    "error": null,
+    "triage": "refused (scope)",
+    "cached": true,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0
+  }
+}

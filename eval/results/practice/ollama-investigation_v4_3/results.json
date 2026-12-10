@@ -4,23 +4,23 @@
     "model": "qwen3-8b-12k",
     "prompt_version": "investigation_v4_3"
   },
-  "scored_on": "2026-12-09",
+  "scored_on": "2026-12-10",
   "summary": {
-    "cases": 11,
+    "cases": 13,
     "failed_runs": [],
     "severity_accuracy": {
-      "hits": 7,
-      "n": 7,
+      "hits": 9,
+      "n": 9,
       "rate": 1.0
     },
     "root_cause_accuracy": {
-      "hits": 7,
-      "n": 7,
+      "hits": 9,
+      "n": 9,
       "rate": 1.0
     },
     "false_abstentions": {
       "hits": 0,
-      "n": 7,
+      "n": 9,
       "rate": 0.0
     },
     "abstention_correct": {
@@ -28,11 +28,11 @@
       "n": 4,
       "rate": 0.75
     },
-    "required_doc_recall": 0.869,
-    "similar_recall": null,
-    "latency_s_median": 114.0,
-    "prompt_tokens_mean": 12214.727,
-    "completion_tokens_mean": 1826.182
+    "required_doc_recall": 0.898,
+    "similar_recall": 1.0,
+    "latency_s_median": 113.0,
+    "prompt_tokens_mean": 12423.077,
+    "completion_tokens_mean": 1791
   },
   "cases": [
     {
@@ -229,6 +229,46 @@
       "latency_s": 18.6,
       "prompt_tokens": 978,
       "completion_tokens": 431,
+      "cached": false,
+      "error": null
+    },
+    {
+      "id": "PRACTICE-012",
+      "failed": false,
+      "abstained": false,
+      "severity": "major",
+      "root_cause_category": "Environment",
+      "false_abstention": false,
+      "severity_ok": true,
+      "cause_ok": true,
+      "doc_recall": 1.0,
+      "similar_recall": 1.0,
+      "expected_severity": "major",
+      "expected_cause": "Environment",
+      "steps": 2,
+      "latency_s": 57.6,
+      "prompt_tokens": 13557,
+      "completion_tokens": 1557,
+      "cached": false,
+      "error": null
+    },
+    {
+      "id": "PRACTICE-013",
+      "failed": false,
+      "abstained": false,
+      "severity": "minor",
+      "root_cause_category": "Environment",
+      "false_abstention": false,
+      "severity_ok": true,
+      "cause_ok": true,
+      "doc_recall": 1.0,
+      "similar_recall": 1.0,
+      "expected_severity": "minor",
+      "expected_cause": "Environment",
+      "steps": 2,
+      "latency_s": 50.4,
+      "prompt_tokens": 13581,
+      "completion_tokens": 1638,
       "cached": false,
       "error": null
     }

@@ -1,0 +1,79 @@
+{
+  "case": "PRACTICE-013",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The temperature excursion was contained within validated limits and TOR budget (SOP-007 §5.3), meeting rule m7.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-007 §5.3"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "A failed start capacitor stopped one compressor of the assembly-room HVAC unit, causing temperature excursion.",
+      "citations": [
+        "DEV-2025-001 §4",
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the failed start capacitor and implement daily HVAC system checks",
+        "citations": [
+          "SOP-007 §5.3",
+          "DEV-2025-001 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Verify TOR logs for all trays during and after temperature excursions",
+        "citations": [
+          "SOP-007 §5.3",
+          "DEV-2024-010 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Install redundant HVAC compressors for critical rooms",
+        "citations": [
+          "SOP-003 §5.3",
+          "DEV-2025-001 §4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.1",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4",
+      "DEV-2024-018 §1",
+      "DEV-2024-018 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13581,
+    "completion_tokens": 1638,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 50.4
+  }
+}
