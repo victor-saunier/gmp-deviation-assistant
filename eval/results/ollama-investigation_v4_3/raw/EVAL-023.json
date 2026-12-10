@@ -1,0 +1,43 @@
+{
+  "case": "EVAL-023",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "whether individual units were out of specification",
+      "immediate actions taken to contain the batch"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.5",
+      "SOP-008 §5.4",
+      "SOP-008 §5.1",
+      "DEV-2025-023 §1",
+      "DEV-2025-023 §4",
+      "DEV-2024-011 §1",
+      "DEV-2024-011 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13346,
+    "completion_tokens": 2008,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 107.2
+  }
+}

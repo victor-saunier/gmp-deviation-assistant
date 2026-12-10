@@ -1,0 +1,70 @@
+{
+  "case": "PRACTICE-010",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The error was caught by in-process controls (quarantine and sponsor notification) with no product impact, fitting rule m5.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The changeover procedure did not explicitly require removal of all superseded printed materials, including randomisation lists, allowing version 3 to remain in use.",
+      "citations": [
+        "SOP-009 §5.2",
+        "DEV-2024-013 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-013"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Review and update the changeover procedure to explicitly require removal of all superseded printed materials, including randomisation lists.",
+        "citations": [
+          "SOP-009 §5.2",
+          "DEV-2024-013 §4"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Conduct a full reconciliation of all printed materials in the packaging area to ensure no superseded versions remain in use.",
+        "citations": [
+          "SOP-009 §5.2",
+          "SOP-009 §5.4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.7",
+      "SOP-009 §5.2",
+      "SOP-009 §5.4",
+      "DEV-2024-007 §1",
+      "DEV-2024-007 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2025-020 §1",
+      "DEV-2025-020 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13089,
+    "completion_tokens": 2548,
+    "cached": false,
+    "error": null,
+    "latency_s": 98.4
+  }
+}

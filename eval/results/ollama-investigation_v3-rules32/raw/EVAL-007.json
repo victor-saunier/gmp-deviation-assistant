@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Rule m2: Exceeded EM alert limit (1,760,000 particles/m³) but not action limit (3,520,000 particles/m³), with no product impact.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The ventilation rebalancing caused a temporary loss of pressure cascade, allowing particle ingress.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Verify HVAC maintenance procedures during facility work",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Implement real-time pressure monitoring during ventilation adjustments",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 2,
+    "prompt_tokens": 9112,
+    "completion_tokens": 2123,
+    "cached": false,
+    "error": null,
+    "latency_s": 104.1
+  }
+}

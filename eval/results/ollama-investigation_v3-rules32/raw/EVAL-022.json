@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-022",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Rule C2: Mix-up of product labeling in released batches (HX-Pen 1.0 mL vs. 2.25 mL) reached released product.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The line clearance checklist omitted the new rotary accumulation buffer, leading to undetected material retention.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Add the buffer to the P2 checklist and install a presence sensor",
+        "citations": [
+          "SOP-002 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update line clearance checklists to include all equipment and verify presence sensors for new components",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 1,
+    "prompt_tokens": 3746,
+    "completion_tokens": 1233,
+    "cached": false,
+    "error": null,
+    "latency_s": 43.7
+  }
+}

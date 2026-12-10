@@ -1,0 +1,66 @@
+{
+  "deviation": "DEMO-001",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Defect caught by in-process camera control (rule m5) with no product impact",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Operator failed to clean printer head at 14:00 as required by SOP-009 §5.3",
+      "citations": [
+        "SOP-009 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-008"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Reinforce printer head cleaning schedule compliance",
+        "citations": [
+          "SOP-009 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Verify camera functionality and reject bin integrity",
+        "citations": [
+          "SOP-009 §5.4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4",
+      "DEV-2025-003 §1",
+      "DEV-2025-003 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 22618,
+    "completion_tokens": 3699,
+    "cached": false,
+    "error": null,
+    "latency_s": 202.9
+  }
+}

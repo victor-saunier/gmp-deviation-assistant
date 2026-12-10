@@ -1,0 +1,68 @@
+{
+  "case": "EVAL-022",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "The deviation meets rule C2: a mix-up of product labeling (HX-Pen 1.0 mL vs 2.25 mL) in released product.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The line clearance checklist did not include the new rotary accumulation buffer, allowing residual units from the previous batch to contaminate the next batch.",
+      "citations": [
+        "SOP-010 §5.2",
+        "DEV-2025-014 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-014"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Update line clearance checklist to include the rotary accumulation buffer and implement a second QA check for new equipment.",
+        "citations": [
+          "SOP-010 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Introduce presence sensors for all accumulation buffers and mandate checklist reviews every 6 months.",
+        "citations": [
+          "SOP-010 §5.6"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-010 §5.3",
+      "SOP-010 §5.2",
+      "SOP-010 §5.6",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-007 §1",
+      "DEV-2024-007 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 20529,
+    "completion_tokens": 2160,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 120.7
+  }
+}

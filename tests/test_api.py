@@ -280,6 +280,6 @@ def test_export_csv_and_json(make):
 
 def test_eval_results_lists_the_committed_runs(make):
     client, _ = make()
-    runs = {r["run"]["prompt_version"]: r for r in client.get("/api/eval/results").json()
-            if r["run"]["provider"] == "ollama"}
-    assert runs["investigation_v3"]["summary"]["severity_accuracy"]["hits"] == 15
+    runs = {r["folder"]: r for r in client.get("/api/eval/results").json()}
+    assert runs["ollama-investigation_v3"]["run"]["prompt_version"] == "investigation_v3"
+    assert runs["ollama-investigation_v3"]["summary"]["severity_accuracy"]["hits"] == 15

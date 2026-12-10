@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-025",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "C1: Defect causing dose failure in released product",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's cavity 7 mold produced housings with latch height exceeding drawing specifications",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Block affected housing lot HS-2510-031 and initiate supplier audit",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement 100% inspection of critical housing dimensions for incoming lots",
+        "citations": [
+          "SOP-008 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.4",
+      "SOP-008 §5.2",
+      "SOP-008 §5.1",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-004 §1",
+      "DEV-2024-004 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 21282,
+    "completion_tokens": 2522,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 143.3
+  }
+}

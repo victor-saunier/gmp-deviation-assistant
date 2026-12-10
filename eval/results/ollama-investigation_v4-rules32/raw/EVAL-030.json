@@ -1,0 +1,73 @@
+{
+  "case": "EVAL-030",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation falls under rule m7 (environmental excursion) as the product remained within validated storage conditions (15–25 °C, ≤60% RH) and no product impact occurred.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The wet outer cartons resulted from an environmental excursion (heavy rain) during unloading, which did not affect the inner packaging integrity.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-025"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace wet outer cartons with clean ones during quarantine and document the event on the receipt.",
+        "citations": [
+          "SOP-006 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement weather contingency plans for unloading docks, including waterproof covers for pallets.",
+        "citations": [
+          "SOP-006 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review and update storage condition monitoring for materials exposed to environmental excursions.",
+        "citations": [
+          "SOP-006 §5.5"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.1",
+      "SOP-006 §5.5",
+      "SOP-006 §5.3",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12361,
+    "completion_tokens": 1456,
+    "cached": false,
+    "error": null,
+    "latency_s": 82.4
+  }
+}

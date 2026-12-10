@@ -1,0 +1,75 @@
+{
+  "deviation": "DEMO-002",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The pressure cascade loss exceeded the action limit (10 Pa) per SOP-011 §5.4, triggering rule M3.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The door was propped open due to human error, violating SOP-011 §5.1's requirement for self-closing airlock doors.",
+      "citations": [
+        "SOP-011 §5.1"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-005"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reinforce door interlocks and add visual indicators for propped-open doors.",
+        "citations": [
+          "SOP-011 §5.1",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time pressure monitoring alerts with automated door closure protocols.",
+        "citations": [
+          "SOP-011 §5.4",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct training on facility door protocols and pressure cascade maintenance.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.1",
+      "SOP-011 §5.4",
+      "SOP-011 §5.3",
+      "DEV-2024-005 §1",
+      "DEV-2024-005 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2025-005 §1",
+      "DEV-2025-005 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 22377,
+    "completion_tokens": 3352,
+    "cached": false,
+    "error": null,
+    "latency_s": 204.0
+  }
+}

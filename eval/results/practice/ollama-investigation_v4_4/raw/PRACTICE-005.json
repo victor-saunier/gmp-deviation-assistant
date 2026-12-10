@@ -1,0 +1,68 @@
+{
+  "case": "PRACTICE-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The temperature excursion exceeded the 2–8 °C storage limit for the cold room (SOP-007 §5.3), triggering rule M6 (GMP data item lost or TOR limit exceeded). The product was not released, but the deviation required containment and stability data review.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The compressor failure caused the temperature excursion, as the data logger was functional but the cooling system malfunctioned.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-019"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the compressor and ensure spare parts are available for immediate replacement",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-012 §5.7"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a preventive maintenance schedule for cold room compressors and data loggers",
+        "citations": [
+          "SOP-012 §5.7"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-009 §5.6",
+      "SOP-012 §5.7",
+      "DEV-2025-019 §1",
+      "DEV-2025-019 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13899,
+    "completion_tokens": 1969,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 66.0
+  }
+}

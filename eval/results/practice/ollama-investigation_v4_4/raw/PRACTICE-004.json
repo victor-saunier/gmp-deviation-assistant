@@ -1,0 +1,75 @@
+{
+  "case": "PRACTICE-004",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "C1: Released batches used data from an out-of-tolerance instrument, with potential patient safety impact",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The balance's reference standards drifted out of tolerance, causing systematic error in dose-accuracy tests",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-011",
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Re-calibrate BAL-04 with a reference standard and verify accuracy ratio ≥4:1",
+        "citations": [
+          "SOP-012 §5.4"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Re-evaluate release data for HV27A-0062/HV27A-0071 using corrected balance readings",
+        "citations": [
+          "SOP-012 §5.6"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement quarterly load-cell health checks for critical balances",
+        "citations": [
+          "SOP-012 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-012 §5.6",
+      "SOP-012 §5.4",
+      "SOP-012 §5.3",
+      "DEV-2024-011 §1",
+      "DEV-2024-011 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4",
+      "DEV-2024-006 §1",
+      "DEV-2024-006 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14256,
+    "completion_tokens": 2740,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 94.9
+  }
+}

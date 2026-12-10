@@ -1,0 +1,66 @@
+{
+  "case": "PRACTICE-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M4 applies: unvalidated rework method used (no approved rework instruction) with no product impact (batch contained).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "WI-ASM-02 step 7 allows unvalidated manual rework of loose rear caps, violating SOP-007 §5.5 requiring validated rework instructions.",
+      "citations": [
+        "SOP-007 §5.5"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-015"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Suspend WI-ASM-02 step 7 until rework instructions are validated",
+        "citations": [
+          "SOP-007 §5.5"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct a work instruction review to ensure all rework steps are validated",
+        "citations": [
+          "SOP-007 §5.5"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.5",
+      "SOP-007 §5.1",
+      "DEV-2025-015 §1",
+      "DEV-2025-015 §4",
+      "DEV-2025-006 §1",
+      "DEV-2025-006 §4",
+      "DEV-2025-022 §1",
+      "DEV-2025-022 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 11519,
+    "completion_tokens": 1458,
+    "cached": false,
+    "error": null,
+    "latency_s": 81.8
+  }
+}

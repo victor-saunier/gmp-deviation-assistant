@@ -1,0 +1,79 @@
+{
+  "case": "EVAL-017",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Rule C3 (deliberate falsification of GMP data via pre-signing) applies as the second operator signed verification boxes before performing the checks, constituting a data integrity breach.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-005 §5.7"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The second operator pre-signed verification boxes without completing the required defect-rate checks, violating SOP-005 §5.2's contemporaneous recording requirement.",
+      "citations": [
+        "SOP-005 §5.2",
+        "SOP-005 §5.7"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-002"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Retrain the second operator on ALCOA+ principles and late-entry procedures",
+        "citations": [
+          "SOP-005 §5.2",
+          "SOP-005 §5.7"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time audit checks for pre-signing during hourly defect-rate checks",
+        "citations": [
+          "SOP-005 §5.7",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update the batch record template to require both signatures and defect-rate values before finalizing entries",
+        "citations": [
+          "SOP-005 §5.7",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-005 §5.7",
+      "SOP-005 §5.2",
+      "SOP-005 §5.4",
+      "DEV-2024-002 §1",
+      "DEV-2024-002 §4",
+      "DEV-2025-024 §1",
+      "DEV-2025-024 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13923,
+    "completion_tokens": 2033,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 114.5
+  }
+}

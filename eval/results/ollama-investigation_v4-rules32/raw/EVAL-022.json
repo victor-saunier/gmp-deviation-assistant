@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-022",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "The deviation meets rule C2: a mix-up of product labeling in released batches.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The line clearance checklist did not include the newly installed rotary accumulation buffer, leading to undetected material mix-up.",
+      "citations": [
+        "SOP-010 §5.2"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-014"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Update the P2 line checklist to include the rotary accumulation buffer and implement a second QA check for all new equipment additions.",
+        "citations": [
+          "SOP-010 §5.2",
+          "SOP-010 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Conduct a root cause analysis on all line clearance checklists to ensure completeness before release.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-010 §5.3",
+      "SOP-010 §5.2",
+      "SOP-010 §5.6",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-007 §1",
+      "DEV-2024-007 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12194,
+    "completion_tokens": 1288,
+    "cached": false,
+    "error": null,
+    "latency_s": 80.8
+  }
+}

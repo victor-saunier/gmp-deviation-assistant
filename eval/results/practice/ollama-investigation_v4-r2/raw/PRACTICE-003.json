@@ -1,0 +1,68 @@
+{
+  "case": "PRACTICE-003",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m4: Non-conforming material detected at incoming inspection and quarantined before use",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's folding machine settings caused text inversion on leaflets",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-020",
+      "DEV-2024-001",
+      "DEV-2025-018"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reject the lot and initiate supplier corrective action",
+        "citations": [
+          "SOP-006 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review supplier's folding machine settings and increase inspection frequency for incoming leaflet lots",
+        "citations": [
+          "SOP-006 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.3",
+      "SOP-006 §5.2",
+      "SOP-006 §5.1",
+      "DEV-2024-020 §1",
+      "DEV-2024-020 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2025-018 §1",
+      "DEV-2025-018 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12693,
+    "completion_tokens": 2120,
+    "cached": false,
+    "error": null,
+    "latency_s": 118.9
+  }
+}

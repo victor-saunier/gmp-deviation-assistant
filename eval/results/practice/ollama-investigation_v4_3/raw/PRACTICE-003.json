@@ -1,0 +1,70 @@
+{
+  "case": "PRACTICE-003",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Non-conforming material detected at incoming inspection and quarantined (rule m4).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's folding machine settings caused inconsistent leaflet folding.",
+      "citations": [
+        "SOP-006 §5.2"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-020",
+      "DEV-2024-001",
+      "DEV-2025-018"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reject the lot and notify the supplier for root cause analysis.",
+        "citations": [
+          "SOP-006 §5.2",
+          "SOP-006 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Audit the supplier's folding machine settings and calibration procedures.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.3",
+      "SOP-006 §5.2",
+      "SOP-006 §5.1",
+      "DEV-2024-020 §1",
+      "DEV-2024-020 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2025-018 §1",
+      "DEV-2025-018 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13579,
+    "completion_tokens": 2071,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 136.8
+  }
+}

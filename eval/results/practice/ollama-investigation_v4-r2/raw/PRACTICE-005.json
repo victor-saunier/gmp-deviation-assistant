@@ -1,0 +1,70 @@
+{
+  "case": "PRACTICE-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The temperature excursion exceeded the 2–8 °C limit for 6 hours, violating the TOR budget (SOP-007 §5.3). The product was put on hold, triggering M6 (GMP data item loss or TOR limit exceeded) under SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-007 §5.3"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The compressor failure in CR-2 exceeded the TOR budget for stored syringes, as the machine part (compressor) stopped working without prior warning.",
+      "citations": [
+        "SOP-003 §5.3",
+        "SOP-007 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-019"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the compressor in CR-2 and ensure spare parts are available for immediate replacement",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-012 §5.7"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a predictive maintenance schedule for cold room compressors and data loggers",
+        "citations": [
+          "SOP-003 §5.3",
+          "SOP-012 §5.7"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-009 §5.6",
+      "SOP-012 §5.7",
+      "DEV-2025-019 §1",
+      "DEV-2025-019 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12781,
+    "completion_tokens": 1691,
+    "cached": false,
+    "error": null,
+    "latency_s": 97.9
+  }
+}

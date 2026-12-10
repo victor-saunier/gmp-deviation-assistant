@@ -1,0 +1,69 @@
+{
+  "case": "EVAL-017",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The pre-signed boxes represent a data integrity breach (SOP-005 §5.4), classified under rule M6 (GMP data item lost, cannot be reconstructed). No released product is affected.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The second operator pre-signed verification boxes without completing the step, violating SOP-005 §5.4's requirement for contemporaneous recording.",
+      "citations": [
+        "SOP-005 §5.4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-002"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Revoke all pre-signed boxes and retrain the second operator on ALCOA+ principles",
+        "citations": [
+          "SOP-005 §5.4",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement automated checks for late entries in batch records",
+        "citations": [
+          "SOP-005 §5.2",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-005 §5.7",
+      "SOP-005 §5.2",
+      "SOP-005 §5.4",
+      "DEV-2024-002 §1",
+      "DEV-2024-002 §4",
+      "DEV-2025-024 §1",
+      "DEV-2025-024 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14171,
+    "completion_tokens": 2189,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 103.2
+  }
+}

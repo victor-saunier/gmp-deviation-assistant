@@ -1,0 +1,79 @@
+{
+  "case": "PRACTICE-013",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The temperature excursion fell within the validated TOR budget (72 hours at ≤25°C) and did not affect product integrity, meeting rule m7 in SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-007 §5.3"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "A failed HVAC compressor start capacitor caused the temperature excursion, classified as Environment per SOP-003 §5.3 tie-break rule 2.",
+      "citations": [
+        "SOP-003 §5.3",
+        "DEV-2025-001 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the failed start capacitor and schedule preventive maintenance on HVAC units.",
+        "citations": [
+          "SOP-007 §5.3",
+          "DEV-2025-001 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time HVAC monitoring and add a secondary alarm for temperature excursions.",
+        "citations": [
+          "SOP-007 §5.3",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Verify TOR logs for all trays during line breaks and train operators on SOP-007 §5.3 procedures.",
+        "citations": [
+          "SOP-007 §5.3",
+          "DEV-2024-010 §4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.1",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4",
+      "DEV-2024-018 §1",
+      "DEV-2024-018 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13609,
+    "completion_tokens": 1856,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 71.5
+  }
+}

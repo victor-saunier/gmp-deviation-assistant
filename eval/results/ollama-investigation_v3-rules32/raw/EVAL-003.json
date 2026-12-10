@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-003",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m5: A defect or error was caught by an in-process control (QA verification) with no product impact (batch not released)",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Operator failed to perform required pallet scanning and second-person verification, leading to incorrect carton loading",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement mandatory pallet scanning and second-person verification for carton refills",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Reconcile all carton lots and isolate affected units until investigation complete",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 5,
+    "prompt_tokens": 27389,
+    "completion_tokens": 3870,
+    "cached": false,
+    "error": null,
+    "latency_s": 217.4
+  }
+}

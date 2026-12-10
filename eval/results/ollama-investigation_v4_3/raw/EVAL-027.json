@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-027",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The sample was invalid due to being taken after cleaning, which is not specified in the plan. This falls under rule m6 (missed or invalid EM samples at non-critical locations within a single sampling round).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The sampling plan did not specify whether surfaces should be sampled before or after cleaning, leading to inconsistent practice.",
+      "citations": [
+        "SOP-011 §5.2"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-022"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Update the EM sampling plan to explicitly state whether surfaces are sampled before or after cleaning.",
+        "citations": [
+          "SOP-011 §5.2"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Retrain technicians on the sampling plan's requirements for non-critical locations.",
+        "citations": [
+          "SOP-011 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.2",
+      "SOP-011 §5.6",
+      "SOP-011 §5.3",
+      "DEV-2024-022 §1",
+      "DEV-2024-022 §4",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4",
+      "DEV-2024-014 §1",
+      "DEV-2024-014 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13205,
+    "completion_tokens": 1452,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 80.1
+  }
+}

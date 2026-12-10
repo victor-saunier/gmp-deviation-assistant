@@ -1,0 +1,67 @@
+{
+  "case": "PRACTICE-012",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Repeat of DEV-2025-001 (same root cause and failure mode within 12 months) raises minor (m7) to major under E1",
+      "citations": [
+        "SOP-002 §5.2"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The HVAC compressor failure was a facility system breakdown, classified as Environment per tie-break rule 2",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the failed start capacitor",
+        "citations": [
+          "SOP-007 §5.6"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement monthly HVAC compressor testing in maintenance plan",
+        "citations": [
+          "SOP-007 §5.6"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.6",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4",
+      "DEV-2024-018 §1",
+      "DEV-2024-018 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13444,
+    "completion_tokens": 1389,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 55.8
+  }
+}

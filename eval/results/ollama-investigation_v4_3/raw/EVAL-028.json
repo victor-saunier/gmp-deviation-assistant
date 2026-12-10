@@ -1,0 +1,45 @@
+{
+  "case": "EVAL-028",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "product and batch details",
+      "how the deviation was detected",
+      "specific environmental parameters (temperature, humidity, particle counts, pressure)",
+      "actions taken to address the deviation"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.1",
+      "SOP-011 §5.6",
+      "SOP-011 §5.4",
+      "DEV-2025-021 §1",
+      "DEV-2025-021 §4",
+      "DEV-2024-022 §1",
+      "DEV-2024-022 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12214,
+    "completion_tokens": 1565,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 76.9
+  }
+}

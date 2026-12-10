@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-018",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "M6: GMP record cannot be attributed to a person, lost, or cannot be reconstructed",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The documentation error resulted from non-compliance with contemporaneous recording requirements",
+      "citations": [
+        "SOP-005 §5.2"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-003"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Review all documentation records for contemporaneousness and ALCOA+ compliance",
+        "citations": [
+          "SOP-005 §5.2",
+          "SOP-005 §5.4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement automated checks for late entries and audit trail verification",
+        "citations": [
+          "SOP-005 §5.4"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-005 §5.1",
+      "SOP-005 §5.2",
+      "SOP-005 §5.4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2025-003 §1",
+      "DEV-2025-003 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12185,
+    "completion_tokens": 1414,
+    "cached": false,
+    "error": null,
+    "latency_s": 85.9
+  }
+}

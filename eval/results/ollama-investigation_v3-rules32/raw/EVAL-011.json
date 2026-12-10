@@ -1,0 +1,62 @@
+{
+  "case": "EVAL-011",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The expiry date on cartons (a GMP data item) is incorrect and cannot be reconstructed, matching rule M6 in SOP-002 §5.1. The deviation was not fully contained by in-process controls, as some cartons were already shipped.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The carton printer's drying fan or ink drying process malfunctioned, leading to incorrect expiry date printing on some cartons, similar to DEV-2024-008.",
+      "citations": [
+        "DEV-2024-008 §3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-008"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate the carton printer's settings and maintenance logs to confirm if the drying fan or ink drying process caused the expiry date discrepancy.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement an additional verification step for expiry date printing on cartons, including a random sample check post-printing.",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §3",
+      "DEV-2024-008 §6",
+      "DEV-2025-012 §3",
+      "DEV-2024-008 §2"
+    ],
+    "steps": 4,
+    "prompt_tokens": 23219,
+    "completion_tokens": 3131,
+    "cached": false,
+    "error": null,
+    "latency_s": 146.1
+  }
+}

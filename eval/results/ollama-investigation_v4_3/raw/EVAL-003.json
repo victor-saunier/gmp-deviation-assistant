@@ -1,0 +1,67 @@
+{
+  "case": "EVAL-003",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation was caught by an in-process QA check before product release (rule m5). The cartons were printed correctly, but the wrong strength cartons were loaded due to procedural non-compliance.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The operator failed to scan the new pallet and bypassed the second-person strength check, allowing incorrect cartons to be loaded.",
+      "citations": [
+        "SOP-009 §5.1"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-013"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement a mandatory second-person verification step for all material loading, including pallet scanning and strength confirmation.",
+        "citations": [
+          "SOP-009 §5.1"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Retrain operators on SOP-009 §5.1 material verification procedures and the consequences of mix-ups.",
+        "citations": [
+          "SOP-009 §5.1"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.3",
+      "SOP-009 §5.2",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 20055,
+    "completion_tokens": 6335,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 244.9
+  }
+}

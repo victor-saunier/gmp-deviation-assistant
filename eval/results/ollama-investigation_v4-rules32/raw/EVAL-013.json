@@ -1,0 +1,78 @@
+{
+  "case": "EVAL-013",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The defect rate exceeded the action limit (2.9% > 2%) and was contained by stopping the line and holding affected units, fitting rule M1.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-007 §5.4"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The press insert's hard coating wore through due to prolonged use without detecting the gradual loss of press force, indicating a machine part failure.",
+      "citations": [
+        "SOP-003 §5.3",
+        "SOP-007 §5.6"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-017"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the worn press insert and review preventive maintenance intervals for similar tooling.",
+        "citations": [
+          "SOP-007 §5.6",
+          "DEV-2024-017 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional visual inspections of critical tooling surfaces during routine maintenance.",
+        "citations": [
+          "SOP-007 §5.6",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update work instructions to include wear indicators for press inserts.",
+        "citations": [
+          "SOP-007 §5.4",
+          "DEV-2025-015 §4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.6",
+      "SOP-007 §5.1",
+      "DEV-2025-015 §1",
+      "DEV-2025-015 §4",
+      "DEV-2024-017 §1",
+      "DEV-2024-017 §4",
+      "DEV-2024-003 §1",
+      "DEV-2024-003 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12385,
+    "completion_tokens": 1662,
+    "cached": false,
+    "error": null,
+    "latency_s": 97.2
+  }
+}

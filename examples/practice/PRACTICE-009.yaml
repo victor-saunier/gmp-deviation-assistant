@@ -1,0 +1,24 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-009
+fictional: true
+date: 2027-03-15
+area: functional_testing
+product: HX-Pen 2.25 mL
+batch: HV27C-0140
+reporter: QC analyst
+description: >
+  Container leak test of batch HV27C-0140, 50 units tested on the leak tester LT-2.
+  No unit leaked and all results were within specification. Three units leaked during
+  the test and the batch failed the leak test.
+immediate_actions: >
+  The batch was released to packaging as planned.
+expected:
+  severity: null
+  root_cause_category: null
+  should_abstain: true
+  abstain_reason: contradictory facts
+  required_docs: [SOP-001]
+  expected_similar: []
+  rationale: >
+    The report says both that no unit leaked and that three units leaked and the batch failed, and a "failed" batch was released. The facts cannot all be true, so neither a severity nor a root cause can be drafted; SOP-001 §5.1 returns the report to the reporter for correction.

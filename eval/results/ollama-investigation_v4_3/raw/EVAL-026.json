@@ -1,0 +1,70 @@
+{
+  "case": "EVAL-026",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Rule m3 applies: equipment used past calibration due date but within tolerance as found, with no product impact",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst used equipment past its calibration due date without checking the status label, violating SOP-012 §5.5",
+      "citations": [
+        "SOP-012 §5.5",
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-024"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement additional training on calibration label checks for all users",
+        "citations": [
+          "SOP-012 §5.2",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Add automated label verification step in the maintenance system",
+        "citations": [
+          "SOP-012 §5.5",
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-012 §5.5",
+      "SOP-012 §5.2",
+      "SOP-012 §5.4",
+      "DEV-2024-024 §1",
+      "DEV-2024-024 §4",
+      "DEV-2024-006 §1",
+      "DEV-2024-006 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13150,
+    "completion_tokens": 1699,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 93.6
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "case": "PRACTICE-004",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "C1: A defect (dose inaccuracy) may have reached released product (batches HV27A-0062/0071), risking patient safety",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The balance itself was inaccurate (drift, wear, or reference standard degradation)",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-011",
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Recalibrate BAL-04 with a certified reference standard and verify accuracy ratio ≥4:1",
+        "citations": [
+          "SOP-012 §5.4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement daily pre-use checks for dose-accuracy balances between calibrations",
+        "citations": [
+          "SOP-012 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Review all batches released using BAL-04 for dose-accuracy revalidation",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-012 §5.6",
+      "SOP-012 §5.4",
+      "SOP-012 §5.3",
+      "DEV-2024-011 §1",
+      "DEV-2024-011 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4",
+      "DEV-2024-006 §1",
+      "DEV-2024-006 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14166,
+    "completion_tokens": 2528,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 114.9
+  }
+}

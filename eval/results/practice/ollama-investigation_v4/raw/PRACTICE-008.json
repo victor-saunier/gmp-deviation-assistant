@@ -1,0 +1,68 @@
+{
+  "case": "PRACTICE-008",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "batch number"
+    ],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Environmental excursion without product impact",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Water leak from facility infrastructure caused wet packaging",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-008"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate water source and clean affected area",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Monitor packaging area for leaks and document environmental conditions",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.7",
+      "SOP-009 §5.6",
+      "DEV-2025-008 §1",
+      "DEV-2025-008 §4",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2024-020 §1",
+      "DEV-2024-020 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 10839,
+    "completion_tokens": 1061,
+    "cached": false,
+    "error": null,
+    "latency_s": 58.1
+  }
+}

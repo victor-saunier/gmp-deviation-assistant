@@ -1,0 +1,70 @@
+{
+  "case": "EVAL-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m5: A defect or error was caught by an in-process control (daily check) with no product impact, as the gauge was withdrawn before any measurements were taken.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The height gauge HG-03 is out of tolerance due to drift or wear of the measuring instrument itself.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-006",
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Send HG-03 to metrology lab for recalibration and verification of reference gauge block accuracy",
+        "citations": [
+          "SOP-006 §5.4",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional daily verification checks for height gauges",
+        "citations": [
+          "SOP-006 §5.4",
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.4",
+      "SOP-006 §5.3",
+      "SOP-006 §5.5",
+      "DEV-2024-024 §1",
+      "DEV-2024-024 §4",
+      "DEV-2024-006 §1",
+      "DEV-2024-006 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 4,
+    "prompt_tokens": 27830,
+    "completion_tokens": 7209,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 359.1
+  }
+}

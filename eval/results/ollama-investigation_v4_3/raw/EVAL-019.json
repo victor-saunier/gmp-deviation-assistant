@@ -1,0 +1,72 @@
+{
+  "case": "EVAL-019",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M7 (Line clearance failure: material of previous batch found after next batch started, and contained) applies. The pen was contained and no released product was affected.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-002 §5.2"
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The hinge spring failure caused the diverter flap to remain half-open, allowing previous batch material to become trapped.",
+      "citations": [
+        "SOP-003 §5.3",
+        "SOP-010 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-021",
+      "DEV-2025-014"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the hinge spring and inspect all reject chutes for mechanical failures.",
+        "citations": [
+          "SOP-010 §5.3",
+          "DEV-2024-021 §4"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a preventive maintenance schedule for reject chute mechanisms.",
+        "citations": [
+          "SOP-003 §5.3",
+          "DEV-2025-014 §4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-010 §5.5",
+      "SOP-010 §5.3",
+      "SOP-010 §5.2",
+      "DEV-2024-021 §1",
+      "DEV-2024-021 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2025-006 §1",
+      "DEV-2025-006 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13770,
+    "completion_tokens": 2022,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 113.4
+  }
+}

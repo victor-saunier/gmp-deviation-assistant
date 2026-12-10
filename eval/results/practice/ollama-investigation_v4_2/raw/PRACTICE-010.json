@@ -1,0 +1,79 @@
+{
+  "case": "PRACTICE-010",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m5: A defect was caught by an in-process control (camera checks) with no product impact, as the 120 kits were quarantined before release.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The changeover procedure (SOP-009 §5.2) did not require verification of randomisation list versions, allowing the old version to remain in use.",
+      "citations": [
+        "SOP-009 §5.2",
+        "DEV-2024-007 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-007",
+      "DEV-2024-013"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Update SOP-009 §5.2 to mandate verification of randomisation list versions during changeover",
+        "citations": [
+          "SOP-009 §5.2",
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional cross-checks between sponsor-provided documents and line systems",
+        "citations": [
+          "SOP-009 §5.7",
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Train packaging operators on version control procedures",
+        "citations": [
+          "SOP-009 §5.4",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_2",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.7",
+      "SOP-009 §5.2",
+      "SOP-009 §5.4",
+      "DEV-2024-007 §1",
+      "DEV-2024-007 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2025-020 §1",
+      "DEV-2025-020 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 22141,
+    "completion_tokens": 3601,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 139.3
+  }
+}

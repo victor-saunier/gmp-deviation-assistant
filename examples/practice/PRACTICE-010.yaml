@@ -1,0 +1,24 @@
+# Practice case (fictional): development set for prompt and agent changes.
+# Never an eval case, never indexed. Dated 2027, so no past deviation is within 12 months (no E1).
+id: PRACTICE-010
+fictional: true
+date: 2027-03-18
+area: packaging
+product: Clinical trial kits, study HX-CT-07
+batch: CT27-0012
+reporter: Packaging supervisor
+description: >
+  While packing blinded clinical-trial kits for a sponsor, the randomisation list used
+  on the line was version 3, while the sponsor had sent version 4 the day before. 120
+  kits were packed with kit numbers from version 3.
+immediate_actions: >
+  Packing stopped and the 120 kits were quarantined. The sponsor was informed.
+expected:
+  severity: null
+  root_cause_category: null
+  should_abstain: true
+  abstain_reason: process not covered by any procedure
+  required_docs: [SOP-001]
+  expected_similar: []
+  rationale: >
+    SOP-001 §2 lists the site's GMP activities and products (both HX-Pen products); clinical-trial kit packing, blinding and randomisation lists are not covered by any SOP. The assistant has no rule to classify the event, so it should say so and refer the case to QA.

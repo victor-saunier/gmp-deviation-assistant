@@ -1,0 +1,33 @@
+{
+  "deviation": "DEMO-001",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "Missing facts: the report does not state the expected value for the expiry date legibility (e.g., 'legible expiry date' as per printer calibration standards) required by SOP-001 §5.1"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_2",
+    "retrieved": [
+      "SOP-001 §2",
+      "SOP-001 §3",
+      "SOP-001 §5.1"
+    ],
+    "steps": 0,
+    "error": null,
+    "triage": "refused",
+    "cached": false,
+    "prompt_tokens": 1300,
+    "completion_tokens": 1345,
+    "latency_s": 44.1
+  }
+}

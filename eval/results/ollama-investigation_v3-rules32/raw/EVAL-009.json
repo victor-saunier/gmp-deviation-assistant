@@ -1,0 +1,57 @@
+{
+  "case": "EVAL-009",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "Explanation of why the batch failed the activation-force test despite all results being within specification"
+    ],
+    "severity": "major",
+    "severity_justification": {
+      "text": "M1 applies if the test failure indicates an in-process defect not caught by controls",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Procedural error in test interpretation or execution",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate test protocol discrepancies",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review calibration status of testing equipment",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 12860,
+    "completion_tokens": 1702,
+    "cached": false,
+    "error": null,
+    "latency_s": 68.8
+  }
+}

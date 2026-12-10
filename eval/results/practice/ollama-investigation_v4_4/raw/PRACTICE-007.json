@@ -1,0 +1,69 @@
+{
+  "case": "PRACTICE-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M4 applies: an unvalidated method (manual rework without approved instruction) was used, and the defect was contained before release.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-007 §5.5"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The work instruction (WI-ASM-02) allowed unvalidated manual rework of loose rear caps, violating SOP-007 §5.5's requirement for validated rework instructions.",
+      "citations": [
+        "SOP-007 §5.5",
+        "DEV-2025-015 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-015"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Validate the rework instruction for manual rear cap reseating and approve it per SOP-007 §5.5",
+        "citations": [
+          "SOP-007 §5.5"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement quarterly reviews of work instructions against SOP-007 to prevent unvalidated steps",
+        "citations": [
+          "SOP-007 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.5",
+      "SOP-007 §5.1",
+      "DEV-2025-015 §1",
+      "DEV-2025-015 §4",
+      "DEV-2025-006 §1",
+      "DEV-2025-006 §4",
+      "DEV-2025-022 §1",
+      "DEV-2025-022 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 20246,
+    "completion_tokens": 2408,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 87.7
+  }
+}

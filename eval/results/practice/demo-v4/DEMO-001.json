@@ -1,0 +1,73 @@
+{
+  "deviation": "DEMO-001",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation meets M1 criteria: an in-process defect (unreadable expiry dates) detected during line check and contained before release.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "Operator failed to clean the printer head at the required 8-hour interval, leading to ink smearing on cartons.",
+      "citations": [
+        "SOP-009 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-003"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Reinforce cleaning schedule compliance with real-time monitoring",
+        "citations": [
+          "SOP-009 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement automated cleaning reminder alerts for printer heads",
+        "citations": [
+          "SOP-009 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct operator training on cleaning procedures and consequences of non-compliance",
+        "citations": [
+          "SOP-009 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4",
+      "DEV-2025-003 §1",
+      "DEV-2025-003 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13770,
+    "completion_tokens": 3601,
+    "cached": false,
+    "error": null,
+    "latency_s": 226.7
+  }
+}

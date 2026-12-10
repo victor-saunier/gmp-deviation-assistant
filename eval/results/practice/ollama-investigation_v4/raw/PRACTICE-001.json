@@ -1,0 +1,66 @@
+{
+  "case": "PRACTICE-001",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m5: A defect was caught by an in-process control (QA verification) with no product impact",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The operator performed an unauthorized correction without following ALCOA+ requirements for overwritten entries",
+      "citations": [
+        "SOP-005 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-002"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Reinforce training on ALCOA+ principles and correction procedures",
+        "citations": [
+          "SOP-005 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Implement automated flagging for overwritten entries in batch records",
+        "citations": [
+          "SOP-005 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-005 §5.3",
+      "SOP-005 §5.2",
+      "SOP-005 §5.4",
+      "DEV-2024-002 §1",
+      "DEV-2024-002 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-023 §1",
+      "DEV-2024-023 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 18218,
+    "completion_tokens": 1500,
+    "cached": false,
+    "error": null,
+    "latency_s": 86.8
+  }
+}

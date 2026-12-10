@@ -1,0 +1,69 @@
+{
+  "case": "PRACTICE-003",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation meets M1 (OOS product found and contained before release) and exceeds the minor defect acceptance limit (6 defects vs 2).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's folding machine settings deviated from the certificate, causing text inversion in leaflets.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-020",
+      "DEV-2024-001",
+      "DEV-2025-018"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reinspect the supplier's folding machine settings and verify alignment with the certificate.",
+        "citations": [
+          "SOP-006 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional visual checks for leaflet folding during incoming inspection.",
+        "citations": [
+          "SOP-006 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.3",
+      "SOP-006 §5.2",
+      "SOP-006 §5.1",
+      "DEV-2024-020 §1",
+      "DEV-2024-020 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2025-018 §1",
+      "DEV-2025-018 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13342,
+    "completion_tokens": 1896,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 59.9
+  }
+}

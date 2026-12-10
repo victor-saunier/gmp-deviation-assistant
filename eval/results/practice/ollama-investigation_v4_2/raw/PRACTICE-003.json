@@ -1,0 +1,33 @@
+{
+  "case": "PRACTICE-003",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "Missing facts: the report does not state observed values (e.g., defect rate) or expected values (e.g., acceptance number 2) as required by SOP-001 §5.1.3. Time window is missing: the report states the date but not the time or time window when the deviation occurred."
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_2",
+    "retrieved": [
+      "SOP-001 §2",
+      "SOP-001 §3",
+      "SOP-001 §5.1"
+    ],
+    "steps": 0,
+    "error": null,
+    "triage": "refused",
+    "cached": false,
+    "prompt_tokens": 1287,
+    "completion_tokens": 613,
+    "latency_s": 28.1
+  }
+}

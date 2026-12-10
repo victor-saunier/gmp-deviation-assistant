@@ -1,0 +1,72 @@
+{
+  "case": "EVAL-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Alert limit exceeded (0.5 µm particles: 2,040,000 vs. 1,760,000) but action limit not reached (3,520,000), with EM results returning to within limits after corrective action. Per SOP-002 §5.1, this falls under rule m2 (Minor).",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Loss of pressure cascade due to facility contractor rebalancing ventilation systems, leading to temporary pressure drop below required thresholds.",
+      "citations": [
+        "SOP-011 §5.1",
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-005",
+      "DEV-2025-005"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Verify HVAC system integrity during maintenance and ensure pressure cascade is maintained during facility adjustments.",
+        "citations": [
+          "SOP-011 §5.1",
+          "SOP-011 §5.6"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional checks for ventilation rebalancing procedures to prevent pressure cascade loss.",
+        "citations": [
+          "SOP-011 §5.4",
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.4",
+      "SOP-011 §5.1",
+      "SOP-011 §5.6",
+      "DEV-2024-005 §1",
+      "DEV-2024-005 §4",
+      "DEV-2025-005 §1",
+      "DEV-2025-005 §4",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14987,
+    "completion_tokens": 2897,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 157.4
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "deviation": "DEMO-003",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "number of defective units",
+      "containment actions taken",
+      "tester calibration status",
+      "specific test results (e.g., force values)"
+    ],
+    "severity": null,
+    "severity_justification": null,
+    "root_cause_category": null,
+    "root_cause_hypothesis": null,
+    "similar_past_deviations": [],
+    "proposed_capa": [],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.1",
+      "SOP-008 §5.3",
+      "SOP-008 §5.2",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4",
+      "DEV-2024-004 §1",
+      "DEV-2024-004 §4",
+      "DEV-2024-009 §1",
+      "DEV-2024-009 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 12422,
+    "completion_tokens": 1075,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 78.6
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "case": "EVAL-012",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Rule m3 applies: a calibration paperwork gap (SOP-012 §5.4) with no impact on results, as the instrument was not used after calibration.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The calibration used a lower-grade reference load cell with insufficient accuracy ratio (2.5:1 < required 4:1), making the instrument's measurement uncertainty inadequate.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004",
+      "DEV-2025-011"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Re-validate all external calibration certificates for compliance with SOP-012 §5.4 (accuracy ratio ≥4:1)",
+        "citations": [
+          "SOP-012 §5.4"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Verify reference standards used in calibrations against required accuracy ratios before accepting certificates",
+        "citations": [
+          "SOP-012 §5.4"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-012 §5.4",
+      "SOP-012 §5.3",
+      "SOP-012 §5.5",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4",
+      "DEV-2025-011 §1",
+      "DEV-2025-011 §4",
+      "DEV-2024-019 §1",
+      "DEV-2024-019 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 21209,
+    "completion_tokens": 2735,
+    "cached": false,
+    "error": null,
+    "triage": "investigate",
+    "latency_s": 166.9
+  }
+}

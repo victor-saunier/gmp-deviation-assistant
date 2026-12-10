@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-008",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The error was caught by in-process control (QC review) before product release, with no impact on released product. This fits rule m5.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst entered the incorrect threshold value (5.0 N) instead of 0.5 N due to a data entry error, without re-reading the input.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement a double-check protocol for critical test parameters (e.g., trigger thresholds) during setup.",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Re-validate all existing test setup procedures for similar parameters.",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 13511,
+    "completion_tokens": 1861,
+    "cached": false,
+    "error": null,
+    "latency_s": 72.3
+  }
+}

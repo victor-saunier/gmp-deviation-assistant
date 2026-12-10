@@ -1,0 +1,55 @@
+{
+  "case": "EVAL-014",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation was detected by an in-process calibration (Minor rule m5) and no released product was affected. The flow sensor's drift constitutes a measurement error, not a process or material issue.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The internal flow sensor drifted beyond tolerance without triggering an out-of-tolerance alert, leading to inaccurate air volume measurement.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Implement daily flow verification for AS-01 before each active air sample",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Review and update calibration intervals for critical environmental monitoring equipment",
+        "citations": [
+          "SOP-002 §5.1"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v3",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3"
+    ],
+    "steps": 3,
+    "prompt_tokens": 13596,
+    "completion_tokens": 1836,
+    "cached": false,
+    "error": null,
+    "latency_s": 71.1
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "deviation": "DEMO-001",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m5: The defect was caught by an in-process control (camera) with no product impact (SOP-009 §5.4).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The operator failed to clean the printer head within the required 8-hour interval, leading to smearing.",
+      "citations": [
+        "SOP-009 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-003"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Clean the printer head immediately and verify readability.",
+        "citations": [
+          "SOP-009 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a reminder system for cleaning intervals to ensure compliance.",
+        "citations": [
+          "SOP-009 §5.3"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review and update the cleaning procedure to include additional checks.",
+        "citations": [
+          "SOP-009 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4",
+      "DEV-2025-003 §1",
+      "DEV-2025-003 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 19834,
+    "completion_tokens": 2243,
+    "cached": false,
+    "error": null,
+    "latency_s": 130.3
+  }
+}
