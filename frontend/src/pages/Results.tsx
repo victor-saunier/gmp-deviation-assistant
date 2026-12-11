@@ -38,12 +38,15 @@ const NOTES: Record<string, string> = {
   investigation_v1: 'Baseline: search tools and a schema.',
   investigation_v2: 'Tells the model its step budget; read a section before citing it.',
   investigation_v3: 'Core severity and 6M rules given up front, rule ID required, 2 worked examples.',
-  investigation_v4_4: 'Reads the matching SOP sections and the 3 closest past deviations first; asks "may I draft this?".',
+  investigation_v4: 'Reads the matching SOP sections and the 3 closest past deviations first.',
+  investigation_v4_3: 'v4 plus a short "may I draft this?" triage call.',
+  investigation_v4_4: 'v4.3 plus code checks for repeats (rule E1) and product scope.',
   investigation_v4_5: 'v4.4 plus a short quote under each citation, checked by code.',
 }
 
 const CURRENT = 'investigation_v4_5'
-const SAME_RULES = ['ollama-investigation_v3-rules32', 'ollama-investigation_v4_4']
+const SAME_RULES = ['ollama-investigation_v3-rules32', 'ollama-investigation_v4-rules32',
+  'ollama-investigation_v4_3', 'ollama-investigation_v4_4', 'ollama-investigation_v4_5']
 const FRESH = ['heldout/ollama-investigation_v4_4', 'heldout/ollama-investigation_v4_5']
 const OLDER = ['ollama-investigation_v1', 'ollama-investigation_v2', 'ollama-investigation_v3']
 
@@ -104,22 +107,22 @@ export default function Results() {
   return (
     <div className="space-y-5">
       <PageTitle title="Evaluation results"
-        sub={`Held-out cases the AI never saw during development, labels written before any run. Local model${model ? ` ${model}` : ''} (Ollama, thinking on) on a laptop GPU.`} />
+        sub={`Cases never indexed for search; the AI sees only the intake fields, never the labels. Local model${model ? ` ${model}` : ''} (Ollama, thinking on) on a laptop GPU.`} />
       <ErrorBox>{error}</ErrorBox>
       {!runs ? <p className="text-sm text-slate-500">Loading…</p> : (<>
-        <RunTable title="30 eval cases, same rules (SOP-002 version 3.2): v3 vs v4.4"
-          badge="one case ≈ 4 points (1 of 24): small gaps are noise" runs={pick(SAME_RULES)} />
         <RunTable title="10 fresh cases written after tuning ended: v4.4 vs v4.5"
-          badge="10 cases are few: direction only (similar deviations: 1 case)" runs={pick(FRESH)} />
-        <RunTable title="Earlier versions on the 30 eval cases (older rules, SOP-002 version 3.1)"
+          badge="the clean check, but few: one case ≈ 12.5 points" runs={pick(FRESH)} />
+        <RunTable title="30 test cases, same rules (SOP-002 version 3.2): v3 to v4.5"
+          badge="optimistic for v4.x · one case ≈ 4 points" runs={pick(SAME_RULES)} />
+        <RunTable title="Earlier versions on the 30 test cases (older rules, SOP-002 version 3.1)"
           badge="not comparable with the tables above" runs={pick(OLDER)} />
       </>)}
       <Card title="How to read this">
         <ul className="text-sm space-y-2 list-disc pl-5">
-          <li>v4.5 is the current version. It has been run on the 10 fresh cases, not yet on the 30 eval cases.</li>
-          <li>Prompts were tuned on demo and practice deviations, never on these cases, and every run is reported.</li>
-          <li>The local model is not fully repeatable: two identical runs differ on about 7 of 24 answers, so gaps of 1 or 2 cases are noise. The gains in severity and in finding the right documents and past cases are well beyond that.</li>
-          <li>A ✓ quote proves the sentence is really in the cited passage, not that it proves the claim. Citation support is judged by a second model (<code className="text-xs">gpt-oss-20b</code>); v4.4 and v4.5 are not judged yet.</li>
+          <li>v1 to v3 were chosen on demo and practice cases. From v4 on, each version was run on the 30 test cases and the next one reacted to what failed there (v4 drafted 3 of the 6 cases it should refuse), so v4.x scores on that set are optimistic. The 10 fresh cases, written after tuning ended, are the clean check. Every run is shown.</li>
+          <li>v4.5 is the current version. It is not more accurate than v4.4; it adds a quote under each citation, checked by code, so the reviewer sees which citations to look at first.</li>
+          <li>Run-to-run variation of the local model was not measured, so gaps of a few cases are noise. The clear gain since v3 is in citing the right documents and finding similar past deviations.</li>
+          <li>A ✓ quote proves the sentence is really in the cited passage, not that it proves the claim. Citation support is judged by a second model (<code className="text-xs">gpt-oss-20b</code>) and stays low: 12 % to 36 % of citations fully support their claim. Only 1 of 16 ⚠ citations did, against about 1 in 5 ✓ citations.</li>
           <li>The drafts are still wrong often enough that a qualified person checks every one, with the cited passages next to the draft.</li>
         </ul>
       </Card>
