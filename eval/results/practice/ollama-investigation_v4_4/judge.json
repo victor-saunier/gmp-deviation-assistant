@@ -1,0 +1,665 @@
+{
+  "judge": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "prompt_version": "judge_v1"
+  },
+  "pairs": [
+    {
+      "id": "PRACTICE-001#1",
+      "case": "PRACTICE-001",
+      "claim": "The deviation was caught by an in-process control (electronic counter verification) with no product impact, fitting rule m5.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "The passage defines rule m5 as a defect caught by an in-process control with no product impact, but does not mention electronic counter verification specifically."
+    },
+    {
+      "id": "PRACTICE-001#2",
+      "case": "PRACTICE-001",
+      "claim": "The operator failed to follow the correction procedure in SOP-005 §5.3, overwriting the entry without proper documentation.",
+      "citation": "SOP-005 §5.3",
+      "verdict": "supported",
+      "reason": "The passage states that overwriting is forbidden and requires a single line cross‑out and proper documentation, supporting the claim of non‑compliance."
+    },
+    {
+      "id": "PRACTICE-001#3",
+      "case": "PRACTICE-001",
+      "claim": "preventive action: Implement additional training on ALCOA+ principles for documentation corrections",
+      "citation": "SOP-005 §5.3",
+      "verdict": "unsupported",
+      "reason": "The passage does not mention ALCOA+ principles or training, so it does not support the preventive action claim."
+    },
+    {
+      "id": "PRACTICE-001#4",
+      "case": "PRACTICE-001",
+      "claim": "corrective action: Add a mandatory check for all corrections in batch records during QA review",
+      "citation": "SOP-005 §5.2",
+      "verdict": "unsupported",
+      "reason": "The passage does not address mandatory QA checks for corrections, so it does not support the corrective action claim."
+    },
+    {
+      "id": "PRACTICE-002#1",
+      "case": "PRACTICE-002",
+      "claim": "The defect rate exceeded the action limit of 2% (SOP-007 §5.4) and was contained before release, fitting M1.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "Passage defines rule M1 as applying when an in‑process defect rate exceeds the action limit and is contained before release, but it does not mention the specific 2 % limit or the actual defect rate."
+    },
+    {
+      "id": "PRACTICE-002#2",
+      "case": "PRACTICE-002",
+      "claim": "The air pressure regulator failed, reducing pressure to 4.1 bar below the required 5.8 bar, causing housing closure defects.",
+      "citation": "SOP-007 §5.4",
+      "verdict": "unsupported",
+      "reason": "The cited passage describes vision inspection and defect‑rate limits, but contains no reference to the air‑pressure regulator, pressure values, or the cause of housing‑closure defects."
+    },
+    {
+      "id": "PRACTICE-002#3",
+      "case": "PRACTICE-002",
+      "claim": "corrective action: Replace the failed air pressure regulator and recalibrate the system.",
+      "citation": "SOP-007 §5.6",
+      "verdict": "unsupported",
+      "reason": "The cited passage lists stoppage recording and preventive‑maintenance checks, but does not mention replacing a regulator or recalibrating the system."
+    },
+    {
+      "id": "PRACTICE-002#4",
+      "case": "PRACTICE-002",
+      "claim": "preventive action: Implement additional vibration and pressure checks during the maintenance interval for all press regulators.",
+      "citation": "SOP-007 §5.6",
+      "verdict": "unsupported",
+      "reason": "The cited passage describes general preventive‑maintenance checks of tools, not specific vibration or pressure checks for press regulators."
+    },
+    {
+      "id": "PRACTICE-003#1",
+      "case": "PRACTICE-003",
+      "claim": "The deviation meets M1 (OOS product found and contained before release) and exceeds the minor defect acceptance limit (6 defects vs 2).",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "The passage defines M1 and m4, supporting that the deviation is an OOS product found and contained before release and that it is a minor defect detected at incoming inspection, but it does not provide the acceptance limit (2) or state that 6 defects exceed it."
+    },
+    {
+      "id": "PRACTICE-003#2",
+      "case": "PRACTICE-003",
+      "claim": "Supplier's folding machine settings deviated from the certificate, causing text inversion in leaflets.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The passage defines root‑cause categories but does not state that the supplier’s machine settings deviated from the certificate."
+    },
+    {
+      "id": "PRACTICE-003#3",
+      "case": "PRACTICE-003",
+      "claim": "corrective action: Reinspect the supplier's folding machine settings and verify alignment with the certificate.",
+      "citation": "SOP-006 §5.2",
+      "verdict": "unsupported",
+      "reason": "The passage details sample sizes and acceptance numbers, not the act of reinspecting machine settings or verifying alignment with the certificate."
+    },
+    {
+      "id": "PRACTICE-003#4",
+      "case": "PRACTICE-003",
+      "claim": "preventive action: Implement additional visual checks for leaflet folding during incoming inspection.",
+      "citation": "SOP-006 §5.1",
+      "verdict": "unsupported",
+      "reason": "The passage describes warehouse checks and quarantine procedures, but does not mention adding visual checks for leaflet folding."
+    },
+    {
+      "id": "PRACTICE-004#1",
+      "case": "PRACTICE-004",
+      "claim": "C1: Released batches used data from an out-of-tolerance instrument, with potential patient safety impact",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The cited SOP defines rule C1 as covering released batches whose test results came from an instrument later found out of tolerance, implying potential patient safety impact."
+    },
+    {
+      "id": "PRACTICE-004#2",
+      "case": "PRACTICE-004",
+      "claim": "The balance's reference standards drifted out of tolerance, causing systematic error in dose-accuracy tests",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "Passage defines categories but does not state the reference standards drifted."
+    },
+    {
+      "id": "PRACTICE-004#3",
+      "case": "PRACTICE-004",
+      "claim": "corrective action: Re-calibrate BAL-04 with a reference standard and verify accuracy ratio ≥4:1",
+      "citation": "SOP-012 §5.4",
+      "verdict": "supported",
+      "reason": "Passage requires accuracy ratio ≥4:1 and use of reference standards for calibration."
+    },
+    {
+      "id": "PRACTICE-004#4",
+      "case": "PRACTICE-004",
+      "claim": "corrective action: Re-evaluate release data for HV27A-0062/HV27A-0071 using corrected balance readings",
+      "citation": "SOP-012 §5.6",
+      "verdict": "supported",
+      "reason": "Passage mandates re‑evaluation of results after an OOT balance."
+    },
+    {
+      "id": "PRACTICE-004#5",
+      "case": "PRACTICE-004",
+      "claim": "preventive action: Implement quarterly load-cell health checks for critical balances",
+      "citation": "SOP-012 §5.3",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention quarterly load‑cell health checks."
+    },
+    {
+      "id": "PRACTICE-005#1",
+      "case": "PRACTICE-005",
+      "claim": "The temperature excursion exceeded the 2–8 °C storage limit for the cold room (SOP-007 §5.3), triggering rule M6 (GMP data item lost or TOR limit exceeded). The product was not released, but the deviation required containment and stability data review.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule M6 as applying when a storage temperature limit is exceeded, which backs the claim that the excursion triggered M6."
+    },
+    {
+      "id": "PRACTICE-005#2",
+      "case": "PRACTICE-005",
+      "claim": "The compressor failure caused the temperature excursion, as the data logger was functional but the cooling system malfunctioned.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section defines root‑cause categories but does not mention compressor failure or cooling system malfunction."
+    },
+    {
+      "id": "PRACTICE-005#3",
+      "case": "PRACTICE-005",
+      "claim": "corrective action: Replace the compressor and ensure spare parts are available for immediate replacement",
+      "citation": "SOP-007 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section deals with temperature budgets, not with compressor replacement or spare‑part availability."
+    },
+    {
+      "id": "PRACTICE-005#4",
+      "case": "PRACTICE-005",
+      "claim": "corrective action: Replace the compressor and ensure spare parts are available for immediate replacement",
+      "citation": "SOP-012 §5.7",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section concerns temperature loggers, not compressor replacement or spare‑part readiness."
+    },
+    {
+      "id": "PRACTICE-005#5",
+      "case": "PRACTICE-005",
+      "claim": "preventive action: Implement a preventive maintenance schedule for cold room compressors and data loggers",
+      "citation": "SOP-012 §5.7",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section mentions logger maintenance but does not provide a preventive maintenance schedule for compressors."
+    },
+    {
+      "id": "PRACTICE-006#1",
+      "case": "PRACTICE-006",
+      "claim": "Missed EM sample at non-critical location within a single sampling round (rule m6)",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The cited passage defines rule m6 as \"Missed or invalid EM samples at non‑critical locations, within a single sampling round.\""
+    },
+    {
+      "id": "PRACTICE-006#2",
+      "case": "PRACTICE-006",
+      "claim": "The technician skipped NC-07 due to a procedural error during the weekly sampling round",
+      "citation": "SOP-011 §5.2",
+      "verdict": "unsupported",
+      "reason": "The passage only describes the sampling plan and that the technician follows it; it does not state that the technician skipped NC‑07 or that a procedural error occurred."
+    },
+    {
+      "id": "PRACTICE-006#3",
+      "case": "PRACTICE-006",
+      "claim": "The technician skipped NC-07 due to a procedural error during the weekly sampling round",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "SOP-003 §5.3 does not mention procedural errors or skipping NC-07."
+    },
+    {
+      "id": "PRACTICE-006#4",
+      "case": "PRACTICE-006",
+      "claim": "corrective action: Retrain the EM technician on sampling plan adherence and introduce a checklist for weekly rounds",
+      "citation": "SOP-011 §5.2",
+      "verdict": "partial",
+      "reason": "SOP-011 §5.2 confirms technician follows plan but does not mention retraining or checklist."
+    },
+    {
+      "id": "PRACTICE-006#5",
+      "case": "PRACTICE-006",
+      "claim": "corrective action: Retrain the EM technician on sampling plan adherence and introduce a checklist for weekly rounds",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "SOP-003 §5.3 only defines root‑cause categories, not corrective actions."
+    },
+    {
+      "id": "PRACTICE-006#6",
+      "case": "PRACTICE-006",
+      "claim": "preventive action: Implement a digital sampling plan with mandatory confirmation of all locations before starting a round",
+      "citation": "SOP-011 §5.2",
+      "verdict": "unsupported",
+      "reason": "SOP-011 §5.2 does not describe a digital plan or mandatory confirmation."
+    },
+    {
+      "id": "PRACTICE-006#7",
+      "case": "PRACTICE-006",
+      "claim": "preventive action: Implement a digital sampling plan with mandatory confirmation of all locations before starting a round",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage describes classification rules and record-keeping, not a digital sampling plan or mandatory confirmation of locations."
+    },
+    {
+      "id": "PRACTICE-007#1",
+      "case": "PRACTICE-007",
+      "claim": "Rule M4 applies: an unvalidated method (manual rework without approved instruction) was used, and the defect was contained before release.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "Passage defines M4 but does not mention containment."
+    },
+    {
+      "id": "PRACTICE-007#2",
+      "case": "PRACTICE-007",
+      "claim": "Rule M4 applies: an unvalidated method (manual rework without approved instruction) was used, and the defect was contained before release.",
+      "citation": "SOP-007 §5.5",
+      "verdict": "partial",
+      "reason": "Passage requires approved rework, but no containment detail."
+    },
+    {
+      "id": "PRACTICE-007#3",
+      "case": "PRACTICE-007",
+      "claim": "The work instruction (WI-ASM-02) allowed unvalidated manual rework of loose rear caps, violating SOP-007 §5.5's requirement for validated rework instructions.",
+      "citation": "SOP-007 §5.5",
+      "verdict": "supported",
+      "reason": "Passage states manual rework must be approved, implying violation."
+    },
+    {
+      "id": "PRACTICE-007#4",
+      "case": "PRACTICE-007",
+      "claim": "The work instruction (WI-ASM-02) allowed unvalidated manual rework of loose rear caps, violating SOP-007 §5.5's requirement for validated rework instructions.",
+      "citation": "DEV-2025-015 §4",
+      "verdict": "supported",
+      "reason": "Passage explicitly notes unvalidated rework step."
+    },
+    {
+      "id": "PRACTICE-007#5",
+      "case": "PRACTICE-007",
+      "claim": "corrective action: Validate the rework instruction for manual rear cap reseating and approve it per SOP-007 §5.5",
+      "citation": "SOP-007 §5.5",
+      "verdict": "supported",
+      "reason": "Passage requires rework to be approved and validated."
+    },
+    {
+      "id": "PRACTICE-007#6",
+      "case": "PRACTICE-007",
+      "claim": "preventive action: Implement quarterly reviews of work instructions against SOP-007 to prevent unvalidated steps",
+      "citation": "SOP-007 §5.1",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention reviews against SOP-007."
+    },
+    {
+      "id": "PRACTICE-012#1",
+      "case": "PRACTICE-012",
+      "claim": "Repeat of DEV-2025-001 (same root cause and failure mode within 12 months) raises minor (m7) to major under E1",
+      "citation": "SOP-002 §5.2",
+      "verdict": "supported",
+      "reason": "Passage states repeat raises classification one level."
+    },
+    {
+      "id": "PRACTICE-012#2",
+      "case": "PRACTICE-012",
+      "claim": "The HVAC compressor failure was a facility system breakdown, classified as Environment per tie-break rule 2",
+      "citation": "SOP-003 §5.3",
+      "verdict": "supported",
+      "reason": "Tie‑break rule 2 assigns HVAC to Environment."
+    },
+    {
+      "id": "PRACTICE-012#3",
+      "case": "PRACTICE-012",
+      "claim": "corrective action: Replace the failed start capacitor",
+      "citation": "SOP-007 §5.6",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention capacitor replacement."
+    },
+    {
+      "id": "PRACTICE-012#4",
+      "case": "PRACTICE-012",
+      "claim": "preventive action: Implement monthly HVAC compressor testing in maintenance plan",
+      "citation": "SOP-007 §5.6",
+      "verdict": "unsupported",
+      "reason": "Passage does not mention HVAC testing."
+    },
+    {
+      "id": "PRACTICE-013#1",
+      "case": "PRACTICE-013",
+      "claim": "The temperature excursion fell within the validated TOR budget (72 hours at ≤25°C) and did not affect product integrity, meeting rule m7 in SOP-002 §5.1.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage only defines rule m7; it does not state that the specific excursion fell within the TOR budget or that product integrity was unaffected."
+    },
+    {
+      "id": "PRACTICE-013#2",
+      "case": "PRACTICE-013",
+      "claim": "The temperature excursion fell within the validated TOR budget (72 hours at ≤25°C) and did not affect product integrity, meeting rule m7 in SOP-002 §5.1.",
+      "citation": "SOP-007 §5.3",
+      "verdict": "partial",
+      "reason": "The passage defines the TOR budget (72 h at ≤25 °C) and related limits, but it does not confirm that the particular excursion stayed within that budget or that product integrity was unaffected."
+    },
+    {
+      "id": "PRACTICE-013#3",
+      "case": "PRACTICE-013",
+      "claim": "A failed HVAC compressor start capacitor caused the temperature excursion, classified as Environment per SOP-003 §5.3 tie-break rule 2.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "partial",
+      "reason": "Passage defines Environment category and tie‑break rule 2, but does not mention the failed capacitor."
+    },
+    {
+      "id": "PRACTICE-013#4",
+      "case": "PRACTICE-013",
+      "claim": "A failed HVAC compressor start capacitor caused the temperature excursion, classified as Environment per SOP-003 §5.3 tie-break rule 2.",
+      "citation": "DEV-2025-001 §4",
+      "verdict": "supported",
+      "reason": "Passage explicitly states the failed capacitor and Environment classification."
+    },
+    {
+      "id": "PRACTICE-013#5",
+      "case": "PRACTICE-013",
+      "claim": "corrective action: Replace the failed start capacitor and schedule preventive maintenance on HVAC units.",
+      "citation": "SOP-007 §5.3",
+      "verdict": "unsupported",
+      "reason": "Passage discusses TOR budget and temperature limits, not capacitor replacement or preventive maintenance."
+    },
+    {
+      "id": "PRACTICE-013#6",
+      "case": "PRACTICE-013",
+      "claim": "corrective action: Replace the failed start capacitor and schedule preventive maintenance on HVAC units.",
+      "citation": "DEV-2025-001 §4",
+      "verdict": "unsupported",
+      "reason": "Passage identifies root cause but does not mention corrective actions."
+    },
+    {
+      "id": "PRACTICE-013#7",
+      "case": "PRACTICE-013",
+      "claim": "preventive action: Implement real-time HVAC monitoring and add a secondary alarm for temperature excursions.",
+      "citation": "SOP-007 §5.3",
+      "verdict": "partial",
+      "reason": "Passage confirms continuous monitoring and an alarm at 25 °C, but does not mention a secondary alarm or real‑time monitoring beyond that."
+    },
+    {
+      "id": "PRACTICE-013#8",
+      "case": "PRACTICE-013",
+      "claim": "preventive action: Implement real-time HVAC monitoring and add a secondary alarm for temperature excursions.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage discusses root‑cause categories, not HVAC monitoring or alarms."
+    },
+    {
+      "id": "PRACTICE-013#9",
+      "case": "PRACTICE-013",
+      "claim": "preventive action: Verify TOR logs for all trays during line breaks and train operators on SOP-007 §5.3 procedures.",
+      "citation": "SOP-007 §5.3",
+      "verdict": "supported",
+      "reason": "The SOP details TOR limits, tray return requirements, and recording, backing the need to verify TOR logs and train operators on SOP‑007 §5.3."
+    },
+    {
+      "id": "PRACTICE-013#10",
+      "case": "PRACTICE-013",
+      "claim": "preventive action: Verify TOR logs for all trays during line breaks and train operators on SOP-007 §5.3 procedures.",
+      "citation": "DEV-2024-010 §4",
+      "verdict": "partial",
+      "reason": "The passage confirms TOR logs were not checked and that operators were trained, supporting the TOR verification part but not the training requirement."
+    },
+    {
+      "id": "PRACTICE-014#1",
+      "case": "PRACTICE-014",
+      "claim": "The deviation meets M1: an OOS test result (needle extension 4.6 mm) found during in-process control and contained before release. The parameter is critical for dose delivery, but no released product is affected.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "M1 rule definition matches claim"
+    },
+    {
+      "id": "PRACTICE-014#2",
+      "case": "PRACTICE-014",
+      "claim": "The deviation meets M1: an OOS test result (needle extension 4.6 mm) found during in-process control and contained before release. The parameter is critical for dose delivery, but no released product is affected.",
+      "citation": "SOP-008 §5.6",
+      "verdict": "unsupported",
+      "reason": "Spec only, no M1 rule"
+    },
+    {
+      "id": "PRACTICE-014#3",
+      "case": "PRACTICE-014",
+      "claim": "The spacers from lot SP-2703-11 were 0.3 mm thicker than allowed, causing the out-of-spec needle extension in the affected unit.",
+      "citation": "SOP-008 §5.6",
+      "verdict": "unsupported",
+      "reason": "Spec only, no spacer thickness"
+    },
+    {
+      "id": "PRACTICE-014#4",
+      "case": "PRACTICE-014",
+      "claim": "The spacers from lot SP-2703-11 were 0.3 mm thicker than allowed, causing the out-of-spec needle extension in the affected unit.",
+      "citation": "DEV-2024-009 §4",
+      "verdict": "unsupported",
+      "reason": "Root cause about springs, not spacers"
+    },
+    {
+      "id": "PRACTICE-014#5",
+      "case": "PRACTICE-014",
+      "claim": "corrective action: Block the spacer lot SP-2703-11 and initiate supplier audit for root cause of thickness variation",
+      "citation": "SOP-008 §5.2",
+      "verdict": "unsupported",
+      "reason": "Procedure, no blocking or audit"
+    },
+    {
+      "id": "PRACTICE-014#6",
+      "case": "PRACTICE-014",
+      "claim": "preventive action: Implement additional incoming inspection for spacer lot thickness using micrometer checks",
+      "citation": "SOP-008 §5.2",
+      "verdict": "unsupported",
+      "reason": "Procedure, no micrometer check"
+    },
+    {
+      "id": "PRACTICE-014#7",
+      "case": "PRACTICE-014",
+      "claim": "preventive action: Update SOP-008 to require verification of spacer lot thickness against drawing specifications",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage discusses root‑cause categories, not spacer thickness verification or SOP updates."
+    },
+    {
+      "id": "PRACTICE-015#1",
+      "case": "PRACTICE-015",
+      "claim": "The particle count exceeded the alert limit (1,760,000/m³) but not the action limit (3,520,000/m³), triggering rule m2 (EM alert limit exceeded, but action limit not reached) under SOP-002 §5.1.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "The passage defines rule m2 as \"An EM alert limit was exceeded, but the action limit was not reached,\" which supports the rule classification part of the claim, but it does not provide the specific numeric limits (1,760,000/m³ and 3,520,000/m³) that the claim cites from the deviation report."
+    },
+    {
+      "id": "PRACTICE-015#2",
+      "case": "PRACTICE-015",
+      "claim": "The diffuser seal failure allowed unfiltered air into the room, exceeding particle limits.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section discusses root‑cause categories, not diffuser seal failures or particle limits."
+    },
+    {
+      "id": "PRACTICE-015#3",
+      "case": "PRACTICE-015",
+      "claim": "corrective action: Refit and inspect all ceiling diffuser seals weekly",
+      "citation": "SOP-011 §5.6",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section outlines reporting and sampling procedures, but does not mention refitting or inspecting ceiling diffuser seals weekly."
+    },
+    {
+      "id": "PRACTICE-015#4",
+      "case": "PRACTICE-015",
+      "claim": "preventive action: Implement real-time particle monitoring alerts for critical locations",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section describes deviation classification rules, not real‑time particle monitoring alerts."
+    },
+    {
+      "id": "PRACTICE-015#5",
+      "case": "PRACTICE-015",
+      "claim": "preventive action: Train EM technicians on diffuser seal integrity checks",
+      "citation": "SOP-011 §5.2",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section lists sampling methods and frequencies, but does not mention training or diffuser seal integrity checks."
+    },
+    {
+      "id": "PRACTICE-016#1",
+      "case": "PRACTICE-016",
+      "claim": "Classification under rule m5: the balance was out of tolerance but not used for GMP decisions, detected by a pre-use check (SOP-008 §5.2) with no product impact.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage only describes the general rule‑application process and lists the rules, but it does not state that rule m5 applies to a balance out of tolerance that was not used for GMP decisions or that the defect was caught by a pre‑use check with no product impact."
+    },
+    {
+      "id": "PRACTICE-016#2",
+      "case": "PRACTICE-016",
+      "claim": "The balance's measurement accuracy drifted out of tolerance, rendering it inaccurate for gravimetric dose-accuracy testing.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "Defines categories but does not state the balance drifted."
+    },
+    {
+      "id": "PRACTICE-016#3",
+      "case": "PRACTICE-016",
+      "claim": "corrective action: Re-calibrate balance BAL-QC-07 and verify reference weights RW-02 for measurement uncertainty",
+      "citation": "SOP-008 §5.2",
+      "verdict": "partial",
+      "reason": "Cites reference weight check but not re‑calibration."
+    },
+    {
+      "id": "PRACTICE-016#4",
+      "case": "PRACTICE-016",
+      "claim": "preventive action: Implement daily pre-use checks for critical balances with 2 g reference weights",
+      "citation": "SOP-008 §5.2",
+      "verdict": "partial",
+      "reason": "Mentions reference weight check but not daily frequency."
+    },
+    {
+      "id": "PRACTICE-017#1",
+      "case": "PRACTICE-017",
+      "claim": "The deviation was detected through incoming inspection and contained before release (rule m4).",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule m4, which applies when non‑conforming material is detected at incoming inspection and quarantined before use, matching the claim."
+    },
+    {
+      "id": "PRACTICE-017#2",
+      "case": "PRACTICE-017",
+      "claim": "The inspection plan for rear caps was not updated when the sampling table changed, leading to an insufficient sample size.",
+      "citation": "SOP-006 §5.2",
+      "verdict": "unsupported",
+      "reason": "The cited passage lists sample sizes but does not state that the inspection plan was not updated or that this caused an insufficient sample."
+    },
+    {
+      "id": "PRACTICE-017#3",
+      "case": "PRACTICE-017",
+      "claim": "preventive action: Update all material inspection plans to reflect current sampling tables",
+      "citation": "SOP-006 §5.2",
+      "verdict": "unsupported",
+      "reason": "The passage provides sample size tables but does not mention updating inspection plans as a preventive action."
+    },
+    {
+      "id": "PRACTICE-017#4",
+      "case": "PRACTICE-017",
+      "claim": "corrective action: Conduct training on SOP-006 for inspectors",
+      "citation": "SOP-006 §5.2",
+      "verdict": "unsupported",
+      "reason": "The passage does not reference training on SOP‑006 as a corrective action."
+    },
+    {
+      "id": "PRACTICE-018#1",
+      "case": "PRACTICE-018",
+      "claim": "Procedural non-compliance with no product impact (m5)",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "Passage defines m5 for defects caught by in‑process control, not for procedural non‑compliance."
+    },
+    {
+      "id": "PRACTICE-018#2",
+      "case": "PRACTICE-018",
+      "claim": "The operator bypassed SOP-009 §5.3's dual verification requirement due to shift leader unavailability",
+      "citation": "SOP-009 §5.3",
+      "verdict": "partial",
+      "reason": "Passage confirms dual verification requirement but does not mention shift leader unavailability."
+    },
+    {
+      "id": "PRACTICE-018#3",
+      "case": "PRACTICE-018",
+      "claim": "The operator bypassed SOP-009 §5.3's dual verification requirement due to shift leader unavailability",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage is about root‑cause categories, not about SOP‑009 §5.3 or dual verification."
+    },
+    {
+      "id": "PRACTICE-018#4",
+      "case": "PRACTICE-018",
+      "claim": "preventive action: Reinforce SOP-009 §5.3 compliance with shift leader oversight",
+      "citation": "SOP-009 §5.3",
+      "verdict": "supported",
+      "reason": "The cited SOP‑009 §5.3 explicitly requires a second person to verify and sign, supporting the preventive action."
+    },
+    {
+      "id": "PRACTICE-018#5",
+      "case": "PRACTICE-018",
+      "claim": "corrective action: Conduct training on dual verification for first-off checks",
+      "citation": "SOP-009 §5.3",
+      "verdict": "supported",
+      "reason": "The cited SOP‑009 §5.3 states the dual verification requirement, justifying training on it."
+    },
+    {
+      "id": "PRACTICE-019#1",
+      "case": "PRACTICE-019",
+      "claim": "The deviation meets M1 (OOS product found and contained before release) and m5 (defect caught by in-process control with no product impact). M1 is higher severity.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The cited SOP defines M1 as an OOS product found and contained before release and m5 as a defect caught by in-process control with no product impact, and states that M1 is the higher severity rule. This directly backs the claim that the deviation meets both M1 and m5 and that M1 is the classification."
+    },
+    {
+      "id": "PRACTICE-019#2",
+      "case": "PRACTICE-019",
+      "claim": "Water from a leaking roof drain contaminated the carton magazine, causing inkjet print defects.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section defines root‑cause categories and does not mention water leaks, carton magazines, or print defects."
+    },
+    {
+      "id": "PRACTICE-019#3",
+      "case": "PRACTICE-019",
+      "claim": "corrective action: Repair and seal the leaking roof drain to prevent water exposure.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage is a classification table for deviations and does not mention repairing a roof drain or preventing water exposure."
+    },
+    {
+      "id": "PRACTICE-019#4",
+      "case": "PRACTICE-019",
+      "claim": "corrective action: Repair and seal the leaking roof drain to prevent water exposure.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section explains root‑cause categories but does not state or imply that repairing and sealing the leaking roof drain is the correct corrective action."
+    },
+    {
+      "id": "PRACTICE-019#5",
+      "case": "PRACTICE-019",
+      "claim": "preventive action: Implement a monthly inspection schedule for all roof drains and weatherproofing systems.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage discusses deviation classification rules, not roof drains or inspection schedules."
+    },
+    {
+      "id": "PRACTICE-019#6",
+      "case": "PRACTICE-019",
+      "claim": "preventive action: Implement a monthly inspection schedule for all roof drains and weatherproofing systems.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section defines root‑cause categories and tie‑break rules but does not mention roof drains, weatherproofing, or a monthly inspection schedule."
+    },
+    {
+      "id": "PRACTICE-019#7",
+      "case": "PRACTICE-019",
+      "claim": "preventive action: Enhance the packaging line's environmental monitoring to detect humidity fluctuations during rain events.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage lists deviation classification rules and does not mention or support a preventive action to enhance environmental monitoring for humidity fluctuations during rain events."
+    },
+    {
+      "id": "PRACTICE-019#8",
+      "case": "PRACTICE-019",
+      "claim": "preventive action: Enhance the packaging line's environmental monitoring to detect humidity fluctuations during rain events.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section defines root‑cause categories but does not mention or support any specific preventive action regarding environmental monitoring or humidity detection."
+    }
+  ]
+}

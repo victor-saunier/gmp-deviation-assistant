@@ -1,0 +1,105 @@
+{
+  "case": "EVAL-005",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M2 applies: the measuring instrument (HG-03) was out of tolerance as found, and its results could have impacted GMP decisions (component acceptance), but no released product was affected.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "A measuring instrument was out of tolerance as found, and its results were used for a GMP decision... No released product is affected."
+        }
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The height gauge HG-03 drifted out of tolerance due to wear or calibration drift, making it inaccurate for its intended use.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "The instrument itself was inaccurate (drift, wear, out of tolerance as found)... → Measurement."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Send HG-03 to metrology lab for recalibration and verification.",
+        "citations": [
+          "SOP-006 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.4",
+            "quote": "A tool outside tolerance is withdrawn and labelled \"DO NOT USE\"."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional periodic verification of critical measuring instruments (e.g., height gauges) beyond daily checks.",
+        "citations": [
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "An OOS test result, or OOS product... found and contained before release."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Audit calibration status labels and ensure inspectors verify them before use.",
+        "citations": [
+          "SOP-006 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.4",
+            "quote": "Before use, the inspector checks the calibration status label of every measuring tool."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.4",
+      "SOP-006 §5.3",
+      "SOP-006 §5.5",
+      "DEV-2024-024 §1",
+      "DEV-2024-024 §4",
+      "DEV-2024-006 §1",
+      "DEV-2024-006 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7052,
+    "completion_tokens": 1985,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 75.7
+  }
+}

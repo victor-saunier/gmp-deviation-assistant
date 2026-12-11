@@ -1,0 +1,105 @@
+{
+  "case": "EVAL-025",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "C1: Defect causing dose failure reached released product",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "A defect that can harm a patient or cause a dose failure (activation, delivered dose, needle extension, container integrity) has reached, or may have reached, released product."
+        }
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier HS-2510's mold cavity 7 produced housings with latch height exceeding drawing specifications",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "A defect made by a supplier → Material."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Block and recall all units from lot HS-2510-031 used in batches HV25K-0319 and HV25K-0321",
+        "citations": [
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "A defect that can harm a patient or cause a dose failure (activation, delivered dose, needle extension, container integrity) has reached, or may have reached, released product."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Audit supplier HS-2510's mold cavity 7 for tooling wear and implement 100% inspection of housing latch height",
+        "citations": [
+          "SOP-003 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-003 §5.3",
+            "quote": "A defect made by a supplier → Material."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update SOP-008 §5.1 to include latch height measurement in release testing",
+        "citations": [
+          "SOP-008 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-008 §5.1",
+            "quote": "Release: 32 units per test (activation force, injection time, dose accuracy, needle extension)"
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.4",
+      "SOP-008 §5.2",
+      "SOP-008 §5.1",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-004 §1",
+      "DEV-2024-004 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13731,
+    "completion_tokens": 2998,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 112.1
+  }
+}

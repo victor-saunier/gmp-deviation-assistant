@@ -1,0 +1,92 @@
+{
+  "case": "EVAL-016",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Repeat of Material root cause within 12 months (E1 escalation), with potential patient risk from housing closure defects.",
+      "citations": [
+        "SOP-002 §5.2"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.2",
+          "quote": "E1 Repeat. If the deviation is a repeat (same failure mode and same root cause as a deviation dated within the previous 12 months), raise the classification one level: minor → major, major → critical."
+        }
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier HS-2511's gauges were overdue for calibration, leading to out-of-tolerance housing parts accepted under skip-lot inspection.",
+      "citations": [
+        "DEV-2025-007 §4"
+      ],
+      "evidence": [
+        {
+          "citation": "DEV-2025-007 §4",
+          "quote": "the spring supplier changed its heat-treatment process without notifying us, which made the springs stiffer than specified. This is a defect made by a supplier (SOP-003 §5.3, tie-break rule 3; the worked example in SOP-003 §5.4)."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-007"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Revoke skip-lot status for supplier HS-2511 until calibration verification is complete",
+        "citations": [
+          "SOP-006 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.3",
+            "quote": "A supplier is listed in the approved supplier list with one of three statuses: *approved – reduced inspection*, *approved – full inspection*, or *blocked* (supplier control principles: REG-ISO13485 §2)."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement automated calibration status checks in ERP system for all suppliers",
+        "citations": [
+          "SOP-006 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.1",
+            "quote": "All goods are booked into **quarantine** status in the ERP system and stored in the quarantine area until released."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.3",
+      "SOP-006 §5.6",
+      "SOP-006 §5.1",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2024-003 §1",
+      "DEV-2024-003 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 15815,
+    "completion_tokens": 3376,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 137.2
+  }
+}

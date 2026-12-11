@@ -1,0 +1,110 @@
+{
+  "case": "EVAL-026",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m3",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "Equipment was used past its calibration due date but was within tolerance as found; or a calibration paperwork gap with no impact on results."
+        }
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst used RT-02 past its calibration due date because they did not check the status label before use",
+      "citations": [
+        "SOP-012 §5.5",
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-012 §5.5",
+          "quote": "The user checks the status label before each use. Equipment past its due date must not be used."
+        },
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "Using equipment past its calibration due date is Man, because the user must check the label before each use."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-024"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Label RT-02 as DO NOT USE - CALIBRATION OVERDUE immediately upon finding overdue status",
+        "citations": [
+          "SOP-012 §5.5"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-012 §5.5",
+            "quote": "The user checks the status label before each use. Equipment past its due date must not be used."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement daily calibration label audits by QA supervisors",
+        "citations": [
+          "SOP-012 §5.5"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-012 §5.5",
+            "quote": "Overdue equipment is labelled \"DO NOT USE – CALIBRATION OVERDUE\" by whoever finds it, and reported to metrology."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Add calibration due date alerts to the maintenance system for all critical instruments",
+        "citations": [
+          "SOP-012 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-012 §5.2",
+            "quote": "The maintenance system lists instruments due within the next 30 days."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-012 §5.5",
+      "SOP-012 §5.2",
+      "SOP-012 §5.4",
+      "DEV-2024-024 §1",
+      "DEV-2024-024 §4",
+      "DEV-2024-006 §1",
+      "DEV-2024-006 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 21706,
+    "completion_tokens": 2929,
+    "cached": false,
+    "error": null,
+    "sent_back": 2,
+    "triage": "investigate",
+    "latency_s": 113.5
+  }
+}

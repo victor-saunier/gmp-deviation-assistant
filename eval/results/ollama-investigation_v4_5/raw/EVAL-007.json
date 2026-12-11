@@ -1,0 +1,106 @@
+{
+  "case": "EVAL-007",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "rule m2 applies because the particle count exceeded the alert limit (1,760,000) but not the action limit (3,520,000), and the issue was contained before product impact.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "m2: An EM alert limit was exceeded, but the action limit was not reached."
+        }
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The facility contractor's ventilation rebalancing disrupted the pressure cascade, causing the room pressure to drop below the required +10 Pa threshold.",
+      "citations": [
+        "SOP-011 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-011 §5.1",
+          "quote": "A pressure cascade keeps the assembly room at a higher pressure than the airlocks and corridor (at least +10 Pa). The pressure is monitored continuously, with an alarm."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-005",
+      "DEV-2024-005"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reinstate HVAC supply-air settings to maintain +10 Pa pressure differential during facility maintenance.",
+        "citations": [
+          "SOP-011 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.1",
+            "quote": "A pressure cascade keeps the assembly room at a higher pressure than the airlocks and corridor (at least +10 Pa). The pressure is monitored continuously, with an alarm."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a protocol to temporarily suspend non-essential ventilation adjustments during critical environmental monitoring periods.",
+        "citations": [
+          "SOP-011 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.6",
+            "quote": "Action limit exceeded: QC informs QA the same day; a deviation is opened, and the impact on product made in the room since the last compliant result is assessed."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct quarterly training on pressure cascade maintenance for facility contractors.",
+        "citations": [
+          "SOP-003 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-003 §5.3",
+            "quote": "Facility and utility systems (HVAC, lighting, building) → Environment, even when the cause is a breakdown."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.4",
+      "SOP-011 §5.1",
+      "SOP-011 §5.6",
+      "DEV-2024-005 §1",
+      "DEV-2024-005 §4",
+      "DEV-2025-005 §1",
+      "DEV-2025-005 §4",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 23565,
+    "completion_tokens": 3524,
+    "cached": false,
+    "error": null,
+    "sent_back": 2,
+    "triage": "investigate",
+    "latency_s": 142.8
+  }
+}

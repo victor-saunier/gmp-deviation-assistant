@@ -1,0 +1,110 @@
+{
+  "case": "EVAL-022",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "The deviation meets rule C2: a mix-up of product (HX-Pen 1.0 mL vs 2.25 mL) in released product.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "C2: A mix-up of strength, product or labelling (including printed lot or expiry data) in released product."
+        }
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The line clearance checklist did not include the new rotary accumulation buffer, leading to undetected material mix-up.",
+      "citations": [
+        "SOP-010 §5.2"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-010 §5.2",
+          "quote": "Each line has its own line checklist, listing every place where units or materials can remain. Examples: accumulation tables and buffers."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-014"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Add a presence sensor to the rotary accumulation buffer and integrate it into the P2 line clearance checklist.",
+        "citations": [
+          "SOP-010 §5.2",
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-010 §5.2",
+            "quote": "Each line has its own line checklist, listing every place where units or materials can remain. Examples: accumulation tables and buffers."
+          },
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "C2: A mix-up of strength, product or labelling (including printed lot or expiry data) in released product."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a quarterly review of line checklists to ensure all equipment, including new buffers, are included.",
+        "citations": [
+          "SOP-010 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-010 §5.6",
+            "quote": "The line owner reviews the line checklists every 2 years. QA approves each new version."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Require QA to physically verify all checklist items, including new equipment, during line clearance.",
+        "citations": [
+          "SOP-010 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-010 §5.3",
+            "quote": "QA then physically verifies the line, independently of the operator, and signs the verification."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-010 §5.3",
+      "SOP-010 §5.2",
+      "SOP-010 §5.6",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-007 §1",
+      "DEV-2024-007 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7224,
+    "completion_tokens": 1437,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 54.5
+  }
+}

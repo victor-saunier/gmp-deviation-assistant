@@ -1,0 +1,105 @@
+{
+  "case": "EVAL-013",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "rule M1 applies: defect rate exceeded action limit (2.9 %) and was contained before release (line stopped, units held).",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "M1: An in-process defect rate above the action limit — found and contained before release."
+        }
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The press insert's hard coating wore through, creating a 0.2 mm step that reduced press force, leading to rear caps not fully seating.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → Machine."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-017"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the worn press insert and recalibrate the press tool.",
+        "citations": [
+          "SOP-007 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.6",
+            "quote": "After a repair or a change of machine settings, the first 10 units are checked as at line start (§5.1). Changed settings are verified by a second person."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review and shorten preventive maintenance intervals for press tools, including contact face wear checks.",
+        "citations": [
+          "SOP-007 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.6",
+            "quote": "Press tools, crimping tools and guide parts are checked for wear during preventive maintenance at the intervals in the maintenance plan."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time press force monitoring to detect gradual wear trends.",
+        "citations": [
+          "SOP-007 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.4",
+            "quote": "Every hour the operator records the defect rate: action limit 2 %: stop the line, inform QA, open a deviation (SOP-001)."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.6",
+      "SOP-007 §5.1",
+      "DEV-2025-015 §1",
+      "DEV-2025-015 §4",
+      "DEV-2024-017 §1",
+      "DEV-2024-017 §4",
+      "DEV-2024-003 §1",
+      "DEV-2024-003 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14381,
+    "completion_tokens": 2491,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 98.9
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "case": "PRACTICE-016",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "Classification under rule m5: the balance was out of tolerance but not used for GMP decisions, detected by a pre-use check (SOP-008 §5.2) with no product impact.",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The balance's measurement accuracy drifted out of tolerance, rendering it inaccurate for gravimetric dose-accuracy testing.",
+      "citations": [
+        "SOP-003 §5.3"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-011"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Re-calibrate balance BAL-QC-07 and verify reference weights RW-02 for measurement uncertainty",
+        "citations": [
+          "SOP-008 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement daily pre-use checks for critical balances with 2 g reference weights",
+        "citations": [
+          "SOP-008 §5.2"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.2",
+      "SOP-008 §5.9",
+      "SOP-008 §5.5",
+      "DEV-2024-011 §1",
+      "DEV-2024-011 §4",
+      "DEV-2025-010 §1",
+      "DEV-2025-010 §4",
+      "DEV-2025-011 §1",
+      "DEV-2025-011 §4"
+    ],
+    "steps": 4,
+    "prompt_tokens": 28454,
+    "completion_tokens": 2944,
+    "cached": false,
+    "error": null,
+    "sent_back": 3,
+    "triage": "investigate",
+    "latency_s": 103.8
+  }
+}

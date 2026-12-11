@@ -1,0 +1,273 @@
+{
+  "judge": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "prompt_version": "judge_v1"
+  },
+  "pairs": [
+    {
+      "id": "HELD-001#1",
+      "case": "HELD-001",
+      "claim": "The environmental excursion (humidity) did not affect the product's validated limits or TOR, fitting minor severity under rule m7.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "The cited passage defines rule m7 as covering environmental excursions where the product stays within validated limits and TOR budget, supporting the classification part of the claim, but it does not provide evidence that the specific humidity excursion in this case did not affect the product’s validated limits or TOR."
+    },
+    {
+      "id": "HELD-001#2",
+      "case": "HELD-001",
+      "claim": "The defrost timer failure in the HVAC unit caused the coil to ice up, leading to elevated humidity in the assembly room.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "SOP-003 §5.3 defines root‑cause categories but does not mention defrost timer failure, coil icing, or humidity."
+    },
+    {
+      "id": "HELD-001#3",
+      "case": "HELD-001",
+      "claim": "corrective action: Replace the defrost timer in the HVAC unit and verify the defrost cycle functionality.",
+      "citation": "SOP-007 §5.6",
+      "verdict": "partial",
+      "reason": "SOP-007 §5.6 covers checking units after repair, implying verification, but it does not state replacing the defrost timer."
+    },
+    {
+      "id": "HELD-001#4",
+      "case": "HELD-001",
+      "claim": "preventive action: Implement a quarterly maintenance check for HVAC defrost timers and install a redundant defrost system.",
+      "citation": "SOP-007 §5.6",
+      "verdict": "unsupported",
+      "reason": "SOP-007 §5.6 does not mention quarterly HVAC maintenance or redundant defrost systems."
+    },
+    {
+      "id": "HELD-003#1",
+      "case": "HELD-003",
+      "claim": "The camera system (an in-process control) rejected all defective units before release, resulting in no product impact (rule m5).",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "The passage defines rule m5 as applying when a defect or error is caught by an in-process control with no product impact, which supports the claim’s assertion of no product impact, but it does not explicitly state that the camera rejected all defective units before release."
+    },
+    {
+      "id": "HELD-003#2",
+      "case": "HELD-003",
+      "claim": "The label applicator's rubber pad wore through, causing label slippage and misalignment.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section defines root‑cause categories but does not mention the rubber pad or label slippage."
+    },
+    {
+      "id": "HELD-003#3",
+      "case": "HELD-003",
+      "claim": "corrective action: Replace the worn rubber pad on the label applicator and verify camera functionality post-repair.",
+      "citation": "SOP-009 §5.4",
+      "verdict": "partial",
+      "reason": "The SOP covers camera verification but does not address replacing the rubber pad."
+    },
+    {
+      "id": "HELD-003#4",
+      "case": "HELD-003",
+      "claim": "preventive action: Implement a scheduled maintenance check for the label applicator's rubber pad to prevent wear-related failures.",
+      "citation": "SOP-009 §5.2",
+      "verdict": "unsupported",
+      "reason": "The cited SOP describes end‑of‑batch checks, not a scheduled maintenance check for the rubber pad."
+    },
+    {
+      "id": "HELD-004#1",
+      "case": "HELD-004",
+      "claim": "The deviation meets rule M3 (EM action limit exceeded or missing data for critical location) and M6 (GMP data missing). Since the data is missing for a critical location, M3 applies.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The cited SOP table explicitly defines M3 as applying when EM data is missing for a critical location, and also defines M6 as covering missing GMP data. Thus the passage directly supports the claim that missing data for a critical location triggers M3."
+    },
+    {
+      "id": "HELD-004#2",
+      "case": "HELD-004",
+      "claim": "The technician failed to perform the required sampling at AR-S04 due to a procedural oversight and misplaced plate holder",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section defines root‑cause categories but does not mention sampling at AR‑S04, procedural oversight, or a misplaced plate holder."
+    },
+    {
+      "id": "HELD-004#3",
+      "case": "HELD-004",
+      "claim": "corrective action: Reposition the settle plate holder at AR-S04 and validate its placement with QA before resuming sampling",
+      "citation": "SOP-011 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section lists settle‑plate exposure requirements but does not address repositioning the holder or QA validation of placement."
+    },
+    {
+      "id": "HELD-004#4",
+      "case": "HELD-004",
+      "claim": "preventive action: Implement a daily check of critical EM equipment placement and add a visual confirmation step in the sampling plan",
+      "citation": "SOP-011 §5.2",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section describes the sampling plan and frequencies but does not mention daily equipment placement checks or a visual confirmation step."
+    },
+    {
+      "id": "HELD-004#5",
+      "case": "HELD-004",
+      "claim": "preventive action: Conduct refresher training on EM procedures for technicians, emphasizing critical location compliance",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section defines root‑cause categories and does not provide guidance on refresher training or critical‑location compliance."
+    },
+    {
+      "id": "HELD-005#1",
+      "case": "HELD-005",
+      "claim": "Rule M5: Non-conforming material was found after it had been used in production. The balance was not levelled, but the issue was caught by in-process control (retesting), and no product was released.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage only defines rule M5; it does not state that the balance issue qualifies as non‑conforming material found after use, nor that the in‑process control caught it with no product released."
+    },
+    {
+      "id": "HELD-005#2",
+      "case": "HELD-005",
+      "claim": "The analyst did not check the balance level indicator after moving the balance, violating SOP-008 §5.2.",
+      "citation": "SOP-003 §5.3",
+      "verdict": "unsupported",
+      "reason": "The cited passage discusses root‑cause categories, not SOP‑008 §5.2 or balance level checks."
+    },
+    {
+      "id": "HELD-005#3",
+      "case": "HELD-005",
+      "claim": "corrective action: Retest the batch using a calibrated balance with documented level checks per SOP-008 §5.2.",
+      "citation": "SOP-008 §5.2",
+      "verdict": "supported",
+      "reason": "The cited SOP‑008 §5.2 explicitly requires level checks and calibration status checks for balances, supporting the corrective action."
+    },
+    {
+      "id": "HELD-005#4",
+      "case": "HELD-005",
+      "claim": "preventive action: Implement a digital check for the balance level field in preparation records to ensure it is filled before testing.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited passage describes rule classification criteria, not a digital check for balance level fields."
+    },
+    {
+      "id": "HELD-006#1",
+      "case": "HELD-006",
+      "claim": "Rule C3 (deliberate falsification of GMP data via pre-signing) applies, as the operator signed entries before performing the checks, violating ALCOA+ principles.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "The passage defines rule C3 as pre‑signing a step before it is performed, supporting the rule part of the claim, but it does not mention ALCOA+ principles."
+    },
+    {
+      "id": "HELD-006#2",
+      "case": "HELD-006",
+      "claim": "Operator pre-signed in-process checks without performing them, violating ALCOA+ principles and SOP-005 §5.2.",
+      "citation": "SOP-005 §5.2",
+      "verdict": "unsupported",
+      "reason": "The cited passage discusses late entries, not pre‑signing or ALCOA+ violations."
+    },
+    {
+      "id": "HELD-006#3",
+      "case": "HELD-006",
+      "claim": "Operator pre-signed in-process checks without performing them, violating ALCOA+ principles and SOP-005 §5.2.",
+      "citation": "SOP-005 §5.7",
+      "verdict": "partial",
+      "reason": "The passage lists pre‑signing as a data integrity breach, supporting that part of the claim, but it does not address ALCOA+ principles."
+    },
+    {
+      "id": "HELD-006#4",
+      "case": "HELD-006",
+      "claim": "corrective action: Cross out pre-signed entries, annotate with witness, and re-perform checks at correct times.",
+      "citation": "SOP-005 §5.7",
+      "verdict": "unsupported",
+      "reason": "The passage does not describe the corrective actions of crossing out, annotating, or re‑performing checks."
+    },
+    {
+      "id": "HELD-006#5",
+      "case": "HELD-006",
+      "claim": "preventive action: Reinforce training on ALCOA+ principles, late-entry protocols, and consequences of pre-signing. Add real-time checks for in-process entries.",
+      "citation": "SOP-005 §5.2",
+      "verdict": "unsupported",
+      "reason": "The passage does not mention training, ALCOA+ principles, or real‑time checks."
+    },
+    {
+      "id": "HELD-006#6",
+      "case": "HELD-006",
+      "claim": "preventive action: Reinforce training on ALCOA+ principles, late-entry protocols, and consequences of pre-signing. Add real-time checks for in-process entries.",
+      "citation": "SOP-005 §5.1",
+      "verdict": "partial",
+      "reason": "The passage lists ALCOA+ principles, supporting the training aspect, but does not address late‑entry protocols, consequences of pre‑signing, or real‑time checks."
+    },
+    {
+      "id": "HELD-006#7",
+      "case": "HELD-006",
+      "claim": "preventive action: Implement automated alerts for discrepancies in in-process check timestamps.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "unsupported",
+      "reason": "The cited SOP section describes deviation rules, not automated alerts or timestamp monitoring."
+    },
+    {
+      "id": "HELD-007#1",
+      "case": "HELD-007",
+      "claim": "The deviation falls under rule m7 (Line clearance failure) in SOP-002 §5.1: material of the previous batch was found after the next batch had started but was contained. No product impact occurred.",
+      "citation": "SOP-002 §5.1",
+      "verdict": "partial",
+      "reason": "The passage defines rule M7 (line clearance failure) matching the description, but the claim refers to rule m7 (minor) and product impact, which the passage does not address."
+    },
+    {
+      "id": "HELD-007#2",
+      "case": "HELD-007",
+      "claim": "The checklist for Line P1 (version 3) did not include the space under the label unwinder, creating a gap in the procedure for line clearance.",
+      "citation": "SOP-010 §5.2",
+      "verdict": "unsupported",
+      "reason": "The cited passage lists label unwinders but does not mention the space under the label unwinder, so it does not support the claim that this space was omitted."
+    },
+    {
+      "id": "HELD-007#3",
+      "case": "HELD-007",
+      "claim": "corrective action: Add the space under the label unwinder to the Line P1 checklist (version 3) to ensure all potential hiding spots are included.",
+      "citation": "SOP-010 §5.2",
+      "verdict": "partial",
+      "reason": "The passage states that checklists must list every place where units or materials can remain, implying the space under the unwinder should be included, but it does not explicitly mention that space."
+    },
+    {
+      "id": "HELD-007#4",
+      "case": "HELD-007",
+      "claim": "preventive action: Conduct a checklist audit across all lines to identify and fill gaps in the checklist scope, ensuring alignment with SOP-010 §5.2.",
+      "citation": "SOP-010 §5.2",
+      "verdict": "partial",
+      "reason": "The passage confirms that checklists should cover all potential hiding spots, but it does not mention conducting audits across lines to identify gaps."
+    },
+    {
+      "id": "HELD-008#1",
+      "case": "HELD-008",
+      "claim": "M1: In-process defect rate above action limit found and contained before release",
+      "citation": "SOP-002 §5.1",
+      "verdict": "supported",
+      "reason": "The passage defines rule M1, which applies to an in‑process defect rate above the action limit found and contained before release."
+    },
+    {
+      "id": "HELD-008#2",
+      "case": "HELD-008",
+      "claim": "Supplier's mould cavity 7 had a defect causing removers to be 0.2 mm too narrow",
+      "citation": "DEV-2024-001 §4",
+      "verdict": "unsupported",
+      "reason": "The cited passage refers to a defect in cavity 3, not cavity 7, and does not mention the 0.2 mm narrowness."
+    },
+    {
+      "id": "HELD-008#3",
+      "case": "HELD-008",
+      "claim": "corrective action: Block the non-conforming lot and initiate supplier complaint",
+      "citation": "SOP-006 §5.6",
+      "verdict": "supported",
+      "reason": "The passage states that a lot that fails inspection is blocked and that QA opens a supplier complaint."
+    },
+    {
+      "id": "HELD-008#4",
+      "case": "HELD-008",
+      "claim": "preventive action: Increase inspection frequency for supplier's mould cavity 7",
+      "citation": "SOP-006 §5.2",
+      "verdict": "unsupported",
+      "reason": "The passage lists sample sizes and acceptance criteria but does not mention increasing inspection frequency."
+    },
+    {
+      "id": "HELD-008#5",
+      "case": "HELD-008",
+      "claim": "preventive action: Review supplier qualification and maintenance protocols",
+      "citation": "SOP-006 §5.3",
+      "verdict": "unsupported",
+      "reason": "The passage describes supplier status and inspection plans, not a review of qualification and maintenance protocols."
+    }
+  ]
+}

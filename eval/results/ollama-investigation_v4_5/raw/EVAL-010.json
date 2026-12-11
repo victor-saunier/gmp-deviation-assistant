@@ -1,0 +1,106 @@
+{
+  "case": "EVAL-010",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "M6: A GMP data item (TOR budget) was exceeded, and the product was put on hold.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "M6: A GMP record or data item cannot be attributed to a person, is lost, or cannot be reconstructed; or a TOR budget or storage temperature limit was exceeded or not monitored."
+        }
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The HVAC system failed to maintain the assembly room temperature within validated limits during concurrent line operation, leading to TOR exceedance.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "Facility and utilities (HVAC, lighting, building) → Environment, even when the cause is a breakdown."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001",
+      "DEV-2025-021"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Verify HVAC system capacity for concurrent line operation",
+        "citations": [
+          "SOP-007 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.3",
+            "quote": "The assembly room is kept at 18–25 °C... Room temperature is monitored continuously, with an alarm at 25 °C."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time TOR tracking for trays in transit",
+        "citations": [
+          "SOP-007 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.3",
+            "quote": "The time each tray leaves and returns to the cold room is recorded on the tray card."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review and update environmental excursion response procedures",
+        "citations": [
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "Environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.3",
+      "SOP-007 §5.4",
+      "SOP-007 §5.1",
+      "DEV-2024-010 §1",
+      "DEV-2024-010 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4",
+      "DEV-2025-021 §1",
+      "DEV-2025-021 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 16153,
+    "completion_tokens": 3337,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 135.8
+  }
+}

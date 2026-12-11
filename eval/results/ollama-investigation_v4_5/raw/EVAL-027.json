@@ -1,0 +1,92 @@
+{
+  "case": "EVAL-027",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation falls under rule m6: Missed or invalid EM samples at non-critical locations, within a single sampling round.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "m6 | Missed or invalid EM samples at non-critical locations, within a single sampling round."
+        }
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The sampling plan did not specify whether non-critical locations should be sampled before or after cleaning, leading to inconsistent practices.",
+      "citations": [
+        "SOP-011 §5.2"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-011 §5.2",
+          "quote": "The sampling plan lists every location with its ID, its type (critical or non-critical), the methods and the frequency."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-022"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Update the EM sampling plan to explicitly state that non-critical locations must be sampled **before** cleaning, aligning with the practice for other locations.",
+        "citations": [
+          "SOP-011 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.2",
+            "quote": "Samples are taken during routine operation. The technician follows the location list in the plan."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Conduct training for EM technicians on the sampling plan's requirements, emphasizing the timing relative to cleaning activities.",
+        "citations": [
+          "SOP-011 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.2",
+            "quote": "QA reviews the sampling plan once a year."
+          }
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.2",
+      "SOP-011 §5.6",
+      "SOP-011 §5.3",
+      "DEV-2024-022 §1",
+      "DEV-2024-022 §4",
+      "DEV-2025-013 §1",
+      "DEV-2025-013 §4",
+      "DEV-2024-014 §1",
+      "DEV-2024-014 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7131,
+    "completion_tokens": 1468,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 56.0
+  }
+}

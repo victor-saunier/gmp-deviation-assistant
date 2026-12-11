@@ -4,7 +4,7 @@
     "model": "qwen3-8b-12k",
     "prompt_version": "investigation_v4"
   },
-  "scored_on": "2026-12-09",
+  "scored_on": "2026-12-11",
   "summary": {
     "cases": 30,
     "failed_runs": [],
@@ -32,7 +32,25 @@
     "similar_recall": 0.571,
     "latency_s_median": 116.3,
     "prompt_tokens_mean": 14998.133,
-    "completion_tokens_mean": 1952.367
+    "completion_tokens_mean": 1952.367,
+    "quotes_verified": {
+      "hits": 0,
+      "n": 0
+    },
+    "judge": {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_version": "judge_v1"
+    },
+    "citation_support": {
+      "supported": 38,
+      "partial": 39,
+      "unsupported": 101,
+      "n": 178,
+      "judge_failed": 0,
+      "rate": 0.213
+    },
+    "spot_check": null
   },
   "cases": [
     {

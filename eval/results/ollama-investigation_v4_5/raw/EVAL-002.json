@@ -1,0 +1,107 @@
+{
+  "case": "EVAL-002",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "Repeat of material defect with same root cause (supplier process change), raising severity from major (M1) to critical (C1) per E1",
+      "citations": [
+        "SOP-002 §5.2",
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.2",
+          "quote": "E1 Repeat. If the deviation is a repeat... raise the classification one level"
+        },
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "M1: An OOS test result... found and contained before release"
+        }
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "Supplier's moulding process defect caused incomplete moulding of grip ribs",
+      "citations": [
+        "SOP-003 §5.3",
+        "DEV-2025-007 §4"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "a defect made by a supplier → Material"
+        },
+        {
+          "citation": "DEV-2025-007 §4",
+          "quote": "Root cause (Material): the spring supplier changed its heat-treatment process without notifying us..."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-007"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reject the NSR-2510-108 lot and notify the supplier for root cause investigation",
+        "citations": [
+          "SOP-006 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.6",
+            "quote": "A lot that fails inspection is booked to blocked status, labelled \"REJECTED\" and moved to the reject area."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review supplier's moulding process and implement additional sampling for high-risk components",
+        "citations": [
+          "SOP-006 §5.2",
+          "DEV-2025-007 §4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.2",
+            "quote": "Sample sizes depend on the lot size... 3,201 – 35,000 | 200"
+          },
+          {
+            "citation": "DEV-2025-007 §4",
+            "quote": "Root cause (Material): the spring supplier changed its heat-treatment process without notifying us..."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.2",
+      "SOP-006 §5.3",
+      "SOP-006 §5.6",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4",
+      "DEV-2024-015 §1",
+      "DEV-2024-015 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7145,
+    "completion_tokens": 2310,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 90.5
+  }
+}

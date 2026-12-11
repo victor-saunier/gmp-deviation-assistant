@@ -1,0 +1,90 @@
+{
+  "case": "EVAL-024",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation was caught by an in-process control (vision system) with no product impact, fitting rule m5.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "m5: A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact."
+        }
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The air-jet nozzle became blocked by plastic dust, causing parts to pile up and triggering feeder jams.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → Machine."
+        }
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Clean the air-jet nozzle and install a dust filter to prevent blockages.",
+        "citations": [
+          "SOP-007 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.6",
+            "quote": "After a repair or a change of machine settings, the first 10 units are checked as at line start (§5.1). Changed settings are verified by a second person."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a scheduled maintenance check for air-jet nozzles and dust accumulation in feeders.",
+        "citations": [
+          "SOP-007 §5.6"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-007 §5.6",
+            "quote": "Press tools, crimping tools and guide parts are checked for wear during preventive maintenance at the intervals in the maintenance plan."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-007 §5.2",
+      "SOP-007 §5.6",
+      "SOP-007 §5.4",
+      "DEV-2024-003 §1",
+      "DEV-2024-003 §4",
+      "DEV-2024-017 §1",
+      "DEV-2024-017 §4",
+      "DEV-2024-021 §1",
+      "DEV-2024-021 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7049,
+    "completion_tokens": 1490,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 55.1
+  }
+}

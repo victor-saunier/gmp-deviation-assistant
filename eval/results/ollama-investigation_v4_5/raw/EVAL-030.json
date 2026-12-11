@@ -1,0 +1,92 @@
+{
+  "case": "EVAL-030",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation falls under rule m7 (environmental excursion) as the product remained within validated storage conditions (15–25 °C, RH ≤ 60%) and no product impact occurred.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "An environmental excursion (temperature, humidity, weather) where the product stayed within its validated limits and TOR budget."
+        }
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "The environmental excursion (heavy rain) during unloading caused outer cartons to get wet, but inner packaging remained dry due to proper sealing.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "Facility and utilities (HVAC, lighting, building, water leaks) → Environment, even when the cause is a breakdown."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-025"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace wet outer cartons with clean ones in quarantine and document the event on the receipt.",
+        "citations": [
+          "SOP-006 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.1",
+            "quote": "Damaged or wet transport packaging is recorded on the receipt."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review dock layout and canopy status prior to unloading to prevent exposure to heavy rain. Consider using waterproof covers for pallets during adverse weather.",
+        "citations": [
+          "SOP-006 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-006 §5.1",
+            "quote": "All goods are booked into quarantine status in the ERP system and stored in the quarantine area until released."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.1",
+      "SOP-006 §5.5",
+      "SOP-006 §5.3",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2024-001 §1",
+      "DEV-2024-001 §4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7017,
+    "completion_tokens": 1431,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 54.8
+  }
+}

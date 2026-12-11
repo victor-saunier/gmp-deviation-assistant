@@ -1,0 +1,125 @@
+{
+  "case": "EVAL-011",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The discrepancy in expiry dates on cartons (EXP 11/2029) versus batch records (EXP 11/2027) constitutes an OOS product found and contained before release, fitting Rule M1.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "An OOS test result, or OOS product [...] found and contained before release."
+        }
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The carton coder's settings were incorrectly configured, leading to mismatched expiry dates on cartons despite first-off checks.",
+      "citations": [
+        "SOP-009 §5.3",
+        "DEV-2024-008 §4"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-009 §5.3",
+          "quote": "The operator checks that the strength on the material matches the batch record."
+        },
+        {
+          "citation": "DEV-2024-008 §4",
+          "quote": "The coder's print-head drying fan failed (a seized bearing), so the ink smeared against the guide rail."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-008"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Reconfigure the carton coder to ensure expiry dates match batch records; validate all label templates against current specifications.",
+        "citations": [
+          "SOP-009 §5.3",
+          "DEV-2024-008 §4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-009 §5.3",
+            "quote": "The operator checks that the strength on the material matches the batch record."
+          },
+          {
+            "citation": "DEV-2024-008 §4",
+            "quote": "The coder's print-head drying fan failed (a seized bearing), so the ink smeared against the guide rail."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a secondary verification step for expiry dates on cartons, including random sampling of cartons post-first-off check.",
+        "citations": [
+          "SOP-009 §5.7",
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-009 §5.7",
+            "quote": "QA reviews the batch record before release. The review covers first-off samples, camera reports, reconciliation, TOR records and open deviations."
+          },
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "An OOS test result, or OOS product [...] found and contained before release."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Schedule daily maintenance checks for coders, including print-head drying fans and ink consistency.",
+        "citations": [
+          "SOP-003 §5.3",
+          "DEV-2024-008 §4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-003 §5.3",
+            "quote": "A person set up or calibrated an instrument [...] used it past its calibration due date → Man."
+          },
+          {
+            "citation": "DEV-2024-008 §4",
+            "quote": "The coder's print-head drying fan failed (a seized bearing), so the ink smeared against the guide rail."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.7",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7272,
+    "completion_tokens": 2301,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 88.7
+  }
+}

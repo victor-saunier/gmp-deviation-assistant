@@ -1,0 +1,92 @@
+{
+  "case": "EVAL-019",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M7 applies: material of a previous batch was found after the next batch started and was contained, per SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "M7: Line clearance failure: material of a previous batch was found after the next batch had started, and was contained."
+        }
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The hinge spring failure in the reject chute diverter flap allowed previous batch material to become trapped, classified as a Machine root cause per SOP-003 §5.3 tie-break rule 1.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "The instrument or machine stopped working or wore out (crash, dead battery, broken or worn part) → Machine."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-021"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Replace the hinge spring and verify full flap movement; isolate the reject chute until the mechanism is confirmed functional.",
+        "citations": [
+          "SOP-010 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-010 §5.3",
+            "quote": "QA then physically verifies the line, independently of the operator, and signs the verification. QA does not just review the checklist."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement daily visual inspections of the reject chute mechanism and add a checklist item to verify the diverter flap's full range of motion during line clearance.",
+        "citations": [
+          "SOP-010 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-010 §5.2",
+            "quote": "Each line has its own line checklist, listing every place where units or materials can remain."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-010 §5.5",
+      "SOP-010 §5.3",
+      "SOP-010 §5.2",
+      "DEV-2024-021 §1",
+      "DEV-2024-021 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4",
+      "DEV-2025-006 §1",
+      "DEV-2025-006 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14764,
+    "completion_tokens": 2588,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 101.3
+  }
+}

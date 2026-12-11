@@ -1,0 +1,93 @@
+{
+  "case": "EVAL-023",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "calibration status of the gravimetric balance used for dose-accuracy testing",
+      "immediate actions taken to contain the batch"
+    ],
+    "severity": "major",
+    "severity_justification": {
+      "text": "M1: An OOS test result (mean 2.21 mL vs specification 2.14–2.36 mL) found and contained before release.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "M1: An OOS test result, or OOS product... found and contained before release."
+        }
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "The gravimetric balance used for dose-accuracy testing was out of tolerance, leading to inaccurate volume measurements.",
+      "citations": [
+        "SOP-008 §5.5"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-008 §5.5",
+          "quote": "Measured gravimetrically: the expelled dose is weighed, and mass is converted to volume with a density of 1.03 g/mL."
+        }
+      ]
+    },
+    "similar_past_deviations": [],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Investigate balance calibration history for HV26A-0357",
+        "citations": [
+          "SOP-008 §5.5"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-008 §5.5",
+            "quote": "Measured gravimetrically: the expelled dose is weighed, and mass is converted to volume with a density of 1.03 g/mL."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement real-time balance monitoring during dose-accuracy testing",
+        "citations": [
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "M1: An OOS test result, or OOS product... found and contained before release."
+          }
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.5",
+      "SOP-008 §5.4",
+      "SOP-008 §5.1",
+      "DEV-2025-023 §1",
+      "DEV-2025-023 §4",
+      "DEV-2024-011 §1",
+      "DEV-2024-011 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14017,
+    "completion_tokens": 2408,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 104.6
+  }
+}

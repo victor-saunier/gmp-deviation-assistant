@@ -1,0 +1,92 @@
+{
+  "case": "EVAL-008",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The error was caught by an in-process control (retest of reserve units) with no product impact. This matches **rule m5** in SOP-002 §5.1.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "m5: A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact."
+        }
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The analyst set the start-trigger threshold incorrectly due to a typing error and failed to recheck the value before initiating the test.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "A person set up or calibrated an instrument or machine wrongly → Man."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-023"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Retest the batch using a second instrument to confirm results.",
+        "citations": [
+          "SOP-008 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-008 §5.4",
+            "quote": "The time runs from the trigger signal (force threshold 0.5 N) to the end-of-dose signal, and is recorded to 0.1 s."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a mandatory double-check step for all instrument setup parameters.",
+        "citations": [
+          "SOP-008 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-008 §5.2",
+            "quote": "Analyst must check calibration status label and confirm settings before use."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.4",
+      "SOP-008 §5.2",
+      "SOP-008 §5.1",
+      "DEV-2024-018 §1",
+      "DEV-2024-018 §4",
+      "DEV-2024-023 §1",
+      "DEV-2024-023 §4",
+      "DEV-2025-002 §1",
+      "DEV-2025-002 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 22015,
+    "completion_tokens": 2649,
+    "cached": false,
+    "error": null,
+    "sent_back": 2,
+    "triage": "investigate",
+    "latency_s": 105.7
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "case": "EVAL-001",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation meets rule M1: an OOS test result (6.9 N < 8 N lower limit) found and contained before release. The force tester passed its zero check and weekly reference check, ruling out measurement issues. The product was segregated and the lot blocked, preventing release.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "M1: An OOS test result, or OOS product [...] found and contained before release."
+        }
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The new low-friction coating on trigger-sleeve lot TS-2510-022 reduced activation force below the specification, as evidenced by the OOS result and the supplier's certificate mentioning the coating change.",
+      "citations": [
+        "SOP-003 §5.3",
+        "SOP-008 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "A defect made by a supplier → Material."
+        },
+        {
+          "citation": "SOP-008 §5.3",
+          "quote": "Specification: 8–20 N, for both strengths."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-009"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Re-test the blocked trigger-sleeve lot TS-2510-022 with a validated force tester, and inspect the supplier's coating process for compliance with activation-force specifications.",
+        "citations": [
+          "SOP-008 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-008 §5.3",
+            "quote": "Specification: 8–20 N, for both strengths."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional incoming inspection for trigger-sleeve lots with new coatings, including a sample activation-force test before use.",
+        "citations": [
+          "SOP-008 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-008 §5.2",
+            "quote": "Units taken from cold storage are equilibrated at 18–25 °C for at least 4 hours before any functional test."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Review and update the trigger-sleeve acceptance criteria to explicitly account for low-friction coatings' impact on activation force.",
+        "citations": [
+          "SOP-003 §5.3",
+          "SOP-008 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-003 §5.3",
+            "quote": "A defect made by a supplier → Material."
+          },
+          {
+            "citation": "SOP-008 §5.3",
+            "quote": "Specification: 8–20 N, for both strengths."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.3",
+      "SOP-008 §5.4",
+      "SOP-008 §5.2",
+      "DEV-2024-004 §1",
+      "DEV-2024-004 §4",
+      "DEV-2024-009 §1",
+      "DEV-2024-009 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 14907,
+    "completion_tokens": 3195,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 143.7
+  }
+}
