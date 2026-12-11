@@ -14,7 +14,7 @@
 | Citation support rate (judge: `openai/gpt-oss-20b`, `judge_v1`) | 24/107 (22%); partial 15, unsupported 68 |
 | Judge vs spot-check sheet | 15/20 agree |
 
-30 cases. One case is about 3 points: small gaps are noise.
+30 cases. Severity and root cause are scored on 24 answerable cases: one case moves them by 4.2 points, so small gaps are noise.
 
 | Case | Expected | Draft | Sev | 6M | Docs | Steps | Error |
 |---|---|---|---|---|---|---|---|

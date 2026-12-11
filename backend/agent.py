@@ -43,7 +43,7 @@ LEVELS = ("minor", "major", "critical")
 RULE_LEVEL = {"m": "minor", "M": "major", "C": "critical"}
 MAX_STEPS = 8  # LLM calls per deviation; protects the free quota from an endless loop
 INTAKE_FIELDS = ("id", "date", "area", "product", "batch", "reporter", "description",
-                 "immediate_actions")  # SPEC §4.1; anything else (e.g. eval labels) is dropped
+                 "immediate_actions")  # intake only; anything else (e.g. eval labels) is dropped
 
 
 def prompt_version():

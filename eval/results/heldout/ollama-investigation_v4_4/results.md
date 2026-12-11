@@ -13,7 +13,7 @@
 | Mean tokens per draft (prompt / completion) | 11934 / 1632.1 |
 | Citation support rate | not judged yet (`python -m eval.judge`) |
 
-10 cases. One case is about 3 points: small gaps are noise.
+10 cases. Severity and root cause are scored on 8 answerable cases: one case moves them by 12.5 points, so small gaps are noise.
 
 | Case | Expected | Draft | Sev | 6M | Docs | Steps | Error |
 |---|---|---|---|---|---|---|---|

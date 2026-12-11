@@ -13,7 +13,7 @@
 | Mean tokens per draft (prompt / completion) | 15264.133 / 2250.6 |
 | Citation support rate (judge: `openai/gpt-oss-20b`, `judge_v1`) | 17/96 (18%); partial 14, unsupported 65 |
 
-30 cases. One case is about 3 points: small gaps are noise.
+30 cases. Severity and root cause are scored on 24 answerable cases: one case moves them by 4.2 points, so small gaps are noise.
 
 | Case | Expected | Draft | Sev | 6M | Docs | Steps | Error |
 |---|---|---|---|---|---|---|---|

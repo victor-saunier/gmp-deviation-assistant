@@ -159,6 +159,15 @@ def _quote_line(s):
              f"({q['hits'] / q['n']:.0%}) |")] if q.get("n") else []
 
 
+def noise_note(s):
+    """One case's weight in points, from the number of answerable cases actually scored."""
+    n = s["severity_accuracy"]["n"]
+    if not n:
+        return f"{s['cases']} cases."
+    return (f"{s['cases']} cases. Severity and root cause are scored on {n} answerable cases: "
+            f"one case moves them by {100 / n:.1f} points, so small gaps are noise.")
+
+
 def markdown(result):
     s, r = result["summary"], result["run"]
     lines = [f"# Evaluation: {r['provider']} `{r['model']}`, prompt `{r['prompt_version']}`", "",
@@ -174,7 +183,7 @@ def markdown(result):
              f"| Mean tokens per draft (prompt / completion) | {s['prompt_tokens_mean']} / "
              + f"{s['completion_tokens_mean']} |",
              *_support_lines(s), *_quote_line(s),
-             "", f"{s['cases']} cases. One case is about 3 points: small gaps are noise.", "",
+             "", noise_note(s), "",
              "| Case | Expected | Draft | Sev | 6M | Docs | Steps | Error |",
              "|---|---|---|---|---|---|---|---|"]
     mark = {True: "✓", False: "✗", None: ""}
