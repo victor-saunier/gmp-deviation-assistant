@@ -20,13 +20,13 @@ const ROWS: { label: string; help: string; value: (s: Summary) => [string, strin
     value: (s) => [s.failed_runs ? `${(s.failed_runs as string[]).length}/${s.cases}` : '–'] },
   { label: 'Required documents cited', help: 'recall: cited the SOPs it should',
     value: (s) => [(s.required_doc_recall as number | undefined)?.toFixed(2) ?? '–'] },
-  { label: 'Similar past deviations found', help: 'recall',
+  { label: 'Similar past deviations found', help: 'recall, over the cases that list one',
     value: (s) => [(s.similar_recall as number | undefined)?.toFixed(2) ?? '–'] },
   { label: 'Quotes found in the cited passage', help: 'checked by code (v4.5 and later)',
     value: (s) => [frac(share(s, 'quotes_verified')), pct(share(s, 'quotes_verified'))] },
-  { label: 'Citations that support their claim', help: 'judged by a second model', value: (s) => {
+  { label: 'Citations that support their claim', help: 'judged by a second model; – = not judged yet', value: (s) => {
     const c = s.citation_support as { supported: number; n: number; rate: number } | undefined
-    return c ? [`${c.supported}/${c.n}`, `${Math.round(c.rate * 100)} %`] : ['–'] } },
+    return c ? [`${c.supported}/${c.n}`, pct({ hits: c.supported, n: c.n, rate: c.rate })] : ['–'] } },
   { label: 'Judge vs spot-check sheet', help: '20 pairs, labelled by a second model', value: (s) => {
     const sc = s.spot_check as { agree: number; n: number } | null
     return sc ? [`${sc.agree}/${sc.n} agree`] : ['–'] } },
@@ -108,9 +108,9 @@ export default function Results() {
       <ErrorBox>{error}</ErrorBox>
       {!runs ? <p className="text-sm text-slate-500">Loading…</p> : (<>
         <RunTable title="30 eval cases, same rules (SOP-002 version 3.2): v3 vs v4.4"
-          badge="one case ≈ 3 points: small gaps are noise" runs={pick(SAME_RULES)} />
+          badge="one case ≈ 4 points (1 of 24): small gaps are noise" runs={pick(SAME_RULES)} />
         <RunTable title="10 fresh cases written after tuning ended: v4.4 vs v4.5"
-          badge="10 cases are few: direction only" runs={pick(FRESH)} />
+          badge="10 cases are few: direction only (similar deviations: 1 case)" runs={pick(FRESH)} />
         <RunTable title="Earlier versions on the 30 eval cases (older rules, SOP-002 version 3.1)"
           badge="not comparable with the tables above" runs={pick(OLDER)} />
       </>)}
@@ -119,7 +119,7 @@ export default function Results() {
           <li>v4.5 is the current version. It has been run on the 10 fresh cases, not yet on the 30 eval cases.</li>
           <li>Prompts were tuned on demo and practice deviations, never on these cases, and every run is reported.</li>
           <li>The local model is not fully repeatable: two identical runs differ on about 7 of 24 answers, so gaps of 1 or 2 cases are noise. The gains in severity and in finding the right documents and past cases are well beyond that.</li>
-          <li>A ✓ quote proves the sentence is really in the cited passage, not that it proves the claim. Citation support is judged by a second model (<code className="text-xs">gpt-oss-20b</code>); so far only the older runs have been judged.</li>
+          <li>A ✓ quote proves the sentence is really in the cited passage, not that it proves the claim. Citation support is judged by a second model (<code className="text-xs">gpt-oss-20b</code>); v4.4 and v4.5 are not judged yet.</li>
           <li>The drafts are still wrong often enough that a qualified person checks every one, with the cited passages next to the draft.</li>
         </ul>
       </Card>

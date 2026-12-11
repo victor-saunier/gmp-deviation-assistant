@@ -11,7 +11,7 @@ It runs on free tools only, with a local model on a laptop GPU.
 ## Results
 Measured on **30 held-out cases** that the system never saw while it was built
 (24 that should be drafted, 6 that should be refused). Local model `qwen3:8b` via Ollama
-on a laptop RTX 4060. One case is about 3 points, so small gaps are noise.
+on a laptop RTX 4060. One case is about 4 points (1 of 24), so small gaps are noise.
 
 <!-- RESULTS-HEADLINE -->
 Both columns use the same rules (SOP-002 version 3.2) and the same 30 cases.
@@ -164,7 +164,7 @@ the third compares it with the judge. `python -m eval.score <run folder>` rebuil
 ### All prompt versions (local model)
 These runs (v1 to v3) used SOP-002 version 3.1. Version 3.2 added "Reading the table" notes; the v3 vs v4.4 comparison at the top uses 3.2.
 Ollama `qwen3:8b` (thinking on, 12k context) on a laptop RTX 4060, all 30 held-out cases.
-Citation support judged by `openai/gpt-oss-20b`. With 30 cases, one case is about 3 points.
+Citation support judged by `openai/gpt-oss-20b`. One case is about 4 points on severity and root cause (1 of 24).
 
 | Metric | Prompt v1 | Prompt v2 | Prompt v3 |
 |---|---|---|---|
