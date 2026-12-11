@@ -1,0 +1,17 @@
+.git
+.env
+.venv
+.wt-*
+.chroma
+.llm_cache
+.claude
+*.db
+*.bak
+**/node_modules
+**/__pycache__
+frontend/dist
+*.egg-info
+CLAUDE.md
+PROGRESS.md
+SPEC.md
+docs/

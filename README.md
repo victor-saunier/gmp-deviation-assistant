@@ -108,6 +108,17 @@ copy .env.example .env          # choose the provider and model
 .\scripts\start.ps1             # API in a second window, UI at http://localhost:5173
 ```
 
+**Or with Docker (one command).** Needs Docker Desktop, and Ollama running on the same PC
+(or a free Groq or Gemini key in `.env`):
+```powershell
+copy .env.example .env          # choose the provider and model
+docker compose up --build       # then open http://localhost:8000
+```
+The first build takes about 10 minutes (it downloads CPU-only PyTorch and the embedding
+model). The container reaches Ollama on the PC at `host.docker.internal:11434`. Deviations,
+decisions, the audit trail and cached LLM answers are kept in Docker volumes, so they survive
+a restart; `docker compose down -v` deletes them.
+
 ## Review app
 Started with `.\scripts\start.ps1` (see [Run it](#run-it-windows-powershell)). Five pages:
 
