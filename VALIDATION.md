@@ -89,8 +89,8 @@ refusal case, and no citation outside the retrieved passages (already enforced b
   new version is not reviewed and approved by QA before use.
 - **Small, home-made test set.** 30 cases written by the project author, and prompts were
   tuned by the same person on separate practice cases. A second set of 10 fresh cases
-  (eval/heldout/), written after tuning ended, was used once per version as a check. Results are noisy (one case is about
-  3 points). A real validation needs a larger set labelled by independent QA experts.
+  (eval/heldout/), written after tuning ended, was used once per version as a check. Results are noisy (one of the 24 answerable eval cases is about 4 points;
+  on the 10 fresh cases, one of 8 is 12.5 points). A real validation needs a larger set labelled by independent QA experts.
 - **The judge is a model too.** Citation support is measured by a second LLM, checked on 20
   pairs by another model, not yet by a person.
 - **Local model and free tiers.** Results depend on one small local model (`qwen3:8b`);
