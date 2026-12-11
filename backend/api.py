@@ -129,13 +129,15 @@ def _passages(*drafts, deviation=None):
 
 def _eval_runs():
     runs = []
-    for path in sorted(RESULTS_DIR.glob("*/results.json")):
+    # the 30 eval cases, then the 10 fresh held-out cases (folder "heldout/<run>")
+    for path in sorted(RESULTS_DIR.glob("*/results.json")) + sorted(
+            RESULTS_DIR.glob("heldout/*/results.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         summary = data["summary"]
         spot = summary.get("spot_check")
         if spot:  # the page needs the totals, not the list of disagreements
             summary["spot_check"] = {k: spot[k] for k in ("agree", "n", "rate")}
-        runs.append({"folder": path.parent.name, "run": data["run"],
+        runs.append({"folder": path.parent.relative_to(RESULTS_DIR).as_posix(), "run": data["run"],
                      "scored_on": data.get("scored_on"), "summary": summary})
     return runs
 

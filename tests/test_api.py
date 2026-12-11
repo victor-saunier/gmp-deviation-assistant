@@ -307,3 +307,6 @@ def test_eval_results_lists_the_committed_runs(make):
     runs = {r["folder"]: r for r in client.get("/api/eval/results").json()}
     assert runs["ollama-investigation_v3"]["run"]["prompt_version"] == "investigation_v3"
     assert runs["ollama-investigation_v3"]["summary"]["severity_accuracy"]["hits"] == 15
+    fresh = runs["heldout/ollama-investigation_v4_5"]["summary"]
+    assert fresh["cases"] == 10 and fresh["quotes_verified"]["n"] > 0
+    assert not any(f.startswith("practice/") for f in runs)  # practice runs stay off the page

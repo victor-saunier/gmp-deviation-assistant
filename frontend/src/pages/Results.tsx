@@ -8,21 +8,23 @@ const frac = (x?: Share) => (x && x.n ? `${x.hits}/${x.n}` : '–')
 const pct = (x?: Share) => (x && x.n ? `${(Math.round((x.hits / x.n) * 1000) / 10)} %` : '')
 
 const ROWS: { label: string; help: string; value: (s: Summary) => [string, string?] }[] = [
-  { label: 'Severity accuracy', help: '24 answerable cases',
+  { label: 'Severity right', help: 'cases that should be drafted',
     value: (s) => [frac(share(s, 'severity_accuracy')), pct(share(s, 'severity_accuracy'))] },
-  { label: 'Root-cause (6M) accuracy', help: '24 answerable cases',
+  { label: 'Root cause (6M) right', help: 'cases that should be drafted',
     value: (s) => [frac(share(s, 'root_cause_accuracy')), pct(share(s, 'root_cause_accuracy'))] },
-  { label: 'Abstention correct', help: '6 cases built to be unanswerable',
+  { label: 'Refused when it should', help: 'cases built to be refused (missing facts, out of scope…)',
     value: (s) => [frac(share(s, 'abstention_correct'))] },
-  { label: 'False abstentions', help: 'answerable cases where the AI refused',
+  { label: 'Refused a good case', help: 'cases that should be drafted, but the AI refused',
     value: (s) => [frac(share(s, 'false_abstentions'))] },
-  { label: 'Failed runs', help: 'no valid draft within 8 steps',
-    value: (s) => [`${(s.failed_runs as string[] | undefined)?.length ?? '–'}/${s.cases ?? 30}`] },
-  { label: 'Required-document recall', help: 'cited the SOPs it should',
+  { label: 'Runs with no valid draft', help: 'no valid draft within the step budget',
+    value: (s) => [s.failed_runs ? `${(s.failed_runs as string[]).length}/${s.cases}` : '–'] },
+  { label: 'Required documents cited', help: 'recall: cited the SOPs it should',
     value: (s) => [(s.required_doc_recall as number | undefined)?.toFixed(2) ?? '–'] },
   { label: 'Similar past deviations found', help: 'recall',
     value: (s) => [(s.similar_recall as number | undefined)?.toFixed(2) ?? '–'] },
-  { label: 'Citation support rate', help: 'citation really supports the claim (LLM judge)', value: (s) => {
+  { label: 'Quotes found in the cited passage', help: 'checked by code (v4.5 and later)',
+    value: (s) => [frac(share(s, 'quotes_verified')), pct(share(s, 'quotes_verified'))] },
+  { label: 'Citations that support their claim', help: 'judged by a second model', value: (s) => {
     const c = s.citation_support as { supported: number; n: number; rate: number } | undefined
     return c ? [`${c.supported}/${c.n}`, `${Math.round(c.rate * 100)} %`] : ['–'] } },
   { label: 'Judge vs spot-check sheet', help: '20 pairs, labelled by a second model', value: (s) => {
@@ -36,6 +38,58 @@ const NOTES: Record<string, string> = {
   investigation_v1: 'Baseline: search tools and a schema.',
   investigation_v2: 'Tells the model its step budget; read a section before citing it.',
   investigation_v3: 'Core severity and 6M rules given up front, rule ID required, 2 worked examples.',
+  investigation_v4_4: 'Reads the matching SOP sections and the 3 closest past deviations first; asks "may I draft this?".',
+  investigation_v4_5: 'v4.4 plus a short quote under each citation, checked by code.',
+}
+
+const CURRENT = 'investigation_v4_5'
+const SAME_RULES = ['ollama-investigation_v3-rules32', 'ollama-investigation_v4_4']
+const FRESH = ['heldout/ollama-investigation_v4_4', 'heldout/ollama-investigation_v4_5']
+const OLDER = ['ollama-investigation_v1', 'ollama-investigation_v2', 'ollama-investigation_v3']
+
+const label = (v: string) => v.replace('investigation_', '').replace('_', '.')
+
+function RunTable({ title, badge, runs }: { title: string; badge: string; runs: EvalRun[] }) {
+  // a metric no run in this table has (e.g. quotes before v4.5) is left out
+  const rows = ROWS.filter((row) => runs.some((r) => row.value(r.summary)[0] !== '–'))
+  return (
+    <Card title={title} right={<Badge>{badge}</Badge>} flush>
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th className="align-bottom">Metric</th>
+            {runs.map((r) => {
+              const current = r.run.prompt_version === CURRENT
+              return (
+                <th key={r.folder} className={`text-right normal-case tracking-normal whitespace-normal ${current ? 'bg-blue-50' : ''}`}>
+                  <div className="text-sm font-semibold text-slate-800">{current && <Badge color="blue">current</Badge>} Prompt {label(r.run.prompt_version)}</div>
+                  <div className="text-[11px] font-normal text-slate-500 max-w-48 ml-auto">{NOTES[r.run.prompt_version]}</div>
+                </th>
+              )
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <td>
+                <div className="font-medium">{row.label}</div>
+                <div className="text-xs text-slate-500">{row.help}</div>
+              </td>
+              {runs.map((r) => {
+                const [main, sub] = row.value(r.summary)
+                return (
+                  <td key={r.folder} className={`text-right align-middle tabular-nums ${r.run.prompt_version === CURRENT ? 'bg-blue-50 font-semibold' : ''}`}>
+                    {main}{sub && <span className="ml-1 text-xs font-normal text-slate-500">({sub})</span>}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
+  )
 }
 
 export default function Results() {
@@ -43,57 +97,30 @@ export default function Results() {
   const [error, setError] = useState('')
   useEffect(() => { api.evalResults().then(setRuns).catch((e) => setError(e.message)) }, [])
 
-  const local = (runs ?? []).filter((r) => r.run.provider === 'ollama')
-    .sort((a, b) => a.run.prompt_version.localeCompare(b.run.prompt_version))
-  const best = local.at(-1)?.run.prompt_version
+  const pick = (folders: string[]) =>
+    folders.map((f) => runs?.find((r) => r.folder === f)).filter((r): r is EvalRun => !!r)
+  const model = runs?.[0]?.run.model
 
   return (
     <div className="space-y-5">
       <PageTitle title="Evaluation results"
-        sub="30 held-out cases the AI never saw during development (24 answerable, 6 built to be unanswerable). Labels written before any run." />
+        sub={`Held-out cases the AI never saw during development, labels written before any run. Local model${model ? ` ${model}` : ''} (Ollama, thinking on) on a laptop GPU.`} />
       <ErrorBox>{error}</ErrorBox>
-      <Card title={local[0] ? `Local model: ${local[0].run.model} (Ollama, thinking on)` : 'Local model'}
-        right={<Badge>one case ≈ 3 points: small gaps are noise</Badge>} flush>
-        {!runs ? <p className="p-5 text-sm text-slate-500">Loading…</p> : (
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th className="align-bottom">Metric</th>
-                {local.map((r) => (
-                  <th key={r.folder} className={`text-right normal-case tracking-normal whitespace-normal ${r.run.prompt_version === best ? 'bg-blue-50' : ''}`}>
-                    <div className="text-sm font-semibold text-slate-800">{r.run.prompt_version === best && <Badge color="blue">latest</Badge>} Prompt {r.run.prompt_version.replace('investigation_', '')}</div>
-                    <div className="text-[11px] font-normal text-slate-500 max-w-48 ml-auto">{NOTES[r.run.prompt_version]}</div>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {ROWS.map((row) => (
-                <tr key={row.label}>
-                  <td>
-                    <div className="font-medium">{row.label}</div>
-                    <div className="text-xs text-slate-500">{row.help}</div>
-                  </td>
-                  {local.map((r) => {
-                    const [main, sub] = row.value(r.summary)
-                    return (
-                      <td key={r.folder} className={`text-right align-middle tabular-nums ${r.run.prompt_version === best ? 'bg-blue-50 font-semibold' : ''}`}>
-                        {main}{sub && <span className="ml-1 text-xs font-normal text-slate-500">({sub})</span>}
-                      </td>
-                    )
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </Card>
+      {!runs ? <p className="text-sm text-slate-500">Loading…</p> : (<>
+        <RunTable title="30 eval cases, same rules (SOP-002 version 3.2): v3 vs v4.4"
+          badge="one case ≈ 3 points: small gaps are noise" runs={pick(SAME_RULES)} />
+        <RunTable title="10 fresh cases written after tuning ended: v4.4 vs v4.5"
+          badge="10 cases are few: direction only" runs={pick(FRESH)} />
+        <RunTable title="Earlier versions on the 30 eval cases (older rules, SOP-002 version 3.1)"
+          badge="not comparable with the tables above" runs={pick(OLDER)} />
+      </>)}
       <Card title="How to read this">
         <ul className="text-sm space-y-2 list-disc pl-5">
-          <li>Each prompt version was chosen on 3 demo and 8 practice deviations, never on these 30 cases, and every version was run once and is reported.</li>
-          <li>v3 fixed most root-cause errors and every failed run. Most remaining severity errors are one level too low (major rated minor).</li>
-          <li>Many citations still do not support the claim they are attached to, and v3 rarely searches past deviations. That is why the AI only drafts and a qualified person decides, with the cited passages next to the draft.</li>
-          <li>Citation support is judged by a second model (<code className="text-xs">gpt-oss-20b</code>); its spot-check was also labelled by a model, not a person. A human-labelled sheet and a free cloud model comparison are next.</li>
+          <li>v4.5 is the current version. It has been run on the 10 fresh cases, not yet on the 30 eval cases.</li>
+          <li>Prompts were tuned on demo and practice deviations, never on these cases, and every run is reported.</li>
+          <li>The local model is not fully repeatable: two identical runs differ on about 7 of 24 answers, so gaps of 1 or 2 cases are noise. The gains in severity and in finding the right documents and past cases are well beyond that.</li>
+          <li>A ✓ quote proves the sentence is really in the cited passage, not that it proves the claim. Citation support is judged by a second model (<code className="text-xs">gpt-oss-20b</code>); so far only the older runs have been judged.</li>
+          <li>The drafts are still wrong often enough that a qualified person checks every one, with the cited passages next to the draft.</li>
         </ul>
       </Card>
     </div>
