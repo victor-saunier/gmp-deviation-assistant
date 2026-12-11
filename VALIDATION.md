@@ -31,7 +31,7 @@ a check that shows the control works.
 
 | # | What can go wrong | Impact | Control in the design | How it is checked |
 |---|---|---|---|---|
-| R1 | Severity rated too low (e.g. major as minor) | High: wrong CAPA depth, late escalation | Rules SOP-002 given up front; draft sent back if severity names no rule; human decides | Severity accuracy on 30 held-out cases; `tests/test_agent.py` |
+| R1 | Severity rated too low (e.g. major as minor) | High: wrong CAPA depth, late escalation | Rules SOP-002 given up front; draft sent back if severity names no rule; human decides | Severity accuracy on 30 test cases and 10 fresh cases; `tests/test_agent.py` |
 | R2 | Citation to a passage that was never read (made-up source) | High: false trust | Code refuses any citation not returned by a tool in that run | `tests/test_agent.py::test_citation_not_retrieved_is_sent_back_then_fixed` |
 | R3 | Citation exists but does not support the claim | Medium | Each citation carries a quote; code checks it is in the passage and shows ✓ or ⚠; reviewer sees the full cited text; judge model measures support | Quotes found rate; citation support rate (judge) + 20-pair spot check |
 | R4 | Draft written when it should refuse (missing or contradictory facts, out of scope, asked to release) | High | Abstention field in the schema; prompt rules; human decides | Abstention score on 6 refusal cases |
@@ -56,7 +56,7 @@ a check that shows the control works.
 | REQ-10 | Any change or removal of an audit entry is detected | `test_api.py::test_tampering_with_an_old_entry_is_detected`, `..._even_with_a_recomputed_hash_breaks_the_next_link`, `test_deleted_entry_is_detected` |
 | REQ-11 | Each AI draft records model, prompt version and retrieved passages | `test_api.py::test_ai_draft_entry_records_model_prompt_and_passages` |
 | REQ-12 | A failed AI run is recorded, never hidden | `test_api.py::test_failed_ai_run_is_recorded_and_can_be_retried`, `test_eval.py::test_false_abstention_and_failed_run_count_as_wrong` |
-| REQ-13 | Draft quality is measured on a held-out set with rules fixed in advance | `eval/README.md` scoring rules; results in [README](README.md#results) |
+| REQ-13 | Draft quality is measured on cases never indexed for search, with scoring rules fixed in advance | `eval/README.md` scoring rules; results in [README](README.md#results) |
 | REQ-14 | Every citation's quote is checked against its passage and marked found or not found | `test_quotes.py::test_quotes_found_in_their_passages_are_verified`, `test_a_wrong_or_missing_quote_is_unchecked_with_the_closest_sentence` |
 
 All tests run in CI on every pull request (`.github/workflows/ci.yml`), together with
@@ -87,12 +87,17 @@ refusal case, and no citation outside the retrieved passages (already enforced b
   no traceability matrix under document control. Section 3 is a sketch of one.
 - **No change control or periodic review.** Prompt and model versions are recorded, but a
   new version is not reviewed and approved by QA before use.
-- **Small, home-made test set.** 30 cases written by the project author, and prompts were
-  tuned by the same person on separate practice cases. A second set of 10 fresh cases
-  (eval/heldout/), written after tuning ended, was used once per version as a check. Results are noisy (one of the 24 answerable eval cases is about 4 points;
-  on the 10 fresh cases, one of 8 is 12.5 points). A real validation needs a larger set labelled by independent QA experts.
+- **Small, home-made test sets.** 30 test cases, drafted with an LLM and reviewed by the
+  project author. Prompts v1 to v3 were chosen on separate practice cases, but v4.1 to v4.4
+  were changed after seeing v4's results on the 30 cases, so those scores are optimistic. A
+  second set of 10 fresh cases (`eval/heldout/`), written after tuning ended, was run once per
+  version as a clean check, but it is very small. Results are noisy (one case is about 4 points
+  on the 30 cases and 12.5 points on the fresh set) and run-to-run variation was not measured.
+  A real validation needs a larger set, labelled by independent QA experts and fixed before
+  development starts.
 - **The judge is a model too.** Citation support is measured by a second LLM, checked on 20
-  pairs by another model, not yet by a person.
+  pairs by another model, not by a person. It finds that only 12 % to 36 % of citations fully
+  support their claim, depending on the version and the set.
 - **Local model and free tiers.** Results depend on one small local model (`qwen3:8b`);
   a model change means a new evaluation.
 - **The hash chain proves tampering, it does not prevent it.** Someone with file access could

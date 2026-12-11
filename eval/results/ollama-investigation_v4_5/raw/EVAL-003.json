@@ -1,0 +1,105 @@
+{
+  "case": "EVAL-003",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The error was caught by an in-process QA check before product release, fitting rule m5.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "m5: A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact."
+        }
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The procedure for verifying material strength and pallet scans was not followed, allowing incorrect cartons to be loaded.",
+      "citations": [
+        "SOP-009 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-009 §5.1",
+          "quote": "The operator scans the material code of every label roll, carton pallet and leaflet box. The operator checks that the strength on the material matches the batch record."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-013"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Remove the 2.25 mL cartons from the line and initiate carton reconciliation as per SOP-009 §5.1.",
+        "citations": [
+          "SOP-009 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-009 §5.1",
+            "quote": "Printed packaging materials are issued by the warehouse in counted quantities, against the batch record."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update the packaging SOP to require a second-person strength check and pallet scan before refilling carton magazines.",
+        "citations": [
+          "SOP-009 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-009 §5.1",
+            "quote": "The operator scans the material code of every label roll, carton pallet and leaflet box. The operator checks that the strength on the material matches the batch record."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a digital log to track pallet scans and material changes, with alerts for unverified pallets.",
+        "citations": [
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "A GMP record or data item cannot be lost or reconstructed; or a TOR budget or storage temperature limit was exceeded or not monitored."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.3",
+      "SOP-009 §5.2",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2024-013 §1",
+      "DEV-2024-013 §4",
+      "DEV-2025-012 §1",
+      "DEV-2025-012 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7292,
+    "completion_tokens": 1825,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 72.9
+  }
+}

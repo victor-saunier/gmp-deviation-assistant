@@ -1,0 +1,110 @@
+{
+  "case": "EVAL-017",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The pre-signed boxes represent a data integrity breach under SOP-002 §5.1 rule M6, as the records cannot be attributed to a person and were not completed.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "A GMP record or data item cannot be attributed to a person, is lost, or cannot be reconstructed; or a TOR budget or storage temperature limit was exceeded or not monitored."
+        }
+      ]
+    },
+    "root_cause_category": "Man",
+    "root_cause_hypothesis": {
+      "text": "The second operator pre-signed verification boxes without completing the required data entry, violating SOP-005 §5.2's contemporaneous recording requirement.",
+      "citations": [
+        "SOP-005 §5.2"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-005 §5.2",
+          "quote": "Record data at the moment the activity is performed. Never record on scrap paper first."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-002"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Mark pre-signed boxes as invalid and discontinue their use",
+        "citations": [
+          "SOP-005 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-005 §5.2",
+            "quote": "If an entry is made later, mark it 'late entry' with the date and time of the entry, the date and time of the activity, the reason and a signature."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional checks for pre-signing during audits and training on contemporaneous recording",
+        "citations": [
+          "SOP-005 §5.2",
+          "SOP-003 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-005 §5.2",
+            "quote": "Record data at the moment the activity is performed. Never record on scrap paper first."
+          },
+          {
+            "citation": "SOP-003 §5.3",
+            "quote": "If the written procedure was missing, wrong, unclear or allowed the error → Method. If the procedure was adequate and the person did not follow it → Man."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Revise the batch record template to require immediate data entry for verification steps",
+        "citations": [
+          "SOP-005 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-005 §5.4",
+            "quote": "The audit trail must be enabled at all times on GMP systems."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-005 §5.7",
+      "SOP-005 §5.2",
+      "SOP-005 §5.4",
+      "DEV-2024-002 §1",
+      "DEV-2024-002 §4",
+      "DEV-2025-024 §1",
+      "DEV-2025-024 §4",
+      "DEV-2025-014 §1",
+      "DEV-2025-014 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7302,
+    "completion_tokens": 1812,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 70.1
+  }
+}

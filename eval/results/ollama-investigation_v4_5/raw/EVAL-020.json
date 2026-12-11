@@ -1,0 +1,92 @@
+{
+  "case": "EVAL-020",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The defect was caught by an in-process control (camera rejection) and contained before product impact, fitting rule m5.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "m5: A defect or error was caught by an in-process control (vision system, QA verification, pre-use check, retest) with no product impact."
+        }
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The carton coder's drying fan or glue application system malfunctioned, leading to insufficient glue adhesion and seam failures.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "A person set up or calibrated an instrument or machine wrongly, or used it past its calibration due date → Man. The instrument itself was inaccurate → Measurement. The instrument or machine stopped working → Machine."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-008"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Inspect and recalibrate the carton coder's drying fan and glue application system to prevent ink smearing.",
+        "citations": [
+          "SOP-009 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-009 §5.4",
+            "quote": "Cameras check every unit and carton for: readability of the printed lot and expiry; the presence of a leaflet. Rejected items are diverted to a locked reject bin."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement daily visual inspections of the carton coder's glue application and drying mechanisms, with documented results.",
+        "citations": [
+          "SOP-009 §5.3"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-009 §5.3",
+            "quote": "First-off check: the operator checks that the lot number and expiry date on the first 5 labels and cartons are printed, complete and legible."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-009 §5.3",
+      "SOP-009 §5.1",
+      "SOP-009 §5.4",
+      "DEV-2024-008 §1",
+      "DEV-2024-008 §4",
+      "DEV-2025-025 §1",
+      "DEV-2025-025 §4",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7125,
+    "completion_tokens": 2129,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 81.4
+  }
+}

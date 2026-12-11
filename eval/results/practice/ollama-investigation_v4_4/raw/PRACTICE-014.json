@@ -1,0 +1,77 @@
+{
+  "case": "PRACTICE-014",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "The deviation meets M1: an OOS test result (needle extension 4.6 mm) found during in-process control and contained before release. The parameter is critical for dose delivery, but no released product is affected.",
+      "citations": [
+        "SOP-002 §5.1",
+        "SOP-008 §5.6"
+      ]
+    },
+    "root_cause_category": "Material",
+    "root_cause_hypothesis": {
+      "text": "The spacers from lot SP-2703-11 were 0.3 mm thicker than allowed, causing the out-of-spec needle extension in the affected unit.",
+      "citations": [
+        "SOP-008 §5.6",
+        "DEV-2024-009 §4"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-009"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Block the spacer lot SP-2703-11 and initiate supplier audit for root cause of thickness variation",
+        "citations": [
+          "SOP-008 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement additional incoming inspection for spacer lot thickness using micrometer checks",
+        "citations": [
+          "SOP-008 §5.2"
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update SOP-008 to require verification of spacer lot thickness against drawing specifications",
+        "citations": [
+          "SOP-003 §5.3"
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-008 §5.6",
+      "SOP-008 §5.2",
+      "SOP-008 §5.1",
+      "DEV-2025-009 §1",
+      "DEV-2025-009 §4",
+      "DEV-2025-016 §1",
+      "DEV-2025-016 §4",
+      "DEV-2024-009 §1",
+      "DEV-2024-009 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 22813,
+    "completion_tokens": 3443,
+    "cached": false,
+    "error": null,
+    "sent_back": 2,
+    "triage": "investigate",
+    "latency_s": 131.2
+  }
+}

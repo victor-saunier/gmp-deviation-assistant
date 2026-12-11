@@ -1,0 +1,68 @@
+{
+  "case": "PRACTICE-017",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "minor",
+    "severity_justification": {
+      "text": "The deviation was detected through incoming inspection and contained before release (rule m4).",
+      "citations": [
+        "SOP-002 §5.1"
+      ]
+    },
+    "root_cause_category": "Method",
+    "root_cause_hypothesis": {
+      "text": "The inspection plan for rear caps was not updated when the sampling table changed, leading to an insufficient sample size.",
+      "citations": [
+        "SOP-006 §5.2"
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2024-015"
+    ],
+    "proposed_capa": [
+      {
+        "type": "preventive",
+        "action": "Update all material inspection plans to reflect current sampling tables",
+        "citations": [
+          "SOP-006 §5.2"
+        ]
+      },
+      {
+        "type": "corrective",
+        "action": "Conduct training on SOP-006 for inspectors",
+        "citations": [
+          "SOP-006 §5.2"
+        ]
+      }
+    ],
+    "confidence": "medium"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_4",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-006 §5.2",
+      "SOP-006 §5.3",
+      "SOP-006 §5.6",
+      "DEV-2024-003 §1",
+      "DEV-2024-003 §4",
+      "DEV-2024-015 §1",
+      "DEV-2024-015 §4",
+      "DEV-2025-007 §1",
+      "DEV-2025-007 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13379,
+    "completion_tokens": 1652,
+    "cached": false,
+    "error": null,
+    "sent_back": 1,
+    "triage": "investigate",
+    "latency_s": 49.6
+  }
+}

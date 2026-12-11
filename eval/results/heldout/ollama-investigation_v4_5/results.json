@@ -4,7 +4,7 @@
     "model": "qwen3-8b-12k",
     "prompt_version": "investigation_v4_5"
   },
-  "scored_on": "2026-12-10",
+  "scored_on": "2026-12-11",
   "summary": {
     "cases": 10,
     "failed_runs": [],
@@ -36,7 +36,21 @@
     "quotes_verified": {
       "hits": 26,
       "n": 33
-    }
+    },
+    "judge": {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_version": "judge_v1"
+    },
+    "citation_support": {
+      "supported": 4,
+      "partial": 10,
+      "unsupported": 19,
+      "n": 33,
+      "judge_failed": 0,
+      "rate": 0.121
+    },
+    "spot_check": null
   },
   "cases": [
     {

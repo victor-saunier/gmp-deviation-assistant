@@ -1,6 +1,6 @@
-# Evaluation cases — design (held-out, never indexed)
+# Evaluation cases — design (never indexed)
 
-The 30 cases in `eval/cases/` are the **held-out test set**. Retrieval only ever indexes `data/sops`, `data/regulations` and `data/deviations_history`, and `scripts/check_data.py` fails if any eval case or eval ID shows up there. Each case is a new deviation report written in fresh words. The checker rejects any description that shares 12 or more consecutive words with a past deviation.
+The 30 cases in `eval/cases/` are the **test set**. They were written before any run, but from prompt v4 on, each version was run on them and the next one reacted to the results, so v4.x scores on this set are optimistic. The 10 cases in `eval/heldout/` (`HELD-001` to `HELD-010`) were written after tuning ended and run once per version: they are the clean check. Retrieval only ever indexes `data/sops`, `data/regulations` and `data/deviations_history`, and `scripts/check_data.py` fails if any eval case or eval ID shows up there. Each case is a new deviation report written in fresh words. The checker rejects any description that shares 12 or more consecutive words with a past deviation.
 
 Severity and root-cause labels follow the decision table and 6M rules in [data/README.md](../data/README.md). These rules become SOP-002 and SOP-003. Each case's `rationale` names the rule that decides its label.
 
@@ -29,8 +29,8 @@ expected:
   rationale: "SOP-002 §5.1 rule M1: ... ; SOP-003 §5.3: ..."
 ```
 
-## Planned matrix (30)
-**Targets** (met exactly):
+## Case matrix (30)
+**Targets** (all met):
 - **24 answerable cases:**
   - Severity: 10 minor, 9 major, 5 critical.
   - 6M: exactly 4 per category, so always guessing one category scores at most 17 %.

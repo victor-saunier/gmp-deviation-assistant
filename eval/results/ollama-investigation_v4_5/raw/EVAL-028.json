@@ -1,0 +1,97 @@
+{
+  "case": "EVAL-028",
+  "draft": {
+    "insufficient_evidence": true,
+    "missing_information": [
+      "specific environmental parameters (temperature, humidity, particle counts)",
+      "timestamp of the unusual condition",
+      "alarm triggers or measurement data"
+    ],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Potential action limit exceedance in environmental parameters based on SOP-011 §5.4 limits",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "M3 | An EM action limit was exceeded..."
+        }
+      ]
+    },
+    "root_cause_category": "Environment",
+    "root_cause_hypothesis": {
+      "text": "Facility system failure affecting pressure cascade or HVAC",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "Facility and utility systems (HVAC, lighting, building) → Environment..."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-001",
+      "DEV-2025-021"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Implement real-time environmental monitoring data logging",
+        "citations": [
+          "SOP-011 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-011 §5.4",
+            "quote": "| Particles ≥ 0.5 µm | 1,760,000 per m³ | 3,520,000 per m³ |"
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Update deviation reporting requirements for environmental anomalies",
+        "citations": [
+          "SOP-002 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-002 §5.2",
+            "quote": "E1 Repeat..."
+          }
+        ]
+      }
+    ],
+    "confidence": "low"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-011 §5.1",
+      "SOP-011 §5.6",
+      "SOP-011 §5.4",
+      "DEV-2025-021 §1",
+      "DEV-2025-021 §4",
+      "DEV-2024-022 §1",
+      "DEV-2024-022 §4",
+      "DEV-2025-001 §1",
+      "DEV-2025-001 §4"
+    ],
+    "steps": 3,
+    "prompt_tokens": 21092,
+    "completion_tokens": 3145,
+    "cached": false,
+    "error": null,
+    "sent_back": 2,
+    "triage": "investigate",
+    "latency_s": 118.3
+  }
+}

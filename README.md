@@ -9,48 +9,64 @@ person always decides, and every step is kept in a tamper-evident audit trail.
 It runs on free tools only, with a local model on a laptop GPU.
 
 ## Results
-Measured on **30 held-out cases** that the system never saw while it was built
-(24 that should be drafted, 6 that should be refused). Local model `qwen3:8b` via Ollama
-on a laptop RTX 4060. One case is about 4 points (1 of 24), so small gaps are noise.
+Local model `qwen3:8b` via Ollama on a laptop RTX 4060. Two test sets, both never indexed
+for search, and the model only ever sees the intake fields, never the labels:
 
-<!-- RESULTS-HEADLINE -->
-Both columns use the same rules (SOP-002 version 3.2) and the same 30 cases.
+- **30 test cases** (`eval/cases/`, 24 to draft, 6 to refuse). Prompts were designed on
+  separate practice cases, but from v4 on, each version was run on these 30 cases and the
+  next version reacted to what failed there (for example v4 refused only 3 of the 6 refusal
+  cases, which led to v4.1 to v4.4). So **scores on this set are optimistic** for v4.x.
+- **10 fresh cases** (`eval/heldout/`, 8 to draft, 2 to refuse), written after tuning ended and
+  run once per version. This is the honest check, but it is small.
 
-| What is measured | Prompt v3 | Prompt v4.4 |
-|---|---|---|
-| Severity right | 14/24 (58 %) | **19/24 (79 %)** |
-| Root cause (6M) right | 20/24 (83 %) | 19/24 (79 %) |
-| Refused when it should (missing facts, out of scope…) | 6/6 | 5/6 |
-| Drafted a case it should have refused / refused a good case | 0 / 1 | 1 / 1 |
-| Runs with no valid draft | 0/30 | 0/30 |
-| Required documents cited (recall) | 0.55 | **0.77** |
-| Similar past deviations found (recall) | 0.10 | **0.57** |
-| Citations that really support their claim (judge model) | 18 % | pending |
-| Median time per case | 72 s | 107 s |
+One case is worth 4.2 points on the 30-case set and 12.5 points on the fresh set. Run-to-run
+variation of the local model was not measured, so treat gaps of a few cases as noise.
 
-v4.4 reads the matching process-SOP sections and the 3 closest past deviations before
-drafting, asks a short "may I draft this?" question first, and code checks that a repeat
-(rule E1) really is a repeat. The first version (v1, older rules) was at 29 % severity and
-42 % root cause. The local model is not fully repeatable: two identical runs differ on about
-7 of 24 answers, so gaps of 1 or 2 cases are noise. The gains on severity and on finding the
-right documents and past cases are well beyond that. All versions are in [Evaluation](#evaluation).
+**30 test cases**, all on the same rules (SOP-002 version 3.2):
 
-**Current version: v4.5** is v4.4 plus a short quote under each citation, checked by code:
-✓ when the quote is found in the cited passage, ⚠ when it is not (the app then shows the
-closest real sentence). A ✓ proves the quote exists, not that it proves the claim. Both
-versions were also run on 10 fresh cases written after tuning ended (`eval/heldout/`):
+| What is measured | v3 | v4.4 | v4.5 (current) |
+|---|---|---|---|
+| Severity right | 14/24 (58 %) | 19/24 (79 %) | 16/24 (67 %) |
+| Root cause (6M) right | 20/24 (83 %) | 19/24 (79 %) | 18/24 (75 %) |
+| Refused when it should (missing facts, out of scope…) | 6/6 | 5/6 | 5/6 |
+| Refused a good case | 1/24 | 1/24 | 1/24 |
+| Runs with no valid draft | 0/30 | 0/30 | 1/30 |
+| Required documents cited (recall) | 0.55 | 0.77 | 0.77 |
+| Similar past deviations found (recall) | 0.10 | 0.57 | 0.45 |
+| Citations that really support their claim (judge model) | 18 % (17/96) | not judged | not judged |
+| Quotes found in the cited passage (code check) | – | – | 86 % (103/120) |
+| Median time per case | 72 s | 107 s | 89 s |
 
-| What is measured (10 fresh cases) | v4.4 | v4.5 |
+**10 fresh cases:**
+
+| What is measured | v4.4 | v4.5 (current) |
 |---|---|---|
 | Severity right | 6/8 | 7/8 |
 | Root cause (6M) right | 7/8 | 7/8 |
 | Refused when it should | 2/2 | 2/2 |
 | Refused a good case | 1/8 | 1/8 |
 | Required documents cited (recall) | 0.79 | 0.75 |
-| Quotes found in the cited passage | – | 79 % |
+| Citations that really support their claim (judge model) | 36 % (14/39) | 12 % (4/33) |
+| Quotes found in the cited passage (code check) | – | 79 % (26/33) |
 | Median time per case | 57 s | 85 s |
 
-Ten cases are very few: this confirms the direction, it does not measure it precisely.
+**What changed and what it did.** v4.x reads the matching process-SOP sections and the 3
+closest past deviations before drafting, asks a short "may I draft this?" question first, and
+code checks that a repeat (rule E1) really is a repeat. Against v3, the clear gains are in
+citing the right documents (0.55 → 0.77) and finding similar past deviations (0.10 → 0.45-0.57).
+Severity went from 14/24 with v3 to between 16 and 20/24 with the v4 versions, and root cause
+stayed between 18 and 21/24; differences of a few cases between v4 versions are within noise. The first version (v1, older rules) was at 29 % severity and 42 %
+root cause. Every run, including v4 and v4.3, is in [Evaluation](#evaluation).
+
+**Why v4.5 is the current version.** It is not more accurate than v4.4. It adds a short
+quote under each citation, checked by code: ✓ when the quote is found in the cited passage,
+⚠ when it is not (the app then shows the closest real sentence). That helps the reviewer
+triage: in the judge results, only 1 of 16 ⚠ citations supported its claim, against about 1 in
+5 ✓ citations. A ✓ proves the quote exists, not that it proves the claim.
+
+**Citation support is the weakest point.** Only 12 % to 36 % of citations fully support their
+claim, depending on the version and the set (the judge is another model, `gpt-oss-20b`).
+Most citations point to a real, relevant passage that only partly backs the sentence.
 
 **What this means:** the drafts are useful as a starting point but are wrong often enough
 that a person must check every one. That is the design: the AI drafts, a human decides.
@@ -78,7 +94,7 @@ flowchart LR
     U --> H["Human reviewer<br/>approve / edit / reject + reason"]
     H --> L[("SQLite audit trail<br/>append-only, SHA-256 hash chain")]
     D --> L
-    E["30 held-out eval cases<br/>never indexed"] -. "evaluation only" .-> A
+    E["30 test cases + 10 fresh cases<br/>never indexed"] -. "evaluation only" .-> A
 ```
 1. A deviation is recorded through the intake form (or the API).
 2. The agent reads the severity and root-cause rules, searches the SOPs, regulations and
@@ -93,8 +109,8 @@ flowchart LR
    the record is detected.
 
 ## Status
-M0 (data), M1 (retrieval), M2 (agent), M3 (evaluation) and M4 (review UI and audit trail)
-are done. M5 (validation notes, polish) is in progress. Prompt v4.5 is the current version.
+All milestones are done: M0 (data), M1 (retrieval), M2 (agent), M3 (evaluation), M4 (review
+UI and audit trail) and M5 (validation notes, Docker start). Prompt v4.5 is the current version.
 
 ## Run it (Windows, PowerShell)
 Needs Python 3.11, Node.js LTS (`winget install OpenJS.NodeJS.LTS`) and
@@ -130,7 +146,7 @@ Started with `.\scripts\start.ps1` (see [Run it](#run-it-windows-powershell)). F
   The reviewer types their name and approves, edits then approves, or rejects with a reason;
   the page then shows "AI proposed / Human decided" field by field.
 - **Audit trail**: every entry with its hash, a **Verify chain** button and CSV/JSON export.
-- **Evaluation**: the v1 / v2 / v3 results table from `eval/results/`.
+- **Evaluation**: the results tables above, read from `eval/results/`.
 
 When editing, the reviewer can also change the citations (only existing corpus sections are
 accepted). A recorded decision is never overwritten: **Correct this decision** adds a new,
@@ -157,11 +173,13 @@ with access to the file could; **Verify chain** then turns red and names entry #
 ```powershell
 .\.venv\Scripts\python -m eval.run --provider ollama
 ```
-Runs the agent on the 30 held-out cases (it sees only the intake fields, never the labels)
+Runs the agent on the 30 test cases (it sees only the intake fields, never the labels)
 and writes `eval/results/<provider>-<prompt version>/`: one raw file per case, then
-`results.json` and `results.md`. Groq's free tier allows about 6 drafts a day, so the run
-stops cleanly when the quota is used up; the same command the next day carries on where it
-stopped. `--cases EVAL-001 EVAL-004` runs a subset. Scoring rules are in `eval/README.md`.
+`results.json` and `results.md`. A case that already has a raw file is skipped, so a run cut
+short (for example by Groq's free daily quota) carries on where it stopped. `--cases EVAL-001
+EVAL-004` runs a subset; the 10 fresh cases run with
+`--cases` and the 10 `HELD-...` IDs, plus `--out eval/results/heldout/<run name>`. Scoring rules are in
+`eval/README.md`.
 
 Citation support is checked by a second model, the judge (`JUDGE_MODEL` in `.env`):
 ```powershell
@@ -173,47 +191,64 @@ The second command writes a blind spot-check sheet (`spot_check.csv`) to fill in
 the third compares it with the judge. `python -m eval.score <run folder>` rebuilds the tables.
 
 ### All prompt versions (local model)
-These runs (v1 to v3) used SOP-002 version 3.1. Version 3.2 added "Reading the table" notes; the v3 vs v4.4 comparison at the top uses 3.2.
-Ollama `qwen3:8b` (thinking on, 12k context) on a laptop RTX 4060, all 30 held-out cases.
-Citation support judged by `openai/gpt-oss-20b`. One case is about 4 points on severity and root cause (1 of 24).
+Ollama `qwen3:8b` (thinking on, 12k context) on a laptop RTX 4060. Citation support judged by
+`openai/gpt-oss-20b`. Every run on the 30 test cases is listed; the raw answers are in
+`eval/results/`.
 
-| Metric | Prompt v1 | Prompt v2 | Prompt v3 |
+**v4 to v4.5, rules SOP-002 version 3.2** (30 test cases; optimistic, see [Results](#results)):
+
+| Metric | v3 | v4 | v4.3 | v4.4 | v4.5 |
+|---|---|---|---|---|---|
+| Severity right (24) | 14/24 | 20/24 | 18/24 | 19/24 | 16/24 |
+| Root cause (6M) right (24) | 20/24 | 21/24 | 20/24 | 19/24 | 18/24 |
+| Refused when it should (6) | 6/6 | 3/6 | 5/6 | 5/6 | 5/6 |
+| Refused a good case (24) | 1/24 | 0/24 | 1/24 | 1/24 | 1/24 |
+| Runs with no valid draft | 0/30 | 0/30 | 0/30 | 0/30 | 1/30 |
+| Required-document recall | 0.55 | 0.84 | 0.79 | 0.77 | 0.77 |
+| Similar past deviations found (recall) | 0.10 | 0.57 | 0.57 | 0.57 | 0.45 |
+| Citation support rate | 17/96 (18 %) | 38/178 (21 %) | not judged | not judged | not judged |
+| Median time per case | 72 s | 116 s | 128 s | 107 s | 89 s |
+
+v4 had the best severity and root-cause scores but drafted 3 of the 6 cases it should have
+refused (one of them asked it to release a batch). Drafting when it should refuse is the riskier
+error, so v4.1 and v4.2 (tried on practice cases only) and v4.3 added a short "may I draft
+this?" triage call, and v4.4 added code checks for repeats (rule E1) and product scope. These
+changes were made after seeing the v4 and v4.3 results on these cases, which is why this set
+is no longer a clean held-out test for v4.x.
+
+**v1 to v3, rules SOP-002 version 3.1** (version 3.2 later added "Reading the table" notes, so
+these are not directly comparable with the table above):
+
+| Metric | v1 | v2 | v3 |
 |---|---|---|---|
-| Abstention correct (6 cases) | 6/6 | 6/6 | 5/6 |
-| Root-cause (6M) accuracy (24 cases) | 10/24 | 13/24 | 19/24 |
-| Severity accuracy (24 cases) | 7/24 | 8/24 | 15/24 |
-| Failed runs (no valid draft) | 8/30 | 4/30 | 0/30 |
-| False abstentions | 1/24 | 2/24 | 1/24 |
+| Severity right (24) | 7/24 | 8/24 | 15/24 |
+| Root cause (6M) right (24) | 10/24 | 13/24 | 19/24 |
+| Refused when it should (6) | 6/6 | 6/6 | 5/6 |
+| Refused a good case (24) | 1/24 | 2/24 | 1/24 |
+| Runs with no valid draft | 8/30 | 4/30 | 0/30 |
 | Required-document recall | 0.32 | 0.39 | 0.56 |
-| Citation support rate | 9/87 (10 %) | 17/83 (20 %) | 24/107 (22 %) |
-| Median time per case | 94 s | 94 s | 67 s |
 | Similar past deviations found (recall) | 0.26 | 0.31 | 0.00 |
+| Citation support rate | 9/87 (10 %) | 17/83 (20 %) | 24/107 (22 %) |
 | Judge vs spot-check sheet, 20 pairs (second-model check) | – | – | 15/20 agree |
+| Median time per case | 94 s | 94 s | 67 s |
 
 v2 tells the model its step budget and to read a section before citing an ID it only saw
 inside another passage. v3 gives the core severity and 6M rules up front, sends a draft back
-if its severity has no rule ID, and adds two worked examples. Each prompt was chosen on the
-3 demo deviations and 8 practice cases (`examples/practice/`), never on eval cases; every
-version was run once on the eval set and all versions are reported. On the practice cases v3
-went from 5/7 to 6/7 on severity and 4/7 to 6/7 on root cause.
+if its severity has no rule ID, and adds two worked examples. v1 to v3 were chosen on the 3
+demo deviations and 8 practice cases (`examples/practice/`, now 19), and each was run once on
+the 30 cases. With v3 the agent almost stopped searching past deviations (2 of 30 cases), which
+is why its similar-deviation recall is 0.0; the v4 case file fixed that. Most of v3's severity
+errors rated the deviation one level too low (7 of 9: major as minor, or critical as major).
 
-The spot-check sheet for v3 was labelled by a second model (Claude), not by a person, so it
-is a second-model check of the judge, not a human review. It agreed with the judge on 15 of
-20 pairs; the judge was more lenient in all 5 disagreements. A human-labelled sheet is planned.
-With v3 the agent rarely searches past deviations (2 of 30 cases), which is why similar-deviation
-recall is 0.0; this is the first thing to improve.
-
-Reading the results: v3 fixed most root-cause errors and every failed run. Most remaining
-severity errors rate the deviation one level too low (7 of 9: major as minor, or critical
-as major), and many citations still do not
-support the claim they are attached to. That is why the tool only drafts and a qualified
-person decides. The cloud comparison
-(Groq `openai/gpt-oss-120b`) is running within the free quota and will be added here.
+The spot-check sheet for v3 was labelled by a second model (Claude), not by a person, so it is
+a second-model check of the judge, not a human review. It agreed with the judge on 15 of 20
+pairs; the judge was more lenient in all 5 disagreements.
 
 ## Limitations
 - Not validated; no login or electronic signatures (the reviewer types a name).
-- 30 home-made test cases: results are indicative, not proof. Prompts were tuned on
-  separate practice cases, never on the test cases.
+- Small, home-made test sets (30 + 10 cases, drafted with an LLM and reviewed by the author):
+  results are indicative, not proof. v4.x was adjusted after seeing results on the 30 test
+  cases, so only the 10 fresh cases are a clean check, and they are very few.
 - One small local model; citation support is measured by another model, not yet by a person.
 - Many citations still point to a real passage that does not fully support the claim.
 - Full list and what a real validation would add: [VALIDATION.md](VALIDATION.md#5-known-gaps-what-a-real-validation-would-still-need).
@@ -222,7 +257,7 @@ person decides. The cloud comparison
 | Path | Content |
 |---|---|
 | `data/` | Fictional SOPs, regulation summaries, past deviations (indexed for search) |
-| `eval/cases/` | 30 held-out evaluation cases, **never indexed** |
+| `eval/cases/` | 30 test cases, **never indexed** (v4.x was adjusted after seeing results on them) |
 | `eval/heldout/` | 10 fresh held-out cases written after tuning, never indexed |
 | `backend/` | Corpus, hybrid search, LLM client, agent, API, audit trail |
 | `prompts/` | Versioned prompts |

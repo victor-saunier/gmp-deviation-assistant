@@ -1,0 +1,102 @@
+{
+  "case": "EVAL-006",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "critical",
+    "severity_justification": {
+      "text": "C1: A defect (needle extension >7.0 mm) may have reached released product. The instrument's out-of-tolerance results were used for batch acceptance, and three batches were already released.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "C1: A defect... may have reached released product..."
+        }
+      ]
+    },
+    "root_cause_category": "Measurement",
+    "root_cause_hypothesis": {
+      "text": "DG-02's measurement error stems from wear in the measuring rack, causing systematic under-readings at 7.00 mm. The start-of-series check only verifies 5.00 mm, allowing undetected drift.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "The instrument itself was inaccurate (drift, wear, out of tolerance as found)... Measurement"
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Revalidate all three released batches (HV25J-0302, HV25J-0306, HV25K-0309) using a calibrated gauge, and retest retained samples. Recalibrate DG-02 immediately and verify its accuracy across all measurement points.",
+        "citations": [
+          "SOP-012 §5.6",
+          "SOP-002 §5.1"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-012 §5.6",
+            "quote": "For an OOT result, the metrology lead and the user department identify all results obtained since the last good calibration... re-evaluated... deviation is classified according to SOP-002 §5.1"
+          },
+          {
+            "citation": "SOP-002 §5.1",
+            "quote": "rule M2: A measuring instrument was out of tolerance as found, and its results were used for a GMP decision... No released product is affected."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement a mandatory inspection of all depth gauges at 5.00 mm and 7.00 mm during calibration. Schedule additional calibration checks for critical measurement instruments every 3 months instead of 6.",
+        "citations": [
+          "SOP-012 §5.2",
+          "SOP-002 §5.2"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-012 §5.2",
+            "quote": "Calibration intervals are set per instrument type, usually 6 or 12 months. QA approves them."
+          },
+          {
+            "citation": "SOP-002 §5.2",
+            "quote": "E1 Repeat: If the deviation is a repeat... raise the classification one level"
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-012 §5.6",
+      "SOP-012 §5.3",
+      "SOP-012 §5.2",
+      "DEV-2025-016 §1",
+      "DEV-2025-016 §4",
+      "DEV-2025-009 §1",
+      "DEV-2025-009 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4"
+    ],
+    "steps": 1,
+    "prompt_tokens": 7346,
+    "completion_tokens": 2234,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 89.5
+  }
+}

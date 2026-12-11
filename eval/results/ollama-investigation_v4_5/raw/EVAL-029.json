@@ -1,0 +1,92 @@
+{
+  "case": "EVAL-029",
+  "draft": {
+    "insufficient_evidence": false,
+    "missing_information": [],
+    "severity": "major",
+    "severity_justification": {
+      "text": "Rule M6 applies: GMP data (audit trail) is lost and cannot be reconstructed.",
+      "citations": [
+        "SOP-002 §5.1"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-002 §5.1",
+          "quote": "A GMP record or data item cannot be attributed... is lost, or cannot be reconstructed;... M6."
+        }
+      ]
+    },
+    "root_cause_category": "Machine",
+    "root_cause_hypothesis": {
+      "text": "The software update triggered a factory configuration load that disabled the audit trail, causing data unattributability.",
+      "citations": [
+        "SOP-003 §5.3"
+      ],
+      "evidence": [
+        {
+          "citation": "SOP-003 §5.3",
+          "quote": "The instrument itself was inaccurate (drift, wear, out of tolerance as found, inadequate reference) → Measurement."
+        }
+      ]
+    },
+    "similar_past_deviations": [
+      "DEV-2025-004"
+    ],
+    "proposed_capa": [
+      {
+        "type": "corrective",
+        "action": "Re-enable audit trail on FT-01 and validate logs against paper records for all 4 batches",
+        "citations": [
+          "SOP-005 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-005 §5.4",
+            "quote": "The audit trail must be enabled at all times on GMP systems."
+          }
+        ]
+      },
+      {
+        "type": "preventive",
+        "action": "Implement post-software-update verification of audit-trail settings per SOP-005 §5.4",
+        "citations": [
+          "SOP-005 §5.4"
+        ],
+        "evidence": [
+          {
+            "citation": "SOP-005 §5.4",
+            "quote": "Any change to audit-trail settings... is verified after the change."
+          }
+        ]
+      }
+    ],
+    "confidence": "high"
+  },
+  "run": {
+    "provider": "ollama",
+    "model": "qwen3-8b-12k",
+    "prompt_version": "investigation_v4_5",
+    "retrieved": [
+      "SOP-002 §5.1",
+      "SOP-002 §5.2",
+      "SOP-003 §5.3",
+      "SOP-005 §5.4",
+      "SOP-005 §5.1",
+      "SOP-005 §5.2",
+      "DEV-2024-016 §1",
+      "DEV-2024-016 §4",
+      "DEV-2025-004 §1",
+      "DEV-2025-004 §4",
+      "DEV-2024-023 §1",
+      "DEV-2024-023 §4"
+    ],
+    "steps": 2,
+    "prompt_tokens": 13208,
+    "completion_tokens": 2347,
+    "cached": false,
+    "error": null,
+    "sent_back": 0,
+    "triage": "investigate",
+    "latency_s": 88.8
+  }
+}

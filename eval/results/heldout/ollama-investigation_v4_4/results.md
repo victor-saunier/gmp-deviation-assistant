@@ -11,7 +11,7 @@
 | Failed runs (no draft) | 0  |
 | Median latency, live runs (s) | 57.0 |
 | Mean tokens per draft (prompt / completion) | 11934 / 1632.1 |
-| Citation support rate | not judged yet (`python -m eval.judge`) |
+| Citation support rate (judge: `openai/gpt-oss-20b`, `judge_v1`) | 14/39 (36%); partial 8, unsupported 17 |
 
 10 cases. Severity and root cause are scored on 8 answerable cases: one case moves them by 12.5 points, so small gaps are noise.
 
