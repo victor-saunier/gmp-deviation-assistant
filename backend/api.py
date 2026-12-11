@@ -14,7 +14,7 @@ import logging
 from typing import Literal
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field, field_validator
 
 from backend import audit, db
@@ -338,6 +338,18 @@ def create_app(db_path=None, llm_factory=LLM):
     @app.get("/api/eval/results")
     def eval_results():
         return _eval_runs()
+
+    ui = ROOT / "frontend" / "dist"  # built UI, present in the Docker image
+    if ui.is_dir():
+        @app.get("/{page:path}", include_in_schema=False)
+        def frontend(page: str):
+            if page.startswith("api/"):
+                raise HTTPException(404, "Not found")
+            # a real file (script, icon) or, for any app page such as /deviations/X, index.html
+            file = (ui / page).resolve()
+            if page and file.is_file() and file.is_relative_to(ui.resolve()):
+                return FileResponse(file)
+            return FileResponse(ui / "index.html")
 
     return app
 

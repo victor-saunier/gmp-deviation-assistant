@@ -310,3 +310,18 @@ def test_eval_results_lists_the_committed_runs(make):
     fresh = runs["heldout/ollama-investigation_v4_5"]["summary"]
     assert fresh["cases"] == 10 and fresh["quotes_verified"]["n"] > 0
     assert not any(f.startswith("practice/") for f in runs)  # practice runs stay off the page
+
+
+def test_built_ui_is_served_for_app_pages_but_not_for_unknown_api_calls(tmp_path, monkeypatch):
+    from backend import api
+    dist = tmp_path / "frontend" / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text("<html>app</html>")
+    (dist / "assets" / "app.js").write_text("js")
+    monkeypatch.setattr(api, "ROOT", tmp_path)
+    client = TestClient(api.create_app(db_path=str(tmp_path / "app.db")))
+    assert client.get("/deviations/DEV-2026-001").text == "<html>app</html>"
+    assert client.get("/assets/app.js").text == "js"
+    assert client.get("/../pyproject.toml").text == "<html>app</html>"
+    assert client.get("/api/nope").status_code == 404
+    assert client.get("/api/deviations").status_code == 200
