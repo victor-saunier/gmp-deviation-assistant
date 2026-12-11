@@ -14,7 +14,7 @@
 | Citation support rate | not judged yet (`python -m eval.judge`) |
 | Quotes found in the cited passage (code check) | 63/72 (88%) |
 
-19 cases. One case is about 3 points: small gaps are noise.
+19 cases. Severity and root cause are scored on 15 answerable cases: one case moves them by 6.7 points, so small gaps are noise.
 
 | Case | Expected | Draft | Sev | 6M | Docs | Steps | Error |
 |---|---|---|---|---|---|---|---|

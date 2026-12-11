@@ -29,7 +29,7 @@ CAN_DRAFT = ("new", "draft_failed", "rejected")  # statuses where a (new) AI dra
 
 
 class DeviationIn(BaseModel):
-    """Intake fields (SPEC §4.1). The ID is given by the app."""
+    """Intake fields. The ID is given by the app."""
     date: dt.date
     area: str = Field(min_length=1)
     product: str = ""
@@ -45,7 +45,7 @@ class DeviationIn(BaseModel):
 
 
 class DecisionIn(BaseModel):
-    reviewer: str = Field(min_length=1, description="Typed name; there is no login (SPEC §1)")
+    reviewer: str = Field(min_length=1, description="Typed name; there is no login")
     action: Literal["approve", "edit_approve", "reject"]
     reason: str = ""
     final: InvestigationDraft | None = Field(

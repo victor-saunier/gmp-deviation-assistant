@@ -13,7 +13,7 @@
 | Mean tokens per draft (prompt / completion) | 12311.667 / 1771.333 |
 | Citation support rate | not judged yet (`python -m eval.judge`) |
 
-3 cases. One case is about 3 points: small gaps are noise.
+3 cases.
 
 | Case | Expected | Draft | Sev | 6M | Docs | Steps | Error |
 |---|---|---|---|---|---|---|---|

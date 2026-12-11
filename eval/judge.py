@@ -1,4 +1,4 @@
-"""LLM-as-judge for the citation support rate (SPEC §5): does each cited passage back its claim?
+"""LLM-as-judge for the citation support rate: does each cited passage back its claim?
 
     python -m eval.judge eval/results/ollama-investigation_v2               # judge every draft
     python -m eval.judge eval/results/ollama-investigation_v2 --sample 20   # spot-check sheet

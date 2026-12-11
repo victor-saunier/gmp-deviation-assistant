@@ -25,3 +25,7 @@ CLAUDE.md
 PROGRESS.md
 SPEC.md
 docs/UNDERSTANDING.md
+
+# Local backups and runs never committed
+*.bak
+eval/results/groq-*/
