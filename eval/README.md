@@ -85,4 +85,4 @@ Each review batch has 8 answerable cases and 2 abstain cases.
 - **Citation support rate:** share of citations (one claim + one cited passage = one pair) that the judge marks "supported" (`eval/judge.py`, prompt `prompts/judge_v1.md`). "Partial" and "unsupported" are reported too; a pair the judge fails to answer is left out and counted. The judge is a different model from the one that wrote the drafts. A blind sheet of 20 random pairs is labelled by hand and the agreement is reported.
 - **Latency:** median over live runs only (cached replays take no time). **Tokens:** mean per draft.
 - **One model per run:** a run never mixes providers. A prompt or agent change after results are seen is a new prompt version and a new run.
-- With 30 cases, one case is about 3 points: small gaps between models are noise.
+- Severity and root cause are scored on the 24 answerable cases, so one case is about 4 points: small gaps between models are noise.
