@@ -15,6 +15,8 @@ dist/
 .llm_cache/
 *.sqlite
 *.db
+*.db-shm
+*.db-wal
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
