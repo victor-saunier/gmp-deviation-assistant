@@ -29,3 +29,6 @@ docs/UNDERSTANDING.md
 # Local backups and runs never committed
 *.bak
 eval/results/groq-*/
+
+# MCP server call log (local, per machine)
+logs/

@@ -110,7 +110,8 @@ flowchart LR
 
 ## Status
 All milestones are done: M0 (data), M1 (retrieval), M2 (agent), M3 (evaluation), M4 (review
-UI and audit trail) and M5 (validation notes, Docker start). Prompt v4.5 is the current version.
+UI and audit trail), M5 (validation notes, Docker start) and M6 (read-only MCP server). Prompt
+v4.5 is the current version.
 
 ## Run it (Windows, PowerShell)
 Needs Python 3.11, Node.js LTS (`winget install OpenJS.NodeJS.LTS`) and
@@ -317,6 +318,41 @@ each entry carries a SHA-256 hash of its content plus the previous entry's hash.
 recomputes the chain and names the first entry that was changed or removed, even if someone
 edited the database file directly (tested in `tests/test_api.py`). There is no login: the
 reviewer types their name, which a real system would replace with authenticated e-signatures.
+
+## MCP server
+`backend/mcp_server.py` lets any [MCP](https://modelcontextprotocol.io) client (for example
+Claude Desktop) query the knowledge base and the review records. It uses the official MCP
+Python SDK over stdio, runs locally and needs no API key. It is **read-only**: it has four
+tools and none of them writes, and it opens the database in SQLite's read-only mode.
+
+| Tool | Returns |
+|---|---|
+| `search_sops(query, k)` | Hybrid search over the SOPs and regulation summaries |
+| `search_past_deviations(query, k)` | Hybrid search over closed past deviations |
+| `get_deviation(id)` | One deviation (`DEV-2026-001`), all its AI drafts and reviewer decisions, every cited passage |
+| `get_audit_trail(id)` | Its audit entries and whether the hash chain of the whole trail is intact |
+
+Every passage comes with its source (`passage_id` such as `SOP-007 §5.3`, `doc_id`,
+`section`, version) and its exact full text. Inputs are checked: `k` from 1 to 10, a query
+of 1 to 500 characters, IDs of the form `DEV-YYYY-NNN`. Every call, rejected calls included,
+adds one JSON line to `logs/mcp_calls.jsonl` (`MCP_LOG` changes the path): tool, arguments,
+time, number of results, error. That log is kept apart from the audit trail, which records
+who created, drafted and approved what and which the server cannot write to.
+
+Claude Desktop config (`%APPDATA%\Claude\claude_desktop_config.json`), with your own path:
+```json
+{
+  "mcpServers": {
+    "gmp-deviation-assistant": {
+      "command": "C:\\path\\to\\gmp-deviation-assistant\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "backend.mcp_server"],
+      "env": {"APP_DB": "C:\\path\\to\\gmp-deviation-assistant\\app.db"}
+    }
+  }
+}
+```
+Restart Claude Desktop after saving. The first search loads the embedding model (a few
+seconds).
 
 ## License
 MIT, see [LICENSE](LICENSE). This covers the code and the fictional data.
